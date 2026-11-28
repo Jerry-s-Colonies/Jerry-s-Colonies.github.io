@@ -296,10 +296,14 @@
 
     const topbarActions = document.querySelector(".topbar-actions");
     const landingNav = document.querySelector(".landing-nav-links");
+    const siteTabBar = document.querySelector(".site-tab-bar");
     if (topbarActions) {
       topbarActions.appendChild(wrap);
     } else if (landingNav) {
       landingNav.appendChild(wrap);
+    } else if (siteTabBar) {
+      wrap.classList.add("fe-acct-in-tabbar");
+      siteTabBar.appendChild(wrap);
     } else {
       wrap.classList.add("fe-acct-floating");
       document.body.appendChild(wrap);
