@@ -559,6 +559,77 @@
           },
         },
       ],
+    },
+    /* ====================================================================
+     * ROLE 9: ENGINEER (18 SKILLS)
+     * ==================================================================== */
+    {
+      id: "role-engineer",
+      groupId: "professions",
+      jobId: "engineer",
+      kicker: { en: "PROFESSION 09 • IMMERSIVE AIRCRAFT & 3D SMITHING BENCH • 18 SKILLS", fr: "METIER 09 • IMMERSIVE AIRCRAFT & TABLE FORGERON 3D • 18 COMPETENCES" },
+      title: { en: "Engineer — Aircraft Assembly, Repairs & Overhaul Tuning", fr: "Ingenieur — Assemblage Aeronautique, Reparations & Optimisations" },
+      subtitle: {
+        en: "The sole profession authorized to assemble Immersive Aircraft vehicles on the 3D Smithing Table, repair damaged airframes, and install Speed, Hull, Fuel, and Master Overclock tunings.",
+        fr: "Seul metier autorise a assembler les aeronefs d'Immersive Aircraft sur Table de Forgeron 3D, reparer les appareils endommages et installer des reglages Vitesse, Coque, Carburant et Surcadençage Maitre.",
+      },
+      sections: [
+        {
+          num: "01",
+          title: { en: "3D Assembly Bench & Exclusive Aircraft Workflow", fr: "Banc d'Assemblage 3D & Exclusivite Aeronefs" },
+          roleHero: "engineer",
+          pipeline: [
+            {
+              step: "1",
+              title: { en: "3D Smithing Table Assembly", fr: "Assemblage 3D sur Table de Forgeron" },
+              icons: ["../assets/vanilla/smithing_table.png", "assets/items/engineer_wrench.png"],
+              badge: { en: "Sneak + Click w/ Wrench", fr: "Sneak + Clic avec Cle" },
+              desc: {
+                en: "Hold <code>jobskills:engineer_wrench</code> and <strong>Sneak + Right-Click</strong> a Smithing Table to open the 7-aircraft Assembly Bench and run the <strong>3D Timing Minigame</strong> for <code>[1/5]–[5/5]</code> quality.",
+                fr: "Tenez la <code>Cle d'Ingenieur</code> et faites <strong>Sneak + Clic droit</strong> sur une Table de Forgeron pour lancer le <strong>mini-jeu 3D</strong> et produire un aeronef note <code>[1/5]–[5/5]</code>.",
+              },
+            },
+            {
+              step: "2",
+              title: { en: "Exclusive Repairs & Overhaul Tuning", fr: "Reparations Exclusives & Menu Overhaul" },
+              icons: ["assets/items/engineer_wrench.png", "../assets/vanilla/iron_ingot.png", "../assets/vanilla/copper_ingot.png"],
+              badge: { en: "Sneak + Click Aircraft w/ Wrench", fr: "Sneak + Clic Aeronef avec Cle" },
+              desc: {
+                en: "Only Engineers can repair aircraft (<code>+8% to +24%</code> HP/ingot + <code>+4%</code> Wrench bonus). <strong>Sneak + Click</strong> an aircraft with your Wrench to install Speed, Hull, Fuel & Overclock tunings.",
+                fr: "Seul l'Ingenieur peut reparer un aeronef (<code>+8% a +24%</code> PV/lingot + <code>+4%</code> Cle). <strong>Sneak + Clic</strong> avec la Cle sur un appareil pour regler Vitesse, Coque, Carburant & Surcadençage.",
+              },
+            },
+            {
+              step: "3",
+              title: { en: "Emergency Overhaul (Active)", fr: "Revision d'Urgence (Pouvoir Actif)" },
+              icons: ["assets/items/engineer_wrench.png", "../assets/vanilla/redstone.png"],
+              badge: { en: "1 XP Lvl • 6m CD • +50% AoE Heal", fr: "1 Niv. XP • CD 6m • +50% Integrite" },
+              desc: {
+                en: "Trigger from the Skill Menu to emit <code>ia:engineer_overhaul</code>, instantly restoring <strong>+50% integrity</strong> to nearby aircraft around you.",
+                fr: "Activez depuis le Menu pour restaurer instantanement <strong>+50% d'integrite</strong> sur les aeronefs proches. Voir aussi le <a href=\"../immersive-aircraft/index.html\">Portail Immersive Aircraft</a>.",
+              },
+            },
+          ],
+        },
+        {
+          num: "02",
+          title: { en: "Aircraft Assembly Tiers, Tuning & Survival Passives", fr: "Paliers d'Assemblage, Optimisations & Passifs" },
+          table: {
+            headers: {
+              en: ["System / Skill", "Requirement", "Exact Values"],
+              fr: ["Systeme / Competence", "Condition", "Valeurs Exactes"],
+            },
+            rows: [
+              ["<strong>Craft Tiers I–IV</strong>", "<code>eng_apprentice</code> -> <code>eng_craft_t4</code>", { en: "T1: Gyrodyne, Biplane | T2: Quadrocopter, Bamboo Hopper | T3: Airship, Cargo Airship (+15% zone) | T4: Warship ([5/5] cap).", fr: "P1 : Gyrodyne, Biplan | P2 : Quadrocoptere, Bamboo Hopper | P3 : Dirigeable, Cargo (+15% zone) | P4 : Vaisseau de Guerre (plafond [5/5])." }],
+              ["<strong>Aerodynamics Tuning I / II</strong>", "4x Copper + 2x Redstone", { en: "<strong>+8% / +15%</strong> aircraft Engine Speed & Vertical Climb; T2 also raises assembly cap to [4/5].", fr: "<strong>+8% / +15%</strong> Vitesse & Montee verticale ; le palier II releve aussi la qualite d'assemblage a [4/5]." }],
+              ["<strong>Hull Reinforcement I / II</strong>", "4x Iron Ingots", { en: "<strong>+15% / +30%</strong> aircraft Durability; boosts iron ingot repairs to <strong>16% / 24%</strong>.", fr: "<strong>+15% / +30%</strong> Durabilite coque ; porte les reparations par lingot de fer a <strong>16% / 24%</strong>." }],
+              ["<strong>Fuel Injection I / II</strong>", "3x Copper + 4x Redstone", { en: "<strong>-15% / -30%</strong> aircraft Fuel Consumption.", fr: "<strong>-15% / -30%</strong> Consommation de carburant." }],
+              ["<strong>Master Overclock</strong>", "1x Diamond + 4x Redstone", { en: "Stacks <strong>+5% Speed</strong>, <strong>+10% Hull</strong>, <strong>-10% Fuel Use</strong> + unlocks [5/5] craft quality.", fr: "Ajoute <strong>+5% Vitesse</strong>, <strong>+10% Coque</strong>, <strong>-10% Carburant</strong> + rang [5/5]." }],
+              ["<strong>Scavenger & Magnet / Flight Survival</strong>", "Passives", { en: "12% bonus scrap on Iron/Copper/Redstone/Coal ores + Mechanical Magnet; <code>eng_safe_landing</code> (-35% fall, -25% blast); <code>eng_blast_shield</code> (Fire Res + -40% blast).", fr: "12% ferraille bonus sur minerais + Aimant Mecanique ; Harnais (-35% chute, -25% explosion) ; Blindage Thermique (Res. Feu + -40% explosion)." }],
+            ],
+          },
+        },
+      ],
     }
   );
 })();

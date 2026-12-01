@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Immersive Aircraft Wiki — The Frontier</title>
+  <link rel="icon" href="../assets/img/immersive_aircraft_icon.png" type="image/png" />
+  <link rel="stylesheet" href="../assets/css/oreui-wiki.css?v=20261201ia" />
+  <link rel="stylesheet" href="../../assets/css/frontier-account.css?v=20261127acc" />
+</head>
+<body class="theme-aircraft">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="oreui-btn oreui-btn-sm mobile-menu-btn" id="btnMobileMenu" type="button">Menu</button>
+      <a class="brand-link" href="../index.html">
+        <img class="brand-icon" src="../assets/img/immersive_aircraft_icon.png" alt="Immersive Aircraft" />
+        <div>
+          <div class="brand-title">IMMERSIVE AIRCRAFT</div>
+          <span class="brand-sub" data-en="The Frontier Wiki • v1.5.1 (Conczin / Draco12191712)" data-fr="Wiki The Frontier • v1.5.1 (Conczin / Draco12191712)">The Frontier Wiki • v1.5.1 (Conczin / Draco12191712)</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="topbar-search">
+      <input
+        id="globalSearch"
+        type="search"
+        autocomplete="off"
+        data-ph-en="Search aircraft, upgrades, weapons, fuels, Engineer bench..."
+        data-ph-fr="Rechercher aeronefs, ameliorations, armes, carburants, Ingenieur..."
+        placeholder="Search aircraft, upgrades, weapons, fuels, Engineer bench..."
+      />
+      <span class="search-kbd">Ctrl+K</span>
+      <div class="search-dropdown" id="searchDropdown"></div>
+    </div>
+
+    <div class="topbar-actions">
+      <a class="oreui-btn oreui-btn-sm oreui-btn-crimson" href="../../index.html" data-en="Home" data-fr="Accueil">Home</a>
+      <a class="oreui-btn oreui-btn-sm" href="../index.html" data-en="Hub" data-fr="Hub">Hub</a>
+      <button class="oreui-btn oreui-btn-sm" id="btnLangToggle" type="button">EN / FR [EN]</button>
+      <button class="oreui-btn oreui-btn-sm oreui-btn-info" id="btnThemeToggle" type="button">Light</button>
+    </div>
+  </header>
+
+  <div class="wiki-shell">
+    <aside class="sidebar" id="wikiSidebar"></aside>
+    <main class="wiki-main">
+      <div class="wiki-content-inner" id="wikiMain"></div>
+    </main>
+  </div>
+
+  <!-- Detail + Recipe Lightbox Modal -->
+  <div class="modal-backdrop" id="wikiModal">
+    <div class="oreui-panel modal-dialog">
+      <button class="oreui-btn oreui-btn-sm oreui-btn-crimson modal-close" id="btnCloseModal" type="button">X</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="../assets/js/vanilla-icons.js?v=20261201ia"></script>
+  <script src="../assets/js/wiki-core.js?v=20261201ia"></script>
+  <script src="data/ia-catalog.js"></script>
+  <script src="data/guide-ia.js"></script>
+
+  <script>
+    (function () {
+      const W = window.FrontierWiki;
+      const CAT = window.IA_CATALOG || { stats: {}, aircraft: [], items: [], byId: {}, fuels: [] };
+      const MODULES = window.IA_GUIDE_MODULES || [];
+
+      const NAV_GROUPS = [
+        { id: "guides", label: { en: "Flight & Engineer Guides", fr: "Guides Vol & Ingenieur" } },
+      ];
+
+      const ENCYCLOPEDIAS = [
+        { id: "enc-aircraft", label: { en: "7 Flyable Aircraft", fr: "7 Aeronefs Pilotables" }, count: CAT.aircraft?.length || 7 },
+        { id: "enc-upgrades", label: { en: "Upgrades & Modules", fr: "Ameliorations & Modules" }, count: CAT.stats?.upgradesCount || 26 },
+        { id: "enc-weapons", label: { en: "Weapons & Bombs", fr: "Armes & Bombes" }, count: CAT.stats?.weaponsCount || 26 },
+        { id: "enc-parts", label: { en: "Parts & Engineer Tools", fr: "Pieces & Outils Ingenieur" }, count: CAT.stats?.partsCount || 8 },
+      ];
+
+      const PAGE_ORDER = [...MODULES.map((m) => m.id), ...ENCYCLOPEDIAS.map((e) => e.id)];
+      let currentPageId = (location.hash || "").replace(/^#/, "");
+      if (!PAGE_ORDER.includes(currentPageId)) currentPageId = PAGE_ORDER[0] || "ia-overview";
+
+      const state = {
+        upgFilter: "all",
+        upgSearch: "",
+        wpnFilter: "all",
+        wpnSearch: "",
+      };
+
+      const SKILL_NAMES = {
+        eng_apprentice: { en: "Aeronautical Assembly I (T1)", fr: "Assemblage Aeronautique I (T1)" },
+        eng_craft_t2: { en: "Light Rotorcraft II (T2)", fr: "Voilures Legeres II (T2)" },
+        eng_craft_t3: { en: "Heavy Airships III (T3)", fr: "Dirigeables Lourds III (T3)" },
+        eng_craft_t4: { en: "Aerial Warship IV (T4)", fr: "Cuirasse Volant IV (T4)" },
+      };
+
+      function formatIngName(id) {
+        if (CAT.byId?.[id]) return W.t(CAT.byId[id].name);
+        return String(id).replace(/^(minecraft:|ia:|tag:|jobskills:)/, "").replace(/_/g, " ");
+      }
+
+      function renderStatsTags(item) {
+        const lang = W.getLang();
+        const tags = [];
+        if (item.upgStats) {
+          for (const [k, v] of Object.entries(item.upgStats)) {
+            const pct = Math.round(v * 100);
+            const sign = pct > 0 ? "+" : "";
+            tags.push(`<span class="badge">${W.escapeHtml(k)}: ${v === 1 ? "ON" : `${sign}${pct}%`}</span>`);
+          }
+        }
+        if (item.weaponStats) {
+          const ws = item.weaponStats;
+          if (ws.dmg) tags.push(`<span class="badge badge-crimson">${lang === "fr" ? "Degats" : "DMG"}: ${ws.n ? `${ws.n}x${ws.dmg}` : ws.dmg}</span>`);
+          if (ws.spd) tags.push(`<span class="badge">${lang === "fr" ? "Vitesse" : "Spd"}: ${ws.spd}</span>`);
+          if (ws.ammo) {
+            for (const [aid, cnt] of Object.entries(ws.ammo)) {
+              tags.push(`<span class="badge">${cnt}x / ${W.escapeHtml(formatIngName(aid))}</span>`);
+            }
+          }
+        }
+        return tags.join("");
+      }
+
+      function renderSection(sec) {
+        const lang = W.getLang();
+        let body = "";
+        if (sec.lead) body += `<p class="sec-lead">${W.t(sec.lead)}</p>`;
+
+        if (sec.recipeId && CAT.byId?.[sec.recipeId]?.recipes?.[0]) {
+          body += `
+            <div style="margin:12px 0;">
+              ${W.renderRecipeHtml(CAT.byId[sec.recipeId].recipes[0], CAT, "./")}
+            </div>
+          `;
+        }
+
+        if (sec.pipeline) {
+          body += `<div class="pipeline-grid">`;
+          for (const st of sec.pipeline) {
+            body += `
+              <div class="pipeline-card">
+                <div class="pipeline-step-head">
+                  <span class="pipeline-step-num">${st.step}</span>
+                  <div class="pipeline-step-title">${W.escapeHtml(W.t(st.title))}</div>
+                </div>
+                <div class="pipeline-icons">
+                  ${(st.icons || []).map((ic) => `<img src="${ic}" alt="" />`).join("")}
+                </div>
+                ${st.badge ? `<div class="badge" style="margin-bottom:8px;">${W.escapeHtml(W.t(st.badge))}</div>` : ""}
+                <div class="pipeline-desc">${W.t(st.desc)}</div>
+              </div>
+            `;
+          }
+          body += `</div>`;
+        }
+
+        if (sec.table) {
+          body += `
+            <div class="table-wrap">
+              <table class="wiki-table">
+                <thead>
+                  <tr>${(W.t(sec.table.headers) || []).map((h) => `<th>${W.escapeHtml(h)}</th>`).join("")}</tr>
+                </thead>
+                <tbody>
+                  ${sec.table.rows.map((row) => `<tr>${row.map((cell) => `<td>${typeof cell === "string" ? cell : W.t(cell)}</td>`).join("")}</tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        if (sec.callouts) {
+          for (const c of sec.callouts) {
+            const cls = c.kind === "warn" ? "callout-warn" : c.kind === "danger" ? "callout-danger" : c.kind === "info" ? "callout-info" : "callout-success";
+            body += `
+              <div class="callout ${cls}">
+                <div class="callout-title">${W.escapeHtml(W.t(c.title))}</div>
+                <ul>${(W.t(c.items) || []).map((li) => `<li>${li}</li>`).join("")}</ul>
+              </div>
+            `;
+          }
+        }
+
+        return `
+          <section class="wiki-section">
+            <h2><span class="sec-num">${sec.num}</span> ${W.escapeHtml(W.t(sec.title))}</h2>
+            ${body}
+          </section>
+        `;
+      }
+
+      function renderChapterNavFooter() {
+        const idx = PAGE_ORDER.indexOf(currentPageId);
+        const lang = W.getLang();
+        const prevId = idx > 0 ? PAGE_ORDER[idx - 1] : null;
+        const nextId = idx >= 0 && idx < PAGE_ORDER.length - 1 ? PAGE_ORDER[idx + 1] : null;
+        return `
+          <div class="chapter-nav-footer">
+            ${prevId ? `<button class="oreui-btn" data-nav-page="${prevId}" type="button">&larr; ${lang === "fr" ? "Chapitre Precedent" : "Previous Chapter"}</button>` : "<span></span>"}
+            ${nextId ? `<button class="oreui-btn oreui-btn-cyan" data-nav-page="${nextId}" type="button">${lang === "fr" ? "Chapitre Suivant" : "Next Chapter"} &rarr;</button>` : "<span></span>"}
+          </div>
+        `;
+      }
+
+      function openItemModal(itemId) {
+        const lang = W.getLang();
+        const item = CAT.byId?.[itemId];
+        if (!item) return;
+        const modal = document.getElementById("wikiModal");
+        const body = document.getElementById("modalBody");
+        const recipesHtml = (item.recipes || []).length
+          ? item.recipes.map((r) => W.renderRecipeHtml(r, CAT, "./")).join("")
+          : `<p style="color:var(--text-muted);">${lang === "fr" ? "Objet utilitaire / aucune recette directe." : "Utility item / no direct crafting grid."}</p>`;
+
+        body.innerHTML = `
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+            <img src="${item.icon}" alt="" style="width:52px;height:52px;image-rendering:pixelated;background:var(--bg-input);border:2px solid var(--border-dark);border-radius:6px;padding:6px;" />
+            <div>
+              <div class="chapter-kicker">${item.category.toUpperCase()}</div>
+              <h2 style="margin:0;font-family:'MinecraftTen',sans-serif;color:var(--accent-bright);">${W.escapeHtml(W.t(item.name))}</h2>
+              <code>${W.escapeHtml(item.id)}</code>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">${renderStatsTags(item)}</div>
+          <h3 style="margin:12px 0 8px;font-size:14px;">${lang === "fr" ? "Recette de Fabrication" : "Crafting Recipe"}</h3>
+          ${recipesHtml}
+        `;
+        modal.classList.add("open");
+      }
+
+      function openAircraftModal(acId) {
+        const lang = W.getLang();
+        const ac = (CAT.aircraft || []).find((a) => a.id === acId);
+        if (!ac) return;
+        const modal = document.getElementById("wikiModal");
+        const body = document.getElementById("modalBody");
+        const eng = ac.engineerRecipe;
+        const ingRows = (eng?.ingredients || []).map((ing) => `
+          <li><strong>${ing.amount}x</strong> ${W.escapeHtml(formatIngName(ing.id))} (<code>${W.escapeHtml(ing.id)}</code>)</li>
+        `).join("");
+
+        body.innerHTML = `
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+            <img src="${ac.icon}" alt="" style="width:56px;height:56px;image-rendering:pixelated;background:var(--bg-input);border:2px solid var(--border-dark);border-radius:6px;padding:6px;" />
+            <div>
+              <div class="chapter-kicker">${W.escapeHtml(W.t(ac.clsName))}</div>
+              <h2 style="margin:0;font-family:'MinecraftTen',sans-serif;color:var(--accent-bright);">${W.escapeHtml(W.t(ac.name))}</h2>
+              <code>${W.escapeHtml(ac.itemId)}</code>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
+            <span class="badge">${lang === "fr" ? "Places" : "Seats"}: ${ac.seats}</span>
+            <span class="badge">${lang === "fr" ? "Slots total" : "Total slots"}: ${ac.invSize}</span>
+            <span class="badge">${lang === "fr" ? "Ameliorations" : "Upgrades"}: ${ac.slots.upgrade || 0}</span>
+            <span class="badge">${lang === "fr" ? "Armes" : "Weapons"}: ${ac.slots.weapon || 0}</span>
+            <span class="badge">${lang === "fr" ? "Chaudieres" : "Boilers"}: ${ac.slots.boiler || 0}</span>
+            <span class="badge">${lang === "fr" ? "Coffre" : "Cargo"}: ${ac.slots.inventory || 0}</span>
+          </div>
+          ${eng ? `
+            <div class="callout callout-info">
+              <div class="callout-title">${lang === "fr" ? "Assemblage Exclusif Ingenieur (Table de Forgeron 3D)" : "Exclusive Engineer Assembly (3D Smithing Table)"}</div>
+              <p style="margin:0 0 8px;">
+                <strong>${lang === "fr" ? "Talent requis :" : "Required Skill:"}</strong> ${W.escapeHtml(W.t(SKILL_NAMES[eng.reqSkill] || eng.reqSkill))} &bull;
+                <strong>${eng.hits} ${lang === "fr" ? "frappes 3D" : "3D strikes"}</strong> &bull;
+                <strong>+${eng.xp} XP</strong>
+              </p>
+              <ul>${ingRows}</ul>
+            </div>
+          ` : ""}
+        `;
+        modal.classList.add("open");
+      }
+
+      function renderAircraftEncyclopedia(main) {
+        const lang = W.getLang();
+        main.innerHTML = `
+          <div class="oreui-panel chapter-header">
+            <span class="chapter-kicker">${lang === "fr" ? "FLOTTE AERONAUTIQUE • 7 MODELES • EXCLUSIVITE INGENIEUR" : "AIRCRAFT FLEET • 7 MODELS • ENGINEER EXCLUSIVE"}</span>
+            <h1>${lang === "fr" ? "Les 7 Aeronefs & Assemblage Ingenieur" : "All 7 Flyable Aircraft & Engineer Recipes"}</h1>
+            <p>${lang === "fr" ? "Cliquez sur un appareil pour afficher son detail d'emplacements et ses composants exacts sur Table de Forgeron 3D." : "Click any aircraft card to inspect its full slot layout and required 3D Smithing Table assembly ingredients."}</p>
+          </div>
+
+          <div class="gallery-grid">
+            ${(CAT.aircraft || []).map((ac) => {
+              const eng = ac.engineerRecipe;
+              return `
+                <article class="oreui-card block-mini-card" data-ac-id="${ac.id}" style="cursor:pointer;">
+                  <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+                    <img src="${ac.icon}" alt="" style="width:44px;height:44px;image-rendering:pixelated;background:var(--bg-input);border:2px solid var(--border-dark);border-radius:6px;padding:4px;" />
+                    <div>
+                      <div style="font-size:10.5px;color:var(--accent-bright);text-transform:uppercase;">${W.escapeHtml(W.t(ac.clsName))}</div>
+                      <h3 style="margin:0;font-family:'MinecraftTen',sans-serif;font-size:16px;">${W.escapeHtml(W.t(ac.name))}</h3>
+                    </div>
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;">
+                    <span class="badge">${lang === "fr" ? "Places" : "Seats"}: ${ac.seats}</span>
+                    <span class="badge">${lang === "fr" ? "Coffre" : "Cargo"}: ${ac.slots.inventory || 0}</span>
+                    <span class="badge">${lang === "fr" ? "Upgrades" : "Upgrades"}: ${ac.slots.upgrade || 0}</span>
+                    <span class="badge">${lang === "fr" ? "Armes" : "Weapons"}: ${ac.slots.weapon || 0}</span>
+                    <span class="badge">Dur: x${ac.props.durability}</span>
+                  </div>
+                  ${eng ? `
+                    <div style="font-size:12px;color:var(--text-secondary);border-top:1px solid var(--border-soft);padding-top:8px;">
+                      <strong>${W.escapeHtml(W.t(SKILL_NAMES[eng.reqSkill] || eng.reqSkill))}</strong><br/>
+                      ${eng.ingredients.map((g) => `${g.amount}x ${W.escapeHtml(formatIngName(g.id))}`).join(", ")}
+                    </div>
+                  ` : ""}
+                </article>
+              `;
+            }).join("")}
+          </div>
+
+          <section class="wiki-section" style="margin-top:22px;">
+            <h2><span class="sec-num">01</span> ${lang === "fr" ? "Tableau Comparatif Technique (Code AC)" : "Technical Comparison Table"}</h2>
+            <div class="table-wrap">
+              <table class="wiki-table">
+                <thead>
+                  <tr>
+                    <th>${lang === "fr" ? "Aeronef" : "Aircraft"}</th>
+                    <th>${lang === "fr" ? "Places" : "Seats"}</th>
+                    <th>${lang === "fr" ? "Vitesse Moteur" : "Engine Speed"}</th>
+                    <th>${lang === "fr" ? "Montee Vert." : "Vertical"}</th>
+                    <th>${lang === "fr" ? "Durabilite" : "Durability"}</th>
+                    <th>${lang === "fr" ? "Conso. Carburant" : "Fuel Factor"}</th>
+                    <th>${lang === "fr" ? "Coffre / Upgrades / Armes" : "Cargo / Upg / Wpn"}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${(CAT.aircraft || []).map((ac) => `
+                    <tr>
+                      <td><strong>${W.escapeHtml(W.t(ac.name))}</strong></td>
+                      <td>${ac.seats}</td>
+                      <td><code>${ac.props.engineSpeed}</code></td>
+                      <td><code>${ac.props.verticalSpeed}</code></td>
+                      <td><code>x${ac.props.durability}</code></td>
+                      <td><code>x${ac.props.fuel}</code></td>
+                      <td>${ac.slots.inventory || 0} / ${ac.slots.upgrade || 0} / ${ac.slots.weapon || 0}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </section>
+          ${renderChapterNavFooter()}
+        `;
+
+        main.querySelectorAll("[data-ac-id]").forEach((el) => {
+          el.addEventListener("click", () => openAircraftModal(el.getAttribute("data-ac-id")));
+        });
+        main.querySelectorAll("[data-nav-page]").forEach((b) => {
+          b.addEventListener("click", () => navigateTo(b.getAttribute("data-nav-page")));
+        });
+      }
+
+      function renderItemEncyclopedia(main, cat, headerEn, headerFr, subEn, subFr) {
+        const lang = W.getLang();
+        const searchKey = cat === "upgrade" ? "upgSearch" : cat === "weapon" ? "wpnSearch" : null;
+        const q = searchKey ? state[searchKey].trim().toLowerCase() : "";
+        const list = (CAT.items || []).filter((it) => {
+          if (it.category !== cat) return false;
+          if (!q) return true;
+          return `${it.id} ${it.name.en} ${it.name.fr}`.toLowerCase().includes(q);
+        });
+
+        main.innerHTML = `
+          <div class="oreui-panel chapter-header">
+            <span class="chapter-kicker">IMMERSIVE AIRCRAFT v1.5.1 • ${list.length} ${lang === "fr" ? "ELEMENTS" : "ENTRIES"}</span>
+            <h1>${lang === "fr" ? headerFr : headerEn}</h1>
+            <p>${lang === "fr" ? subFr : subEn}</p>
+          </div>
+          ${searchKey ? `
+            <div class="toolbar">
+              <input id="encFilterInput" type="search" value="${W.escapeHtml(state[searchKey])}" placeholder="${lang === "fr" ? "Filtrer par nom..." : "Filter by name..."}" style="max-width:340px;" />
+            </div>
+          ` : ""}
+          <div class="gallery-grid">
+            ${list.map((it) => `
+              <article class="oreui-card block-mini-card" data-item-id="${it.id}" style="cursor:pointer;">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                  <img src="${it.icon}" alt="" style="width:36px;height:36px;image-rendering:pixelated;background:var(--bg-input);border:2px solid var(--border-dark);border-radius:5px;padding:3px;" />
+                  <div>
+                    <h3 style="margin:0;font-family:'MinecraftTen',sans-serif;font-size:14.5px;">${W.escapeHtml(W.t(it.name))}</h3>
+                    <code style="font-size:11px;">${W.escapeHtml(it.id)}</code>
+                  </div>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;">${renderStatsTags(it)}</div>
+                ${(it.recipes?.[0]) ? W.renderRecipeHtml(it.recipes[0], CAT, "./") : ""}
+              </article>
+            `).join("")}
+          </div>
+          ${renderChapterNavFooter()}
+        `;
+
+        const inp = document.getElementById("encFilterInput");
+        if (inp && searchKey) {
+          inp.addEventListener("input", () => {
+            state[searchKey] = inp.value;
+            renderCurrentPage();
+            const again = document.getElementById("encFilterInput");
+            if (again) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); }
+          });
+        }
+        main.querySelectorAll("[data-item-id]").forEach((el) => {
+          el.addEventListener("click", () => openItemModal(el.getAttribute("data-item-id")));
+        });
+        main.querySelectorAll("[data-nav-page]").forEach((b) => {
+          b.addEventListener("click", () => navigateTo(b.getAttribute("data-nav-page")));
+        });
+      }
+
+      function renderSidebar() {
+        const sb = document.getElementById("wikiSidebar");
+        const lang = W.getLang();
+        let html = "";
+        for (const grp of NAV_GROUPS) {
+          const mods = MODULES.filter((m) => m.groupId === grp.id);
+          html += `<div class="sidebar-group"><div class="sidebar-group-title">${W.escapeHtml(W.t(grp.label))}</div>`;
+          for (const m of mods) {
+            html += `<button class="nav-item ${m.id === currentPageId ? "active" : ""}" data-nav-page="${m.id}" type="button">${W.escapeHtml(W.t(m.title))}</button>`;
+          }
+          html += `</div>`;
+        }
+        html += `<div class="sidebar-group"><div class="sidebar-group-title">${lang === "fr" ? "Encyclopedies" : "Encyclopedias"}</div>`;
+        for (const enc of ENCYCLOPEDIAS) {
+          html += `<button class="nav-item ${enc.id === currentPageId ? "active" : ""}" data-nav-page="${enc.id}" type="button"><span>${W.escapeHtml(W.t(enc.label))}</span><span class="nav-count">${enc.count}</span></button>`;
+        }
+        html += `</div>`;
+        sb.innerHTML = html;
+        sb.querySelectorAll("[data-nav-page]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            navigateTo(btn.getAttribute("data-nav-page"));
+            sb.classList.remove("open");
+          });
+        });
+      }
+
+      function renderCurrentPage() {
+        renderSidebar();
+        const main = document.getElementById("wikiMain");
+        if (currentPageId === "enc-aircraft") {
+          renderAircraftEncyclopedia(main);
+          return;
+        }
+        if (currentPageId === "enc-upgrades") {
+          renderItemEncyclopedia(
+            main, "upgrade",
+            "Upgrades & Flight Modules (26)", "Ameliorations & Modules de Vol (26)",
+            "Craft on any Crafting Table and insert into aircraft Upgrade slots.",
+            "Fabriquez en etabli classique et inserez dans les emplacements d'amelioration."
+          );
+          return;
+        }
+        if (currentPageId === "enc-weapons") {
+          renderItemEncyclopedia(
+            main, "weapon",
+            "Airborne Weapons, Bombs & Countermeasures (26)", "Armes Embarquees, Bombes & Contre-Mesures (26)",
+            "Equip inside aircraft Weapon slots and supply matching ammo in Cargo inventory.",
+            "Equipez dans les emplacements Armes et placez les munitions dans la soute."
+          );
+          return;
+        }
+        if (currentPageId === "enc-parts") {
+          renderItemEncyclopedia(
+            main, "part",
+            "Core Parts, Utilities & Engineer Wrench", "Pieces de Base, Utilitaires & Cle d'Ingenieur",
+            "Crafting components used by Engineers on the 3D Smithing Table Assembly Bench.",
+            "Composants fabriques en etabli puis assembles par un Ingenieur."
+          );
+          return;
+        }
+
+        const mod = MODULES.find((m) => m.id === currentPageId) || MODULES[0];
+        if (!mod) return;
+        main.innerHTML = `
+          <div class="oreui-panel chapter-header">
+            <span class="chapter-kicker">${W.escapeHtml(W.t(mod.kicker))}</span>
+            <h1>${W.escapeHtml(W.t(mod.title))}</h1>
+            <p>${W.escapeHtml(W.t(mod.subtitle))}</p>
+          </div>
+          ${(mod.sections || []).map(renderSection).join("")}
+          ${renderChapterNavFooter()}
+        `;
+        main.querySelectorAll("[data-nav-page]").forEach((b) => {
+          b.addEventListener("click", () => navigateTo(b.getAttribute("data-nav-page")));
+        });
+      }
+
+      function navigateTo(pageId) {
+        if (!PAGE_ORDER.includes(pageId)) return;
+        currentPageId = pageId;
+        location.hash = pageId;
+        renderCurrentPage();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function buildSearchIndex() {
+        const docs = [];
+        for (const m of MODULES) {
+          docs.push({
+            cat: { en: "Guide", fr: "Guide" },
+            title: m.title,
+            desc: m.subtitle,
+            hay: `${m.id} ${m.title.en} ${m.title.fr} ${m.subtitle.en} ${m.subtitle.fr}`.toLowerCase(),
+            go: () => navigateTo(m.id),
+          });
+        }
+        for (const ac of CAT.aircraft || []) {
+          docs.push({
+            cat: { en: "Aircraft", fr: "Aeronef" },
+            title: ac.name,
+            desc: ac.clsName,
+            hay: `${ac.id} ${ac.name.en} ${ac.name.fr} ${ac.cls}`.toLowerCase(),
+            go: () => { navigateTo("enc-aircraft"); setTimeout(() => openAircraftModal(ac.id), 100); },
+          });
+        }
+        for (const it of CAT.items || []) {
+          docs.push({
+            cat: { en: it.category, fr: it.category },
+            title: it.name,
+            desc: { en: it.id, fr: it.id },
+            hay: `${it.id} ${it.name.en} ${it.name.fr}`.toLowerCase(),
+            go: () => {
+              const target = it.category === "upgrade" ? "enc-upgrades" : it.category === "weapon" ? "enc-weapons" : "enc-parts";
+              navigateTo(target);
+              setTimeout(() => openItemModal(it.id), 100);
+            },
+          });
+        }
+        return docs;
+      }
+
+      function initSearch() {
+        const input = document.getElementById("globalSearch");
+        const dd = document.getElementById("searchDropdown");
+        const docs = buildSearchIndex();
+        input.addEventListener("input", () => {
+          const q = input.value.trim().toLowerCase();
+          if (!q) { dd.classList.remove("open"); dd.innerHTML = ""; return; }
+          const hits = docs.filter((d) => d.hay.includes(q)).slice(0, 14);
+          dd.innerHTML = hits.length === 0
+            ? `<div class="search-hit"><div class="search-hit-desc">${W.getLang() === "fr" ? "Aucun resultat." : "No matching results."}</div></div>`
+            : hits.map((h, i) => `
+              <div class="search-hit" data-hit-idx="${i}">
+                <span class="search-hit-cat">${W.escapeHtml(W.t(h.cat))}</span>
+                <span class="search-hit-title">${W.escapeHtml(W.t(h.title))}</span>
+                <span class="search-hit-desc">${W.escapeHtml(W.t(h.desc).slice(0, 110))}</span>
+              </div>`).join("");
+          dd.querySelectorAll(".search-hit[data-hit-idx]").forEach((row) => {
+            row.addEventListener("click", () => {
+              const idx = Number(row.getAttribute("data-hit-idx"));
+              dd.classList.remove("open");
+              hits[idx]?.go();
+            });
+          });
+          dd.classList.add("open");
+        });
+        document.addEventListener("click", (e) => {
+          if (!e.target.closest(".topbar-search")) dd.classList.remove("open");
+        });
+        document.addEventListener("keydown", (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+            e.preventDefault();
+            input.focus();
+          }
+        });
+      }
+
+      document.getElementById("btnMobileMenu")?.addEventListener("click", () => {
+        document.getElementById("wikiSidebar")?.classList.toggle("open");
+      });
+      document.getElementById("btnCloseModal")?.addEventListener("click", () => {
+        document.getElementById("wikiModal")?.classList.remove("open");
+      });
+      document.getElementById("wikiModal")?.addEventListener("click", (e) => {
+        if (e.target.id === "wikiModal") e.currentTarget.classList.remove("open");
+      });
+      window.addEventListener("hashchange", () => {
+        const next = (location.hash || "").replace(/^#/, "");
+        if (PAGE_ORDER.includes(next) && next !== currentPageId) {
+          currentPageId = next;
+          renderCurrentPage();
+        }
+      });
+      window.addEventListener("frontier:langchange", renderCurrentPage);
+
+      W.initThemeAndLangControls();
+      initSearch();
+      renderCurrentPage();
+    })();
+  </script>
+  <script src="../../assets/js/frontier-skin3d.js?v=20261127s3d"></script>
+  <script src="../../assets/js/frontier-account.js?v=20261130lang"></script>
+</body>
+</html>

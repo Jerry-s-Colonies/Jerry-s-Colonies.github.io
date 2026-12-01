@@ -183,6 +183,7 @@ a.oreui-btn:visited {
 .oreui-btn-crimson { background: linear-gradient(#e0525f, #8a1220); border-color: #4a0c13; }
 .oreui-btn-info { background: linear-gradient(var(--blue-top), var(--blue-bot)); border-color: #1a3550; }
 .oreui-btn-gold { background: linear-gradient(#f2b544, #c97f18); border-color: #613b05; }
+.oreui-btn-cyan { background: linear-gradient(#57c5d8, #288ca8); border-color: #0e3d4c; }
 .oreui-btn-steel { background: linear-gradient(#5b9cf6, #2857a8); border-color: #142f61; }
 
 .ore-input, .ore-select {
@@ -430,6 +431,9 @@ a.oreui-btn:visited {
 .portal-card.portal-live.portal-knights {
   border-top-color: #5b9cf6;
 }
+.portal-card.portal-live.portal-aircraft {
+  border-top-color: #57c5d8;
+}
 .portal-card.portal-soon {
   border-top-color: var(--gold);
   opacity: 0.92;
@@ -465,11 +469,13 @@ a.oreui-btn:visited {
 .status-crimson { background: #1c1013; border: 1px solid var(--crimson-bright); color: #ff949e; font-weight: 700; text-shadow: var(--text-outline-sm); }
 .status-gold { background: #1c170d; border: 1px solid var(--gold); color: #ffd978; font-weight: 700; text-shadow: var(--text-outline-sm); }
 .status-steel { background: #0e1726; border: 1px solid #5b9cf6; color: #9ec5ff; font-weight: 700; text-shadow: var(--text-outline-sm); }
+.status-cyan { background: #0c1b22; border: 1px solid #57c5d8; color: #8ee7f5; font-weight: 700; text-shadow: var(--text-outline-sm); }
 .status-soon { background: #1c170d; border: 1px solid var(--gold); color: #ffd166; font-weight: 700; text-shadow: var(--text-outline-sm); }
 [data-theme="light"] .status-live { background: #e9f8e5; color: #14570d; text-shadow: none; }
 [data-theme="light"] .status-crimson { background: #fdecef; color: #8f0d1b; text-shadow: none; }
 [data-theme="light"] .status-gold { background: #fff6df; color: #8a5500; text-shadow: none; }
 [data-theme="light"] .status-steel { background: #e9f2ff; color: #13428a; text-shadow: none; }
+[data-theme="light"] .status-cyan { background: #e4f8fc; color: #0e5a6b; text-shadow: none; }
 [data-theme="light"] .status-soon { background: #fff6df; color: #8a5500; text-shadow: none; }
 
 .portal-title {
@@ -2426,3 +2432,84 @@ body.theme-knights .search-hit-cat { color: var(--accent); }
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================================================
+ * IMMERSIVE AIRCRAFT SKY CYAN THEME (Scoped to body.theme-aircraft)
+ * ========================================================================== */
+body.theme-aircraft {
+  --accent: #3fb6cf;
+  --accent-bright: #8ee7f5;
+  --accent-deep: #186275;
+  --accent-soft: rgba(87, 197, 216, 0.16);
+  --accent-glow: rgba(87, 197, 216, 0.12);
+}
+[data-theme="light"] body.theme-aircraft {
+  --accent: #0e6c82;
+  --accent-bright: #0a5264;
+  --accent-deep: #083e4d;
+  --accent-soft: rgba(14, 108, 130, 0.12);
+  --accent-glow: rgba(14, 108, 130, 0.08);
+}
+
+body.theme-aircraft .brand-sub { color: var(--accent-bright); }
+body.theme-aircraft a { color: var(--accent-bright); text-shadow: var(--text-outline-sm); }
+body.theme-aircraft code {
+  color: #a9f0fa;
+  background: #0d161b;
+  border-color: rgba(87, 197, 216, 0.42);
+  text-shadow: var(--text-outline-sm);
+}
+[data-theme="light"] body.theme-aircraft code {
+  color: #0a5264;
+  background: #e6f7fa;
+  border-color: rgba(14, 108, 130, 0.35);
+  font-weight: 600;
+  text-shadow: none;
+}
+
+body.theme-aircraft .topbar-search input:focus { border-color: var(--accent); }
+body.theme-aircraft .sidebar-group-title { color: var(--accent-bright); text-shadow: var(--text-outline-sm); }
+body.theme-aircraft .nav-item.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-bright);
+  text-shadow: var(--text-outline-sm);
+}
+body.theme-aircraft .chapter-header {
+  border-left: 5px solid var(--accent);
+  background: linear-gradient(135deg, rgba(87, 197, 216, 0.16) 0%, rgba(39, 41, 46, 0.96) 55%);
+}
+[data-theme="light"] body.theme-aircraft .chapter-header {
+  background: linear-gradient(135deg, rgba(14, 108, 130, 0.12) 0%, #eef1f6 55%);
+}
+body.theme-aircraft .chapter-kicker { color: var(--accent-bright); text-shadow: var(--text-outline-sm); }
+body.theme-aircraft .wiki-section > h2 {
+  color: var(--accent-bright);
+  border-left-color: var(--accent);
+  text-shadow: var(--text-outline-lg);
+}
+body.theme-aircraft .sec-num {
+  color: var(--accent-bright);
+  background: var(--accent-soft);
+  border-color: rgba(87, 197, 216, 0.38);
+  text-shadow: var(--text-outline-sm);
+}
+body.theme-aircraft .wiki-table th { color: var(--accent-bright); text-shadow: var(--text-outline-sm); }
+body.theme-aircraft .wiki-table tr:hover td { background: var(--accent-glow); }
+body.theme-aircraft .filter-tab.active {
+  background: var(--accent-deep);
+  border-color: var(--accent-bright);
+  color: #fff;
+  text-shadow: var(--text-outline-sm);
+}
+body.theme-aircraft .block-mini-card:hover,
+body.theme-aircraft .gallery-card:hover { border-color: var(--accent); }
+body.theme-aircraft .render-stage {
+  background: radial-gradient(circle at center, var(--accent-glow) 0%, transparent 72%);
+}
+body.theme-aircraft .craft-arrow { color: var(--accent-bright); text-shadow: var(--text-outline-sm); }
+body.theme-aircraft .callout-title { color: var(--accent-bright); text-shadow: var(--text-outline-sm); }
+body.theme-aircraft .search-dropdown { border-color: var(--accent); }
+body.theme-aircraft .search-hit-title { color: var(--accent-bright); }
+body.theme-aircraft .search-hit-cat { color: var(--accent); }
+

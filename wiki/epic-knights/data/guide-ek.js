@@ -1,17 +1,17 @@
 /* ============================================================================
  * EPIC KNIGHTS: THE FRONTIER EDITION — Complete Rebalance & Crafting Guides
- * Zero-emoji, strictly code-verified from FrontierEK_BP / FrontierEK_RP v1.1.0
+ * Zero-emoji, strictly code-verified from FrontierEK_BP / FrontierEK_RP v1.2.2
  * ========================================================================== */
 
 window.EK_GUIDE_MODULES = [
   {
     id: "ek-overview",
     groupId: "guide",
-    kicker: { en: "SERVER EDITION • ATTRIBUTION & ZERO-LAG ARCHITECTURE", fr: "EDITION SERVEUR • ATTRIBUTION & ARCHITECTURE ZERO-LAG" },
+    kicker: { en: "SERVER EDITION v1.2.2 • COMBAT ENGINE & CRAFTING", fr: "EDITION SERVEUR v1.2.2 • MOTEUR DE COMBAT & CRAFTS" },
     title: { en: "Epic Knights Frontier — Disclaimer, Balance & Overview", fr: "Epic Knights Frontier — Attribution, Equilibrage & Presentation" },
     subtitle: {
-      en: "Complete technical & crafting guide to the Frontier-rebalanced adaptation of Magistu's Epic Knights mod: 58 full armor sets, 1,332 armors, 302 nerfed weapons, and 1,584 recipes.",
-      fr: "Guide complet de l'adaptation reequilibree d'Epic Knights pour The Frontier : 58 sets complets, 1 332 armures, 302 armes reequilibrees et 1 584 recettes.",
+      en: "Complete technical & crafting guide to the Frontier-rebalanced adaptation of Magistu's Epic Knights mod: 58 full armor sets, 1,332 armors, 302 weapons with 9 combat archetypes & kinetic lances, and 1,627 recipes.",
+      fr: "Guide complet de l'adaptation reequilibree d'Epic Knights pour The Frontier (v1.2.2) : 58 sets complets, 1 332 armures, 302 armes avec 9 archetypes de combat & charges cinetiques, et 1 627 recettes.",
     },
     sections: [
       {
@@ -57,10 +57,10 @@ window.EK_GUIDE_MODULES = [
           },
           rows: [
             ["<strong>Armor Protection</strong>", { en: "Varying non-vanilla values breaking progression", fr: "Valeurs disparates depassant les paliers vanilla" }, { en: "Strict 4-Tier Vanilla Parity: <strong>T1 Leather (1/3/2/1)</strong>, <strong>T2 Iron (2/6/5/2)</strong>, <strong>T3 Diamond (3/8/6/3)</strong>, <strong>T4 Netherite (3/8/6/3 + Fire Res)</strong>.", fr: "Parite Vanilla stricte en 4 paliers : <strong>T1 Cuir (1/3/2/1)</strong>, <strong>T2 Fer (2/6/5/2)</strong>, <strong>T3 Diamant (3/8/6/3)</strong>, <strong>T4 Netherite (3/8/6/3 + Ignifuge)</strong>." }],
-            ["<strong>Weapon Damage</strong>", { en: "10–15+ burst hits & dual-wield/two-handed script overrides", fr: "Degats 10–15+ et scripts two-handed / dual-wield" }, { en: "All 302 weapons rebalanced (<code>v1.2.0</code>): strict damage ceiling <strong>10</strong>, 9 combat archetypes with real scripted passives, 2H weapons gain <strong>+1 to +3 blocks reach (-5% atk speed)</strong>, short daggers/sai get <strong>-1 block reach & Fast swing</strong>, other 1H weapons <strong>-2% atk speed</strong>.", fr: "302 armes reequilibrees (<code>v1.2.0</code>) : plafond strict a <strong>10 degats</strong>, 9 categories d'armes avec bonus de style scriptes, armes 2 Mains <strong>+1 a +3 blocs de portee (-5% vitesse)</strong>, dagues/armes courtes <strong>-1 bloc de portee & rapide</strong>, autres 1 Main <strong>-2% vitesse</strong>." }],
-            ["<strong>Netherite Upgrades</strong>", { en: "Missing on most Epic Knights sets", fr: "Absentes sur la majorite des armures" }, { en: "Added <strong>324 Smithing Table upgrade recipes</strong> converting every T3 Diamond piece into T4 Netherite with <code>fire_resistant: true</code> + Forge Toughness/KB synergy.", fr: "Ajout de <strong>324 recettes Table de Forgeron</strong> transformant chaque piece T3 Diamant en T4 Netherite ignifuge + synergie Toughness/KB dans <code>JobsSkillsBP</code>." }],
-            ["<strong>Steel Economy</strong>", { en: "Free furnace smelting Iron -> Steel", fr: "Fonte directe Fer -> Acier au fourneau" }, { en: "Removed free furnace Steel smelting! Requires <strong>Blacksmith 3-Zone Blast Furnace</strong> (or Forge Anvil) for Steel Ingots, and Diamonds or Blacksmith Anvil for Steel Plates.", fr: "Fonte gratuite en fourneau supprimee ! Exige le <strong>Forgeron Haut-Fourneau 3 zones</strong> pour les lingots, puis Diamant ou Enclume Forgeron pour les Plaques." }],
-            ["<strong>Performance & Inventory</strong>", { en: "Ticking dynamic properties & 1,600 flat creative icons", fr: "Proprietes dynamiques + inventaire creatif surcharge" }, { en: "<strong>0 BP scripts</strong>, <strong>0 custom runtime entities</strong>, <strong>0 placeable blocks / helmet displays</strong>, <strong>6 collapsible Creative folders</strong> (<code>1.21.60</code> catalog), upgraded Java-style item icons.", fr: "<strong>0 script BP</strong>, <strong>0 entite serveur</strong>, <strong>0 bloc posable / presentoir</strong>, <strong>6 dossiers Creatifs repliables</strong> (catalogue <code>1.21.60</code>), textures Java nettes." }],
+            ["<strong>Weapon Damage & Combat Engine (v1.2.2)</strong>", { en: "Unbalanced bursts & legacy offhand overrides", fr: "Degats desequilibres" }, { en: "302 weapons rebalanced across Wood/Gold (<code>4–5</code>), Stone (<code>5–6</code>), Iron (<code>6–7</code>), Steel (<code>2–8</code>), Diamond (<code>7–9</code>), Netherite (<code>8–10</code>) + dedicated Script Combat Engine (<code>450/510/525 ms</code> cadence, 9 archetype passives, extended reach <code>4.5–6.5</code> blocks, 12 kinetic charge lances/spears).", fr: "302 armes calibrees : Bois/Or (<code>4–5</code>), Pierre (<code>5–6</code>), Fer (<code>6–7</code>), Acier (<code>2–8</code>), Diamant (<code>7–9</code>), Netherite (<code>8–10</code>) + Moteur de Combat (cadence <code>450/510/525 ms</code>, 9 archetypes tactiques, portee <code>4,5–6,5</code> blocs, 12 lances/piques a charge cinetique)." }],
+            ["<strong>Netherite Upgrades</strong>", { en: "Missing on most Epic Knights sets", fr: "Absentes sur la majorite des armures & armes" }, { en: "Added <strong>358 Smithing Table upgrade recipes</strong> (<strong>324 T3 Armors + 34 Diamond Weapons</strong> -> T4 Netherite with <code>fire_resistant: true</code> + Forge Toughness/KB synergy).", fr: "Ajout de <strong>358 recettes Table de Forgeron</strong> (<strong>324 Armures T3 + 34 Armes Diamant</strong> -> T4 Netherite ignifuge + synergie Toughness/KB dans <code>JobsSkillsBP</code>)." }],
+            ["<strong>Steel Economy & Missing Crafts</strong>", { en: "Free furnace smelting + missing ek_plus crafts", fr: "Fonte directe gratuite + crafts manquants" }, { en: "Blacksmith 3-Zone Blast Furnace for Steel Ingots, Diamonds or Blacksmith Anvil for Steel Plates, plus <strong>9 newly added <code>ek_plus</code> Steel/Training weapon crafts</strong> (<code>1,627</code> total wiki crafts).", fr: "Haut-Fourneau 3 zones Forgeron pour l'Acier, Diamant ou Enclume Forgeron pour les Plaques, plus <strong>9 recettes ajoutees pour les armes <code>ek_plus</code></strong> (<code>1 627</code> recettes verifiees)." }],
+            ["<strong>Performance & Inventory</strong>", { en: "Heavy legacy listeners & 1,600 flat creative icons", fr: "Ecoutes lourdes + inventaire creatif surcharge" }, { en: "Lean Combat Engine (<code>FrontierEK_BP/scripts/main.js</code>) for reach/cadence/archetypes, native Bedrock <code>kinetic_weapon</code> + 1st/3rd person lance charge animations, <strong>6 collapsible Creative folders</strong>.", fr: "Moteur Combat leger (<code>FrontierEK_BP/scripts/main.js</code>), composant natif <code>kinetic_weapon</code> + animations de charge 1re/3e personne sur 12 lances, <strong>6 dossiers Creatifs repliables</strong>." }],
           ],
         },
       },
@@ -115,7 +115,7 @@ window.EK_GUIDE_MODULES = [
       },
       {
         num: "03",
-        title: { en: "Netherite Smithing Upgrades (324 Recipes) + Blacksmith Forging", fr: "Ameliorations Netherite (324 Recettes) + Forge Forgeron" },
+        title: { en: "Netherite Smithing Upgrades (358 Recipes: 324 Armors + 34 Weapons)", fr: "Ameliorations Netherite (358 Recettes : 324 Armures + 34 Armes)" },
         sampleSmithing: "knights:gothic_armour_netherite",
         callouts: [
           {
@@ -123,12 +123,12 @@ window.EK_GUIDE_MODULES = [
             title: { en: "Double Progression: Smithing Table + Blacksmith 3-Stage Forge", fr: "Double Progression : Table de Forgeron + Forge 3 Etapes" },
             items: {
               en: [
-                "All <strong>324 T3 Diamond items</strong> upgrade 1:1 on a <strong>Smithing Table</strong> using <code>1x Netherite Upgrade Template + Base Armor + 1x Netherite Ingot</code>.",
+                "All <strong>324 T3 Diamond armors</strong> AND all <strong>34 Diamond weapons</strong> upgrade 1:1 on a <strong>Smithing Table</strong> using <code>1x Netherite Upgrade Smithing Template + Diamond Base + 1x Netherite Ingot</code>.",
                 "Every resulting T4 piece gains native <code>fire_resistant: true</code> plus <strong>JobsSkillsBP Netherite Synergy</strong> (<code>+2%</code> Armor Toughness on heavy hits per piece, <code>+10%</code> Knockback Resistance per piece = max <code>+8% / +40%</code>).",
                 "Every FrontierEK armor and melee weapon can ALSO be tempered through the <strong>Blacksmith 3-Stage Forge</strong> (Furnace -> Forge Hammer Anvil -> Cauldron) to roll <code>[1/5]–[5/5] Masterwork</code> bonuses!",
               ],
               fr: [
-                "Les <strong>324 pieces T3 Diamant</strong> s'ameliorent 1:1 en <strong>Table de Forgeron</strong> (<code>Modele Amelioration Netherite + Armure Base + Lingot Netherite</code>).",
+                "Les <strong>324 armures T3 Diamant</strong> ET les <strong>34 armes Diamant</strong> s'ameliorent 1:1 en <strong>Table de Forgeron</strong> (<code>Modele Amelioration Netherite + Base Diamant + Lingot Netherite</code>) — elles ne s'affichent donc pas dans le livre d'etabli classique.",
                 "Chaque piece T4 recoit <code>fire_resistant: true</code> (ne brule pas dans la lave) et la <strong>Synergie Netherite de JobsSkillsBP</strong> (<code>+2%</code> Armor Toughness / piece des 4 degats, <code>+10%</code> anti-recul / piece = max <code>+8% / +40%</code>).",
                 "Toutes les armures et armes FrontierEK passent aussi dans la <strong>Forge 3 Etapes du Forgeron</strong> pour obtenir jusqu'a 3 stats <code>[5/5] Chef-d'Oeuvre</code> !",
               ],
@@ -142,47 +142,43 @@ window.EK_GUIDE_MODULES = [
   {
     id: "ek-weapons-balance",
     groupId: "guide",
-    kicker: { en: "302 MELEE WEAPONS • 3 BOWS • HORSE BARDING", fr: "302 ARMES MELEE • 3 ARCS • BARDING CHEVAL" },
-    title: { en: "Rebalanced Weapons (Nerf Report), Bows & Barding", fr: "Armes Reequilibrees (Rapport de Nerf), Arcs & Barding" },
+    kicker: { en: "302 MELEE WEAPONS • 9 ARCHETYPES • KINETIC CHARGE", fr: "302 ARMES MELEE • 9 ARCHETYPES • CHARGE CINETIQUE" },
+    title: { en: "Weapons Balance (v1.2.2), Combat Archetypes, Bows & Barding", fr: "Armes (v1.2.2), Archetypes de Combat, Arcs & Barding" },
     subtitle: {
-      en: "Exact damage values across all 96 weapon archetypes after our server nerf, plus Epic Knights Longbow, Saracen Bow, Yumi Bow, and Knight Horse Barding.",
-      fr: "Tableau exact des degats sur les 96 types d'armes apres notre reequilibrage serveur, incluant les 3 Arcs speciaux et l'armure de cheval.",
+      en: "Exact damage values verified from FrontierEK_BP v1.2.2, plus attack cadences, extended reach, the 9 combat passives, and 12 native Bedrock kinetic charge lances & spears.",
+      fr: "Valeurs exactes verifiees dans FrontierEK_BP v1.2.2, plus cadences d'attaque, portee etendue, 9 passifs d'archetype et 12 lances/piques a charge cinetique.",
     },
     sections: [
       {
         num: "01",
-        title: { en: "Complete Weapon Nerf Tiers (302 Melee Weapons)", fr: "Paliers de Degats Apres Nerf (302 Armes)" },
+        title: { en: "Complete Weapon Damage Tiers (v1.2.2 — 302 Melee Weapons)", fr: "Paliers de Degats Exacts (v1.2.2 — 302 Armes)" },
         table: {
           headers: {
             en: ["Material Tier", "Weapon Count", "Light / Daggers", "Standard 1-Hand", "Heavy 2-Handed*"],
             fr: ["Palier Materiau", "Quantite", "Legeres / Dagues", "Standard 1 Main", "Lourdes 2 Mains*"],
           },
           rows: [
-            ["<strong>Special Training / Rust</strong>", "5 weapons", "<code>2</code> (Training Sword) • <code>4</code> (Bo Staff)", "<code>5–6</code> (Messer / Rusted)", "<code>7</code> (Rich Steel Saxon Sword / Rusted Bastard & Heavy Mace)"],
+            ["<strong>Training / Staff / Rusted</strong>", "5 weapons", "<code>2</code> (Training Sword) • <code>4</code> (Bo Staff)", "<code>5</code> (Rusted Bastard Sword / Mace)", "—"],
             ["<strong>Wood & Gold</strong>", "69 weapons", "—", "<code>4</code> (Arming Sword / Katana / Shortsword)", "<code>5</code> (Claymore / Halberd / Pike / Lance)"],
             ["<strong>Stone</strong>", "34 weapons", "—", "<code>5</code> (Shortsword / Dao / Stiletto)", "<code>6</code> (Claymore / Bardiche / Morningstar)"],
-            ["<strong>Iron & Copper-Tier</strong>", "37 weapons", "—", "<code>6</code> (Arming Sword / Noble Sword)", "<code>7</code> (Bastard Sword / Halberd / Estoc)"],
-            ["<strong>Steel (FrontierEK Core)</strong>", "94 weapons", "<code>5</code> (Daggers) • <code>6</code> (Rapier / Sabre)", "<code>6</code> (Arming / Falcon / Messer)", "<code>8</code> (German Greatsword / Swiss Halberd / Poleaxe / Claymore / Spear)"],
-            ["<strong>Diamond</strong>", "34 weapons", "—", "<code>7</code> (Katana / Dao / Arming Sword)", "<code>9</code> (Claymore / Zweihander / Naginata / Heavy Warhammer)"],
-            ["<strong>Netherite (Fireproof)</strong>", "34 weapons", "—", "<code>8</code> (Arming Sword / Katana / Scimitar)", "<code>10</code> (Claymore / Halberd / Odachi / Pike)"],
+            ["<strong>Iron & Bronze-Tier</strong>", "37 weapons", "—", "<code>6</code> (Arming Sword / Noble Sword)", "<code>7</code> (Bastard Sword / Halberd / Estoc)"],
+            ["<strong>Steel (FrontierEK Core)</strong>", "94 weapons", "<code>4</code> (Rondel / Parrying / Stylet / Dagger)", "<code>6–7</code> (Longsword / Rapier / Sabre / Spear / Messer)", "<code>8</code> (Claymore / Swiss Halberd / Poleaxe / Greatsword)"],
+            ["<strong>Diamond</strong>", "34 weapons", "—", "<code>7–8</code> (Katana / Dao / Arming Sword)", "<code>9</code> (Claymore / Zweihander / Naginata / Heavy Warhammer)"],
+            ["<strong>Netherite (Fireproof)</strong>", "34 weapons", "—", "<code>8–9</code> (Arming Sword / Katana / Scimitar)", "<code>10</code> (Claymore / Halberd / Odachi / Estoc)"],
           ],
         },
         callouts: [
           {
             kind: "info",
-            title: { en: "Reach (-1 to +3 Blocks), Attack Speed, Archetypes & Max 10 Damage (v1.2.0)", fr: "Portee (-1 a +3 Blocs), Vitesse, Categories & Plafond 10 Degats (v1.2.0)" },
+            title: { en: "v1.2.2 Combat Cadence & Reach Overview", fr: "Cadence d'Attaque & Portee Etendue (v1.2.2)" },
             items: {
               en: [
-                "<strong>Maximum damage is strictly capped at 10</strong> across all 302 weapons (Netherite Heavy = 10, Diamond Heavy = 9, Steel Heavy = 8).",
-                "<strong>Extended & Reduced Reach (-1 to +3 blocks):</strong> Daggers, Stilettos, Sai, Sickles & Wakizashi have <strong>-1 block reach (2.0m) &amp; Fast swing</strong> (450ms); Greatswords / Claymores / Bastard Swords / Heavy Axes gain <strong>+1 block</strong> (4.0m); Halberds, Spears, Glaives &amp; Naginatas gain <strong>+2 blocks</strong> (5.0m); Pikes, Lances &amp; Ahlspiesses gain <strong>+3 blocks</strong> (6.0m).",
-                "<strong>Attack speed balance:</strong> Two-handed heavy weapons attack <strong>5% slower</strong> (525ms); standard one-handed weapons <strong>2% slower</strong> (510ms); Daggers &amp; short blades strike faster (450ms).",
-                "<strong>9 Playstyle Archetypes (shown in item names):</strong> Backstab +30% (Daggers), Armor Pierce +2 magic (Rapiers/Estocs), Bleed &amp; Swift (Curved blades), Duelist Guard (1H straight swords), Cleave 35% AoE (2H Greatswords), Shield Break &amp; Stun (Maces/Warhammers), Execute +25% &lt;40% HP (Axes), Anti-Cavalry +35% + Charge (Polearms/Lances), Knockback &amp; Agility (Bo Staff).",
+                "<strong>Attack Cadence Enforcement:</strong> Daggers (<code>450 ms</code>), 1-Handed weapons (<code>510 ms</code>), Two-Handed heavy weapons (<code>525 ms</code>).",
+                "<strong>Extended Reach:</strong> Tagged weapons strike farther via server raycast & <code>piercing_weapon</code>: <code>Reach +1</code> = <strong>4.5b</strong> (6.5b Creative), <code>Reach +2</code> = <strong>5.5b</strong> (7.8b), <code>Reach +3</code> = <strong>6.5b</strong> (9.0b).",
               ],
               fr: [
-                "<strong>Degats maximaux plafonnes a 10</strong> sur les 302 armes (Netherite Lourdes = 10, Diamant Lourdes = 9, Acier Lourdes = 8).",
-                "<strong>Portee differenciee (-1 a +3 blocs) :</strong> Dagues, Stylets, Sai, Faucilles &amp; Wakizashi ont <strong>-1 bloc de portee (2,0m) et attaque rapide</strong> (450ms) ; Claymores, Zweihanders, Epees Batardes, Haches/Masses 2M <strong>+1 bloc</strong> (4,0m) ; Hallebardes, Lances, Glaives &amp; Naginatas <strong>+2 blocs</strong> (5,0m) ; Piques, Lances de chevalerie &amp; Ahlspiess <strong>+3 blocs</strong> (6,0m).",
-                "<strong>Vitesse d'attaque :</strong> <strong>-5%</strong> sur toutes les armes a 2 mains (525ms), <strong>-2%</strong> sur les armes 1 main standard (510ms), et frappe rapide sur les dagues/armes courtes (450ms).",
-                "<strong>9 Bonus de Style de Jeu (affiches sur les items) :</strong> Backstab +30% (Dagues), Perce-Armure +2 magiques (Rapieres/Estocs), Saignement &amp; Velocite (Katanas/Sabres/Cimeterres), Garde de Duelliste (Epees 1M), Fauche 35% AoE (Grandes epees 2M), Brise-Bouclier &amp; Choc (Masses/Marteaux), Execution +25% sous 40% PV (Haches), Anti-Cavalerie +35% (Hallebardes/Piques/Lances), Recul &amp; Agilite (Batons).",
+                "<strong>Cadence de Frappe :</strong> Dagues (<code>450 ms</code>), 1 Main (<code>510 ms</code>), 2 Mains Lourdes (<code>525 ms</code>).",
+                "<strong>Portee Etendue :</strong> <code>Reach +1</code> = <strong>4,5 blocs</strong>, <code>Reach +2</code> = <strong>5,5 blocs</strong>, <code>Reach +3</code> = <strong>6,5 blocs</strong> (raycast + <code>piercing_weapon</code> natif).",
               ],
             },
           },
@@ -202,6 +198,32 @@ window.EK_GUIDE_MODULES = [
             ["<strong>Saracen Bow</strong>", "<code>knights:saracen_bow</code>", "384", { en: "Eastern composite recurve bow — receives <strong>Hunter Keen Bow I–III</strong>.", fr: "Arc composite oriental — compatible <strong>Tir Precis I–III du Chasseur</strong>." }],
             ["<strong>Yumi Bow</strong>", "<code>knights:yumi_bow</code>", "384", { en: "Asymmetric Japanese longbow — receives <strong>Hunter Keen Bow I–III</strong>.", fr: "Arc japonais asymetrique — compatible <strong>Tir Precis I–III du Chasseur</strong>." }],
             ["<strong>Knight Horse Barding</strong>", "<code>knights:knights_barding</code>", "Horse Armor (Prot 11)", { en: "Crafted medieval caparisoned horse armor (`slot.armor.body`).", fr: "Armure caparaçonnee historique pour chevaux (`slot.armor.body`)." }],
+          ],
+        },
+      },
+      {
+        num: "03",
+        title: { en: "v1.2.2 Combat Archetypes (9 Families) & Kinetic Charge Spears", fr: "Archetypes de Combat v1.2.2 (9 Familles) & Charges Cinetiques" },
+        lead: {
+          en: "Every weapon carries a combat archetype tag triggered by FrontierEK_BP's script engine, while all 12 Lances & Spears also use native Bedrock kinetic charge physics and custom 1st/3rd person animations.",
+          fr: "Chaque arme possede un archetype de combat gere par FrontierEK_BP, et les 12 Lances & Piques utilisent la mécanique native Bedrock de charge cinetique avec animations 1re et 3e personne.",
+        },
+        table: {
+          headers: {
+            en: ["Archetype Tag", "Weapon Count", "Exact Passive Effect (Verified in scripts/main.js)"],
+            fr: ["Archetype", "Nombre", "Effet Exact (Verifie dans scripts/main.js)"],
+          },
+          rows: [
+            ["<strong>Cleave</strong> (<code>cat_cleave</code>)", "56 weapons", { en: "Deals <code>+35%</code> cleave splash damage to up to <strong>3 nearby enemies</strong> within <code>2.6</code> blocks.", fr: "Inflige <code>+35%</code> de degats de fente jusqu'a <strong>3 cibles proches</strong> dans <code>2,6</code> blocs." }],
+            ["<strong>Polearm</strong> (<code>cat_polearm</code>)", "78 weapons", { en: "Anti-cavalry/sprint: <code>+35%</code> dmg vs mounts/riders/sprinters + knockback push; Chivalry Lances add another <code>+35%</code> while mounted.", fr: "Anti-cavalerie : <code>+35%</code> vs montures/cavaliers/sprinters + recul ; Chivalry Lances ajoutent encore <code>+35%</code> a cheval." }],
+            ["<strong>Bleed</strong> (<code>cat_bleed</code>)", "42 weapons", { en: "Grants attacker <code>Speed I (1.5s)</code> on hit + <code>30%</code> chance to inflict <code>Wither I (2s)</code>.", fr: "Confere <code>Vitesse I (1,5s)</code> + <code>30%</code> de chance d'appliquer <code>Wither I (2s)</code>." }],
+            ["<strong>Blunt</strong> (<code>cat_blunt</code>)", "34 weapons", { en: "Inflicts <code>Slowness I (2s)</code> + <code>Weakness I (1.5s)</code>; deals <code>+1</code> bonus dmg vs targets wearing 3+ armor pieces.", fr: "Applique <code>Lenteur I (2s)</code> + <code>Faiblesse I (1,5s)</code> et <code>+1</code> degat brut contre cibles en armure (3+ pieces)." }],
+            ["<strong>Duelist</strong> (<code>cat_duelist</code>)", "32 weapons", { en: "Grants wielder <code>Resistance I (1.5s)</code> upon landing a melee strike.", fr: "Accorde <code>Resistance I (1,5s)</code> au porteur a chaque coup touche." }],
+            ["<strong>Dagger</strong> (<code>cat_dagger</code>)", "29 weapons", { en: "Fastest <code>450 ms</code> cadence, grants <code>Speed I (1.5s)</code>, and deals <strong>+30% backstab crit</strong> when striking from behind.", fr: "Cadence rapide <code>450 ms</code>, accorde <code>Vitesse I (1,5s)</code> et <strong>+30% degat critique</strong> dans le dos." }],
+            ["<strong>Axe</strong> (<code>cat_axe</code>)", "21 weapons", { en: "Executes wounded targets below <code>40% HP</code> with <code>+25%</code> bonus damage + <code>Slowness I (1s)</code>.", fr: "Execute les cibles sous <code>40% PV</code> avec <code>+25%</code> de degats bonus + <code>Lenteur I (1s)</code>." }],
+            ["<strong>Pierce</strong> (<code>cat_pierce</code>)", "8 weapons", { en: "Bypass hit: deals <code>+2</code> armor-piercing magic damage when the victim wears any armor piece.", fr: "Perce-armure : inflige <code>+2</code> degats magiques bruts des que la cible porte de l'armure." }],
+            ["<strong>Staff</strong> (<code>cat_staff</code>)", "2 weapons", { en: "Strong defensive knockback push (<code>0.85h / 0.3v</code>) + grants <code>Speed I (2s)</code>.", fr: "Repousse fortement l'adversaire (<code>0,85h / 0,3v</code>) + accorde <code>Vitesse I (2s)</code>." }],
+            ["<strong>Kinetic Charge</strong> (<code>12 Lances & Spears</code>)", "12 weapons", { en: "7 Chivalry Lances + <code>steel_lance</code> + 4 <code>steel_*spear*</code>: native <code>minecraft:kinetic_weapon</code>, <code>melee_spear</code> enchant slot, and custom 1st/3rd person charge animations.", fr: "7 Chivalry Lances + <code>steel_lance</code> + 4 <code>steel_*spear*</code> : composant natif <code>minecraft:kinetic_weapon</code>, slot <code>melee_spear</code> et animations 1re/3e personne." }],
           ],
         },
       },

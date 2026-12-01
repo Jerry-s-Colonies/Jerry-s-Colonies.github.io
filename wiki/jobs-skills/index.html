@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jobs &amp; Skill Trees Wiki — The Frontier</title>
   <link rel="icon" href="../assets/img/jobs_skills_icon.png" type="image/png" />
-  <link rel="stylesheet" href="../assets/css/oreui-wiki.css?v=20261126font" />
+  <link rel="stylesheet" href="../assets/css/oreui-wiki.css?v=20261201ia" />
   <link rel="stylesheet" href="../../assets/css/frontier-account.css?v=20261127acc" />
 </head>
 
@@ -26,9 +26,9 @@
 
     <div class="topbar-search">
       <input id="globalSearch" type="search" autocomplete="off"
-        data-ph-en="Search professions, 156 skills, forge stats, leather tanning, war seals..."
-        data-ph-fr="Rechercher metiers, 156 competences, forge, tannage, sceaux..."
-        placeholder="Search professions, 156 skills, forge stats, leather tanning, war seals..." />
+        data-ph-en="Search professions, 174 skills, forge stats, aircraft assembly, war seals..."
+        data-ph-fr="Rechercher metiers, 174 competences, forge, aeronefs, sceaux..."
+        placeholder="Search professions, 174 skills, forge stats, aircraft assembly, war seals..." />
       <span class="search-kbd">Ctrl+K</span>
       <div class="search-dropdown" id="searchDropdown"></div>
     </div>
@@ -56,8 +56,8 @@
     </div>
   </div>
 
-  <script src="../assets/js/vanilla-icons.js?v=20261124ek"></script>
-  <script src="../assets/js/wiki-core.js?v=20261126nat"></script>
+  <script src="../assets/js/vanilla-icons.js?v=20261201ia"></script>
+  <script src="../assets/js/wiki-core.js?v=20261201ia"></script>
   <script src="data/jobs-data.js"></script>
   <script src="data/guide-core-blacksmith.js"></script>
   <script src="data/guide-all-professions.js"></script>
@@ -70,11 +70,11 @@
 
       const NAV_GROUPS = [
         { id: "core-system", label: { en: "Core System", fr: "Systeme General" } },
-        { id: "professions", label: { en: "Professions (8 Roles)", fr: "Metiers (8 Roles)" } },
+        { id: "professions", label: { en: "Professions (9 Roles)", fr: "Metiers (9 Roles)" } },
       ];
 
       const ENCYCLOPEDIAS = [
-        { id: "enc-trees", label: { en: "Interactive 13x9 Skill Trees", fr: "Arbres 13x9 Interactifs" }, count: JS.totalSkills || 156 },
+        { id: "enc-trees", label: { en: "Interactive 13x9 Skill Trees", fr: "Arbres 13x9 Interactifs" }, count: JS.totalSkills || 174 },
         { id: "enc-items", label: { en: "Items, Recipes & 3D Bar", fr: "Objets, Recettes & Barre 3D" }, count: (JS.items?.length || 0) + (JS.entities?.length || 0) },
         { id: "enc-consumables", label: { en: "Artisan Buffs Lab", fr: "Labo Buffs Artisanaux" }, count: 5 },
       ];
@@ -110,6 +110,7 @@
         "minecraft:composter": { en: "Composter", fr: "Composteur" },
         "minecraft:barrel": { en: "Barrel", fr: "Tonneau" },
         "minecraft:fletching_table": { en: "Fletching Table", fr: "Table d'Archerie" },
+        "minecraft:smithing_table": { en: "Smithing Table", fr: "Table de Forgeron" },
       };
 
       const STAT_LABELS = {
@@ -616,7 +617,7 @@
 
         main.innerHTML = `
           <div class="oreui-panel chapter-header">
-            <span class="chapter-kicker">${lang === "fr" ? "ENCYCLOPEDIE DAG • 8 ARBRES • 156 NOEUDS" : "DAG ENCYCLOPEDIA • 8 TREES • 156 NODES"}</span>
+            <span class="chapter-kicker">${lang === "fr" ? "ENCYCLOPEDIE DAG • 9 ARBRES • 174 NOEUDS" : "DAG ENCYCLOPEDIA • 9 TREES • 174 NODES"}</span>
             <h1>${lang === "fr" ? "Explorateur des Arbres de Competences (13x9)" : "Interactive 13x9 Skill Trees Explorer"}</h1>
             <p>${lang === "fr" ? "Selectionnez un metier et cliquez sur n'importe quel noeud de la grille 13x9 pour afficher ses prerequis, ses suites et ses effets exacts." : "Select any profession and click any node in the 13x9 DAG grid to inspect its prerequisites, children, cost, and exact in-game behavior."}</p>
           </div>
