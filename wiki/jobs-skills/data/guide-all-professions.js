@@ -593,10 +593,10 @@
               step: "2",
               title: { en: "Exclusive Repairs & Overhaul Tuning", fr: "Reparations Exclusives & Menu Overhaul" },
               icons: ["assets/items/engineer_wrench.png", "../assets/vanilla/iron_ingot.png", "../assets/vanilla/copper_ingot.png"],
-              badge: { en: "Sneak + Click Aircraft w/ Wrench", fr: "Sneak + Clic Aeronef avec Cle" },
+              badge: { en: "Wrench Required • Sneak + Click Overhaul", fr: "Cle Obligatoire • Sneak + Clic Overhaul" },
               desc: {
-                en: "Only Engineers can repair aircraft (<code>+8% to +24%</code> HP/ingot + <code>+4%</code> Wrench bonus). <strong>Sneak + Click</strong> an aircraft with your Wrench to install Speed, Hull, Fuel & Overclock tunings.",
-                fr: "Seul l'Ingenieur peut reparer un aeronef (<code>+8% a +24%</code> PV/lingot + <code>+4%</code> Cle). <strong>Sneak + Clic</strong> avec la Cle sur un appareil pour regler Vitesse, Coque, Carburant & Surcadençage.",
+                en: "Only Engineers holding an <strong>Engineer Wrench</strong> can repair aircraft: <code>2x Iron Ingot + 1x Copper Ingot</code> per strike (<code>+8% to +24%</code> HP + <code>+4%</code> Wrench bonus), or <strong>Full Precision Repair</strong> (<code>3–24x Iron + 2–12x Copper</code>) inside the <strong>Sneak + Click</strong> Overhaul menu alongside Speed, Hull, Fuel &amp; Overclock tunings.",
+                fr: "Seul l'Ingenieur tenant une <strong>Cle d'Ingenieur</strong> en main peut reparer un aeronef : <code>2x Lingot de fer + 1x Lingot de cuivre</code> par coup (<code>+8% a +24%</code> PV + <code>+4%</code> Cle), ou <strong>Reparation Complete</strong> (<code>3–24x Fer + 2–12x Cuivre</code>) via <strong>Sneak + Clic</strong> dans le menu Overhaul.",
               },
             },
             {
