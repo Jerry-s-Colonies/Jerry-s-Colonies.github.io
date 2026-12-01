@@ -200,6 +200,7 @@ function applyServerStatusUi({ online, players, version }) {
     const statusLabel = document.getElementById('server-status-label');
 
     if (badge) badge.classList.toggle('is-offline', !online);
+    if (badge) badge.classList.toggle('is-online', online);
     if (badgeLbl) {
         badgeLbl.textContent = online
             ? (Number.isFinite(players) ? `Online Now · ${players} Players` : 'Online Now')

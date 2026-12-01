@@ -1,104 +1,130 @@
-html, body {
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
-    background: #1a1a1a;
-    font-synthesis: none;
+@font-face {
+    font-family: 'MinecraftTen';
+    src: url('assets/fonts/MinecraftTen-VGORe.ttf') format('truetype');
+    font-display: swap;
 }
 
 @font-face {
     font-family: 'MinecraftRegular';
     src: url('assets/fonts/MinecraftRegular-Bmg3.otf') format('opentype');
-    font-weight: 100 900;
-    font-style: normal;
     font-display: swap;
 }
 
-@font-face {
-    font-family: 'MinecraftTen';
-    src: url('assets/fonts/MinecraftTen-VGORe.ttf') format('truetype');
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: #090e20;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+.site-map-page {
+    --map-header-height: 64px;
+    --bg-panel: #11182e;
+    --bg-input: #090e20;
+    --text-main: #f6f7fb;
+    --text-secondary: #a7b0c5;
+    --border-dark: rgba(172, 188, 224, .2);
+    --border-inner: transparent;
+    --gold: #ff777d;
 }
 
 .site-tab-bar {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
-    gap: 4px;
-    position: absolute;
-    top: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 1000;
-    background: linear-gradient(#4a4a4a, #313131);
-    border: 2px solid #1a1a1a;
-    border-radius: 5px;
-    box-shadow:
-        inset 0 0 0 1px #6e6e6e,
-        0 3px 4px rgba(0, 0, 0, 0.45);
-    padding: 5px;
+    gap: 24px;
+    height: var(--map-header-height);
+    padding: 0 24px;
+    border-bottom: 1px solid rgba(172, 188, 224, .15);
+    background: #090e20;
+    color: #f6f7fb;
+}
+
+.site-map-brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 11px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.site-map-brand img {
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
     image-rendering: pixelated;
-    max-width: calc(100vw - 16px);
 }
 
-@media (max-width: 560px) {
-    .site-tab-bar {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-}
-
-.site-tab {
-    font-family: 'MinecraftTen', 'MinecraftRegular', monospace;
-    font-size: 13px;
-    font-weight: 400;
-    letter-spacing: 0.08em;
-    word-spacing: 0.14em;
+.site-map-brand span {
+    font-family: 'MinecraftTen', sans-serif;
+    font-size: 17px;
+    letter-spacing: .04em;
     text-transform: uppercase;
-    color: #fff;
-    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.65);
-    background: linear-gradient(#6c6c6c, #464646);
-    border: 2px solid #1a1a1a;
-    border-radius: 3px;
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.25),
-        inset 0 -2px 0 rgba(0, 0, 0, 0.35);
-    padding: 6px 14px;
-    cursor: pointer;
     white-space: nowrap;
 }
 
-.site-tab:hover {
-    background: linear-gradient(#7c7c7c, #565656);
+.site-map-nav { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.site-tab {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 8px 12px;
+    border-radius: 7px;
+    color: #b7c0d0;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
-.site-tab:active {
-    box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.4);
-    transform: translateY(1px);
-}
+.site-tab-home:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+.site-tab-active { background: rgba(230, 43, 51, .14); color: #ff777d; }
 
-.site-tab-active {
-    background: linear-gradient(#e0525f, #8a1220);
-    border-color: #4d0f14;
+.site-tab-bar .fe-acct-mount { margin-left: auto; min-width: 0; }
+.site-map-page .site-tab-bar .fe-acct-trigger {
+    min-height: 38px;
+    padding: 4px 10px 4px 6px;
+    border: 1px solid rgba(172, 188, 224, .2);
+    border-radius: 7px;
+    background: #192239;
+    box-shadow: none;
+    color: #f6f7fb;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
 }
-
-.site-tab-home {
-    background: linear-gradient(#5a8fc7, #35618f);
-    border-color: #1a3550;
-}
-
-.site-tab-home:hover {
-    background: linear-gradient(#6a9fd7, #45719f);
-}
+.site-map-page .site-tab-bar .fe-acct-trigger:hover { border-color: #ff777d; }
+.site-map-page .site-tab-bar .fe-acct-avatar { width: 24px; height: 24px; }
 
 .site-content-frame {
     position: absolute;
-    top: 0;
+    top: var(--map-header-height);
     left: 0;
     width: 100%;
-    height: 100%;
-    border: none;
+    height: calc(100% - var(--map-header-height));
+    border: 0;
+}
+
+.site-map-page :focus-visible { outline: 2px solid #ff7b7f; outline-offset: 3px; }
+.site-map-page .fe-acct-dialog { border: 1px solid rgba(172, 188, 224, .2); box-shadow: 0 18px 44px rgba(0, 0, 0, .5); }
+.site-map-page .fe-acct-title { font-family: inherit; font-weight: 700; letter-spacing: 0; }
+.site-map-page .fe-acct-close,
+.site-map-page .fe-acct-btn-primary { background: #e62b33; border-color: #e62b33; }
+
+@media (max-width: 640px) {
+    .site-map-page { --map-header-height: 60px; }
+    .site-tab-bar { gap: 8px; padding: 0 12px; }
+    .site-map-brand img { width: 34px; height: 34px; }
+    .site-map-brand span { display: none; }
+    .site-map-nav { gap: 2px; }
+    .site-tab { padding: 8px; font-size: 12px; }
+    .site-map-page .site-tab-bar .fe-acct-trigger-label { max-width: 76px; }
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <title>The Frontier World Map</title>
@@ -9,31 +9,23 @@
     <base href="/">
 
     <link rel="icon" type="image/png" href="assets/icons/logo.png">
-    <link rel="stylesheet" type="text/css" href="tabs.css?v=20261128tab">
+    <link rel="stylesheet" type="text/css" href="tabs.css?v=20261130map">
     <link rel="stylesheet" href="../assets/css/frontier-account.css?v=20261128acc" />
 </head>
 
-<body>
-    <div class="site-tab-bar">
-        <button class="site-tab site-tab-home" onclick="location.href='/'">&larr; Home</button>
-        <button class="site-tab site-tab-active" data-target="/servermap/">Server Map</button>
-    </div>
+<body class="site-map-page">
+    <header class="site-tab-bar">
+        <a class="site-map-brand" href="/" aria-label="The Frontier home">
+            <img src="assets/icons/logo.png" alt="">
+            <span>The Frontier</span>
+        </a>
+        <nav class="site-map-nav" aria-label="Map navigation">
+            <a class="site-tab site-tab-home" href="/">&larr; Home</a>
+            <span class="site-tab site-tab-active" aria-current="page">World Map</span>
+        </nav>
+    </header>
 
-    <iframe id="content-frame" class="site-content-frame" src="/servermap/" title="Jerry's Colonies"></iframe>
-
-    <script>
-        const tabs = document.querySelectorAll('.site-tab');
-        const frame = document.getElementById('content-frame');
-
-        tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                if (tab.classList.contains('site-tab-active')) return;
-                tabs.forEach(t => t.classList.remove('site-tab-active'));
-                tab.classList.add('site-tab-active');
-                frame.src = tab.dataset.target;
-            });
-        });
-    </script>
+    <iframe id="content-frame" class="site-content-frame" src="/servermap/" title="The Frontier world map"></iframe>
     <script src="../assets/js/frontier-skin3d.js?v=20261127s3d"></script>
     <script src="../assets/js/frontier-account.js?v=20261128acc"></script>
 </body>

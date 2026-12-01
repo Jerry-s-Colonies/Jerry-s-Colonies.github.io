@@ -15,7 +15,7 @@
     <meta property="og:url" content="https://thefrontiermc.net/">
     <meta property="og:image" content="https://thefrontiermc.net/assets/icons/logo.png">
     <meta property="og:site_name" content="The Frontier">
-    <meta name="theme-color" content="#8a1220">
+    <meta name="theme-color" content="#0b1025">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="You've Been Invited to The Frontier">
@@ -25,13 +25,13 @@
 
     <link rel="icon" type="image/png" href="assets/icons/logo.png">
     <link rel="preload" as="image" href="assets/backgrounds/1.png">
-    <link rel="stylesheet" type="text/css" href="landing.css?v=20261126live">
+    <link rel="stylesheet" type="text/css" href="landing.css?v=20261130status">
     <link rel="stylesheet" href="./assets/css/frontier-account.css?v=20261127acc" />
 </head>
 
 <body>
 
-    <nav class="landing-nav">
+    <nav class="landing-nav" aria-label="Main navigation">
         <div class="landing-nav-brand">
             <img src="assets/icons/logo.png" alt="The Frontier logo">
             <span>The Frontier</span>
@@ -67,15 +67,14 @@
         <div class="hero-content">
             <div class="hero-badge" id="hero-badge">
                 <span class="hero-badge-dot" id="hero-badge-dot"></span>
-                <span id="hero-badge-label">Online Now</span>
+                <span id="hero-badge-label">Checking server status&hellip;</span>
             </div>
-            <img class="hero-logo" src="assets/icons/logo.png" alt="The Frontier logo">
+            <p class="hero-eyebrow">Minecraft Bedrock Edition <span>/</span> A world shaped by you</p>
             <div class="hero-title-wrap">
                 <h1 class="hero-title">The Frontier</h1>
-                <span class="hero-splash">Bedrock Edition!</span>
             </div>
             <p class="hero-subtitle">
-                A Minecraft Bedrock server where you build nations, forge alliances, wage war, and govern your own citizens. Rules are primarily enforced by players, meaning justice is shaped by the community. Every decision has consequences, and the history of the world is written by players like you.
+                Build nations. Forge alliances. Make history. On The Frontier, the world is yours to shape and every decision leaves its mark.
             </p>
 
             <div class="hero-cta-row">
@@ -112,8 +111,8 @@
                     <span class="ip-box-label">Port</span>
                     <span class="ip-box-value">19132</span>
                 </div>
-                <button id="copy-ip-btn" class="oreui-btn ip-copy-btn" type="button">Copy</button>
-                <a id="play-server-btn" class="oreui-btn oreui-btn-primary ip-play-btn" href="minecraft://?addExternalServer=The%20Frontier|play.thefrontiermc.net:19132">Play</a>
+                <button id="copy-ip-btn" class="oreui-btn ip-copy-btn" type="button">Copy IP</button>
+                <a id="play-server-btn" class="oreui-btn oreui-btn-primary ip-play-btn" href="minecraft://?addExternalServer=The%20Frontier|play.thefrontiermc.net:19132">Play Now</a>
             </div>
         </div>
     </header>
@@ -127,15 +126,13 @@
         <div class="combo-panel oreui-panel">
             <div role="button" tabindex="0" id="server-half-btn" class="combo-half combo-half-server">
                 <div class="combo-half-head">
-                    <div class="stats-status">
-                        <span class="stats-status-dot is-online" id="server-status-dot"></span>
-                        <span id="server-status-label">Checking&hellip;</span>
+                    <div class="combo-heading">
+                        <span class="combo-overline">Minecraft Bedrock</span>
+                        <span class="combo-title">The Frontier Server</span>
                     </div>
-                    <div class="combo-half-head-actions">
-                        <a id="server-map-btn" class="map-jump-btn" href="/map/" aria-label="Open World Map">
-                            <img class="map-jump-icon" src="assets/icons/maplogo.webp" alt="">World Map
-                        </a>
-                        <span class="combo-half-tag">Tap to Copy IP</span>
+                    <div class="stats-status">
+                        <span class="stats-status-dot" id="server-status-dot"></span>
+                        <span id="server-status-label">Checking&hellip;</span>
                     </div>
                 </div>
 
@@ -152,6 +149,15 @@
                         <div class="stat-cell-value">Survival</div>
                         <div class="stat-cell-label">Gamemode</div>
                     </div>
+                </div>
+                <div class="combo-half-head-actions">
+                    <span class="combo-half-tag">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"></rect><path d="M16 8V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"></path></svg>
+                        Click to copy IP
+                    </span>
+                    <a id="server-map-btn" class="map-jump-btn" href="/map/" aria-label="Open World Map">
+                        <img class="map-jump-icon" src="assets/icons/maplogo.webp" alt="">World Map <span aria-hidden="true">&rarr;</span>
+                    </a>
                 </div>
             </div>
 
@@ -191,21 +197,25 @@
 
         <div class="features-grid">
             <div class="feature-card feature-card-nation oreui-panel">
+                <span class="feature-card-number">01 / Build</span>
                 <div class="feature-card-title">Start Something From Nothing</div>
                 <div class="feature-card-desc">Ever pictured yourself carving a patch of land into a country people
                     actually want to live in? Grab some friends, plant a flag, and see where it goes.</div>
             </div>
             <div class="feature-card feature-card-alliance oreui-panel">
+                <span class="feature-card-number">02 / Connect</span>
                 <div class="feature-card-title">Choose Your Neighbors Wisely</div>
                 <div class="feature-card-desc">Some of the best stories here start with two strangers agreeing not
                     to fight each other. Where that friendship goes next is entirely up to you.</div>
             </div>
             <div class="feature-card feature-card-war oreui-panel">
+                <span class="feature-card-number">03 / Conquer</span>
                 <div class="feature-card-title">Not Every Story Ends in Peace</div>
                 <div class="feature-card-desc">When talks break down, the only thing left to decide is who's still
                     standing. How far you're willing to go is a question only you can answer.</div>
             </div>
             <div class="feature-card feature-card-society oreui-panel">
+                <span class="feature-card-number">04 / Govern</span>
                 <div class="feature-card-title">Write Your Own Rules</div>
                 <div class="feature-card-desc">There's no rulebook telling you how to live here &mdash; just the
                     players around you, and whatever order you all decide to keep.</div>
@@ -221,9 +231,9 @@
 
         <div class="media-grid">
             <div class="media-frame media-carousel oreui-panel">
-                <button class="media-carousel-btn media-carousel-prev" id="carousel-prev" type="button" aria-label="Previous screenshot">&lsaquo;</button>
+                <button class="media-carousel-btn media-carousel-prev" id="carousel-prev" type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
                 <img id="carousel-image" src="assets/backgrounds/1.png" alt="Screenshot of The Frontier server">
-                <button class="media-carousel-btn media-carousel-next" id="carousel-next" type="button" aria-label="Next screenshot">&rsaquo;</button>
+                <button class="media-carousel-btn media-carousel-next" id="carousel-next" type="button" aria-label="Next screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
             </div>
             <div class="media-frame oreui-panel">
                 <iframe src="https://www.youtube.com/embed/InIni2iCDkM" title="The Frontier server trailer"
@@ -273,9 +283,9 @@
         <div class="footer-note">play.thefrontiermc.net : 19132 &middot; Minecraft Bedrock Edition</div>
     </footer>
 
-    <div id="toast" class="toast"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script src="landing.js?v=20261126live"></script>
+    <script src="landing.js?v=20261130redesign"></script>
     <script src="./assets/js/frontier-skin3d.js?v=20261127s3d"></script>
     <script src="./assets/js/frontier-account.js?v=20261127acc"></script>
 </body>
