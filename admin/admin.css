@@ -1,19 +1,20 @@
 :root {
-  --bg-page: #17181a;
-  --bg-panel: linear-gradient(180deg, #434549 0%, #2d2f33 100%);
-  --bg-panel-solid: #2d2f33;
-  --bg-card: #222428;
-  --bg-input: #141517;
-  --border-dark: #101113;
-  --border-inner: #64676d;
-  --text-main: #eef0f3;
-  --text-muted: #a4a9b3;
-  --crimson: #8a1220;
-  --crimson-bright: #e0525f;
-  --green-top: #8ed965;
-  --green-bot: #4fa832;
-  --blue-top: #5a8fc7;
-  --blue-bot: #35618f;
+  --bg-page: #090e20;
+  --bg-panel: #11182e;
+  --bg-panel-solid: #0d1428;
+  --bg-card: #11182e;
+  --bg-input: #090e20;
+  --bg-button: #192239;
+  --border-dark: rgba(172, 188, 224, .18);
+  --border-inner: transparent;
+  --text-main: #f6f7fb;
+  --text-muted: #a7b0c5;
+  --crimson: #e62b33;
+  --crimson-bright: #ff777d;
+  --green-top: #77c49a;
+  --green-bot: #39805f;
+  --blue-top: #7999cb;
+  --blue-bot: #405d92;
   --gold: #f5b942;
   --danger: #e74c3c;
   --warning: #e67e22;
@@ -26,6 +27,7 @@
   --bg-panel-solid: #eceef2;
   --bg-card: #ffffff;
   --bg-input: #f2f4f8;
+  --bg-button: #e4e9f2;
   --border-dark: #8e94a0;
   --border-inner: #ffffff;
   --text-main: #1b1e24;
@@ -64,25 +66,24 @@ html, body {
 .hidden { display: none !important; }
 
 .pixel-font {
-  font-family: 'MinecraftTen', 'MinecraftRegular', 'Consolas', monospace;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  word-spacing: 0.15em;
+  font-family: inherit;
+  font-weight: 750;
+  letter-spacing: -.02em;
   line-height: 1.25;
 }
 
 /* ---------- OreUI Primitives ---------- */
 .oreui-panel {
   background: var(--bg-panel);
-  border: 2px solid var(--border-dark);
-  border-radius: 6px;
-  box-shadow: inset 0 0 0 1px var(--border-inner), 0 6px 16px rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--border-dark);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .12);
 }
 
 .oreui-card {
   background: var(--bg-card);
-  border: 2px solid var(--border-dark);
-  border-radius: 5px;
+  border: 1px solid var(--border-dark);
+  border-radius: 10px;
   padding: 14px;
 }
 
@@ -94,14 +95,13 @@ html, body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.2px;
+  letter-spacing: 0;
   text-transform: none;
-  color: #fff;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
-  background: linear-gradient(#6c6c6c, #464646);
-  border: 2px solid #1a1a1a;
-  border-radius: 4px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+  color: var(--text-main);
+  background: var(--bg-button);
+  border: 1px solid var(--border-dark);
+  border-radius: 7px;
+  box-shadow: none;
   padding: 8px 14px;
   cursor: pointer;
   text-decoration: none;
@@ -110,29 +110,31 @@ html, body {
 }
 
 .oreui-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
-.oreui-btn:active { box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.45); transform: translateY(1px); }
+.oreui-btn:active { transform: translateY(1px); }
 .oreui-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
 .oreui-btn-sm { padding: 5px 10px; font-size: 12px; }
-.oreui-btn-primary { background: linear-gradient(var(--green-top), var(--green-bot)); border-color: #1f4611; }
-.oreui-btn-danger { background: linear-gradient(#e0525f, #8a1220); border-color: #4d0f14; }
-.oreui-btn-info { background: linear-gradient(var(--blue-top), var(--blue-bot)); border-color: #1a3550; }
-.oreui-btn-gold { background: linear-gradient(#f2b544, #c97f18); border-color: #613b05; }
+.oreui-btn-primary { background: #e62b33; border-color: #e62b33; color: #fff; }
+.oreui-btn-danger { background: #8e2632; border-color: #ad3844; color: #fff; }
+.oreui-btn-info, .oreui-btn-gold { background: var(--bg-button); border-color: var(--border-dark); }
 
 .input-ore, .select-ore, .textarea-ore {
   width: 100%;
   background: var(--bg-input);
   color: var(--text-main);
-  border: 2px solid var(--border-dark);
-  border-radius: 4px;
+  border: 1px solid var(--border-dark);
+  border-radius: 7px;
   padding: 8px 10px;
   font-size: 13px;
   outline: none;
 }
 
 .input-ore:focus, .select-ore:focus, .textarea-ore:focus {
-  border-color: var(--blue-top);
+  border-color: var(--crimson-bright);
 }
+
+:focus-visible { outline: 2px solid #ff7b7f; outline-offset: 3px; }
+.input-ore:focus-visible, .select-ore:focus-visible, .textarea-ore:focus-visible { outline: 2px solid #ff7b7f; }
 
 /* ---------- Login Screen ---------- */
 .auth-screen {
@@ -141,13 +143,13 @@ html, body {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: radial-gradient(circle at top, rgba(138, 18, 32, 0.25), transparent 60%), var(--bg-page);
+  background: radial-gradient(circle at 50% 0, rgba(230, 43, 51, .13), transparent 48%), var(--bg-page);
 }
 
 .auth-card {
   width: 100%;
-  max-width: 440px;
-  padding: 26px;
+  max-width: 460px;
+  padding: 28px;
 }
 
 .auth-top-actions {
@@ -158,10 +160,6 @@ html, body {
   margin-bottom: 10px;
 }
 
-.lang-toggle-btn {
-  border-color: #1f4611;
-}
-
 .auth-head {
   text-align: center;
   margin-bottom: 20px;
@@ -169,24 +167,28 @@ html, body {
 
 .auth-badge {
   display: inline-block;
-  padding: 4px 10px;
+  padding: 6px 10px;
   font-size: 11px;
-  background: var(--crimson);
-  color: #fff;
-  border: 1px solid #4d0f14;
-  border-radius: 3px;
-  margin-bottom: 8px;
+  background: rgba(230, 43, 51, .12);
+  color: var(--crimson-bright);
+  border: 1px solid rgba(230, 43, 51, .3);
+  border-radius: 5px;
+  margin-bottom: 12px;
+  letter-spacing: .12em;
 }
 
+.auth-brand { display: block; width: 52px; height: 52px; margin: 0 auto 16px; }
+.auth-brand img { width: 100%; height: 100%; border-radius: 8px; image-rendering: pixelated; }
 .auth-head h1 {
-  margin: 4px 0;
-  font-size: 26px;
+  margin: 4px 0 10px;
+  font-size: 28px;
 }
 
 .auth-head p {
   margin: 0;
   color: var(--text-muted);
   font-size: 13px;
+  line-height: 1.55;
 }
 
 .field-group { margin-bottom: 14px; }
@@ -200,7 +202,7 @@ html, body {
 
 .alert-box {
   padding: 10px 12px;
-  border-radius: 4px;
+  border-radius: 7px;
   margin-bottom: 14px;
   font-size: 13px;
   border: 1px solid;
@@ -240,20 +242,23 @@ details.relay-settings summary {
   display: flex;
   flex-direction: column;
   padding: 14px;
-  border-right: 2px solid var(--border-dark);
+  border-right: 1px solid var(--border-dark);
   background: var(--bg-panel-solid);
   gap: 12px;
 }
 
 .brand-box {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   padding-bottom: 10px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.brand-title { font-size: 18px; color: #fff; }
+.brand-title { font-family: 'MinecraftTen', sans-serif; font-size: 18px; color: var(--text-main); letter-spacing: .04em; }
+.brand-box > div:first-child { flex-basis: 100%; }
 .status-card {
   padding: 10px;
   font-size: 12px;
@@ -288,11 +293,16 @@ details.relay-settings summary {
   width: 100%;
   justify-content: flex-start;
   text-align: left;
+  white-space: normal;
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-muted);
 }
 
 .nav-btn.active {
-  background: linear-gradient(#e0525f, #8a1220);
-  border-color: #4d0f14;
+  background: rgba(230, 43, 51, .14);
+  border-color: rgba(230, 43, 51, .25);
+  color: var(--crimson-bright);
 }
 
 .sidebar-user {
@@ -330,7 +340,7 @@ details.relay-settings summary {
   justify-content: space-between;
   gap: 12px;
   padding: 12px 18px;
-  border-bottom: 2px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
   background: var(--bg-panel-solid);
 }
 
@@ -393,8 +403,9 @@ details.relay-settings summary {
 }
 
 .subtab-btn.active {
-  background: linear-gradient(var(--blue-top), var(--blue-bot));
-  border-color: #1a3550;
+  background: rgba(230, 43, 51, .14);
+  border-color: rgba(230, 43, 51, .4);
+  color: var(--crimson-bright);
 }
 
 .an-subpanel {
@@ -606,7 +617,7 @@ details.relay-settings summary {
 
 .grid-2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
   gap: 14px;
 }
 
@@ -754,9 +765,9 @@ table.ore-table tr:hover td {
 .toast {
   padding: 10px 14px;
   border-radius: 4px;
-  background: #232529;
+  background: var(--bg-panel-solid);
   color: #fff;
-  border: 2px solid var(--border-dark);
+  border: 1px solid var(--border-dark);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
   max-width: 340px;
 }
@@ -778,4 +789,9 @@ table.ore-table tr:hover td {
 
 @media (max-width: 680px) {
   .kpi-grid { grid-template-columns: 1fr; }
+  .content-wrap { padding: 14px; }
+}
+
+[data-theme="light"] {
+  --crimson-bright: #ad2731;
 }

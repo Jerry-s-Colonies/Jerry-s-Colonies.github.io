@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Frontier - Panel Admin Web</title>
+  <title>The Frontier - Web Admin Panel</title>
   <link rel="icon" type="image/png" href="../assets/icons/logo.png">
-  <link rel="stylesheet" href="admin.css?v=20261126font">
+  <link rel="stylesheet" href="admin.css?v=20261130theme">
 </head>
 <body>
 
@@ -13,48 +13,49 @@
   <section id="loginView" class="auth-screen">
     <div class="auth-card oreui-panel">
       <div class="auth-top-actions">
-        <button id="loginLangBtn" class="oreui-btn oreui-btn-primary oreui-btn-sm lang-toggle-btn" type="button" data-i18n-title="ui.lang_title" title="Changer de langue / Switch language">Lang: FR</button>
-        <button id="loginThemeBtn" class="oreui-btn oreui-btn-sm" type="button" data-i18n="ui.theme_btn" data-i18n-title="ui.theme_title" title="Theme Sombre / Clair">Theme</button>
+        <button id="loginLangBtn" class="oreui-btn oreui-btn-sm lang-toggle-btn" type="button" data-i18n-title="ui.lang_title" title="Switch Language (FR / EN)">Lang: EN</button>
+        <button id="loginThemeBtn" class="oreui-btn oreui-btn-sm" type="button" data-i18n="ui.theme_btn" data-i18n-title="ui.theme_title" title="Dark / Light Theme">Theme</button>
       </div>
 
       <div class="auth-head">
+        <a class="auth-brand" href="/" aria-label="The Frontier home"><img src="../assets/icons/logo.png" alt=""></a>
         <span class="auth-badge pixel-font" data-i18n="login.badge">THE FRONTIER STAFF</span>
-        <h1 class="pixel-font" data-i18n="login.title">PANEL ADMIN WEB</h1>
-        <p data-i18n="login.subtitle">Moderation et gestion serveur en temps reel (Modo / Admin / Manager / Owner)</p>
+        <h1 class="pixel-font" data-i18n="login.title">WEB ADMIN PANEL</h1>
+        <p data-i18n="login.subtitle">Real-time server moderation &amp; management (Mod / Admin / Manager / Owner)</p>
       </div>
 
       <div id="loginError" class="alert-box alert-error hidden"></div>
       <div class="alert-box alert-info">
-        <span data-i18n="login.hint_before">Definissez votre mot de passe directement en jeu via </span>
-        <strong data-i18n="login.hint_path">/frontier:menu -> Admin -> Panel Web</strong><span data-i18n="login.hint_after">. Aucun secret n'est enregistre sur ce site.</span>
+        <span data-i18n="login.hint_before">Set your Web password directly in-game via </span>
+        <strong data-i18n="login.hint_path">/frontier:menu -&gt; Admin -&gt; Web Panel</strong><span data-i18n="login.hint_after">. No secrets are stored on this website.</span>
       </div>
 
       <form id="loginForm">
         <div class="field-group">
-          <label for="loginUser" data-i18n="login.user_label">Pseudo Minecraft</label>
-          <input id="loginUser" class="input-ore" type="text" data-i18n-placeholder="login.user_ph" placeholder="Votre gamertag exact" required autocomplete="username">
+          <label for="loginUser" data-i18n="login.user_label">Minecraft Username</label>
+          <input id="loginUser" class="input-ore" type="text" data-i18n-placeholder="login.user_ph" placeholder="Your exact gamertag" required autocomplete="username">
         </div>
         <div class="field-group">
-          <label for="loginPass" data-i18n="login.pass_label">Mot de passe Admin (defini en jeu)</label>
-          <input id="loginPass" class="input-ore" type="password" data-i18n-placeholder="login.pass_ph" placeholder="Mot de passe Web" required autocomplete="current-password">
+          <label for="loginPass" data-i18n="login.pass_label">Admin Password (set in-game)</label>
+          <input id="loginPass" class="input-ore" type="password" data-i18n-placeholder="login.pass_ph" placeholder="Web password" required autocomplete="current-password">
         </div>
-        <button id="loginSubmitBtn" class="oreui-btn oreui-btn-primary" style="width: 100%;" type="submit" data-i18n="login.submit">Se connecter</button>
+        <button id="loginSubmitBtn" class="oreui-btn oreui-btn-primary" style="width: 100%;" type="submit" data-i18n="login.submit">Sign in</button>
       </form>
 
       <details class="relay-settings">
-        <summary data-i18n="login.api_summary">Configuration connexion API / Mode Local</summary>
+        <summary data-i18n="login.api_summary">API Connection / Local Mode Settings</summary>
         <div class="field-group" style="margin-top: 10px;">
-          <label for="relayUrlInput" data-i18n="login.relay_label">URL du Relais HTTPS (vide = meme origine / mode local)</label>
+          <label for="relayUrlInput" data-i18n="login.relay_label">HTTPS Relay URL (empty = same origin / local mode)</label>
           <input id="relayUrlInput" class="input-ore" type="text" placeholder="https://frontier-webpanel-relay.compte.workers.dev">
         </div>
         <div id="localModePanel" class="hidden" style="margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(128,128,128,0.3);">
-          <div style="margin-bottom: 6px;" data-i18n="login.local_mode_label">Mode du Lanceur Local PC :</div>
+          <div style="margin-bottom: 6px;" data-i18n="login.local_mode_label">Local PC Launcher Mode:</div>
           <div class="toolbar-group">
             <select id="localModeSelect" class="select-ore" style="width: auto;">
-              <option value="standalone" data-i18n="login.mode_standalone">Autonome Local (BDS local)</option>
-              <option value="relay" data-i18n="login.mode_relay">Proxy Relais Cloudflare (The Frontier live)</option>
+              <option value="standalone" data-i18n="login.mode_standalone">Local Standalone (local BDS)</option>
+              <option value="relay" data-i18n="login.mode_relay">Cloudflare Relay Proxy (The Frontier live)</option>
             </select>
-            <button id="saveLocalModeBtn" type="button" class="oreui-btn oreui-btn-info oreui-btn-sm" data-i18n="ui.apply">Appliquer</button>
+            <button id="saveLocalModeBtn" type="button" class="oreui-btn oreui-btn-info oreui-btn-sm" data-i18n="ui.apply">Apply</button>
           </div>
         </div>
       </details>
@@ -67,10 +68,10 @@
       <div class="brand-box">
         <div>
           <div class="brand-title pixel-font">THE FRONTIER</div>
-          <div style="font-size: 11px; color: var(--text-muted);" data-i18n="sidebar.subtitle">WebAdmin OreUI</div>
+          <div style="font-size: 11px; color: var(--text-muted);" data-i18n="sidebar.subtitle">Staff dashboard</div>
         </div>
         <div class="toolbar-group" style="gap: 6px;">
-          <button id="langToggleBtn" class="oreui-btn oreui-btn-primary oreui-btn-sm lang-toggle-btn" type="button" data-i18n-title="ui.lang_title" title="Changer de langue / Switch language">FR</button>
+          <button id="langToggleBtn" class="oreui-btn oreui-btn-sm lang-toggle-btn" type="button" data-i18n-title="ui.lang_title" title="Switch Language (FR / EN)">EN</button>
           <button id="themeToggleBtn" class="oreui-btn oreui-btn-sm" type="button" data-i18n="ui.theme_btn" data-i18n-title="ui.theme_title" title="Theme Sombre / Clair">Theme</button>
         </div>
       </div>
@@ -98,7 +99,7 @@
       <div class="oreui-card sidebar-user">
         <div>
           <div id="staffNameLabel" style="font-weight: 700;">--</div>
-          <span id="staffRoleBadge" class="role-pill role-1">Modo</span>
+          <span id="staffRoleBadge" class="role-pill role-1">Mod</span>
         </div>
         <button id="logoutBtn" class="oreui-btn oreui-btn-danger oreui-btn-sm" type="button" data-i18n="ui.logout">Quitter</button>
       </div>
@@ -108,7 +109,7 @@
       <header class="topbar">
         <div>
           <div id="pageTitle" class="pixel-font" style="font-size: 20px;">Vue d'ensemble</div>
-          <div id="syncInfo" style="font-size: 11px; color: var(--text-muted);">Synchronisation: --</div>
+          <div id="syncInfo" style="font-size: 11px; color: var(--text-muted);">Last sync: --</div>
         </div>
         <div class="topbar-meta">
           <span id="localLauncherBadge" class="tag-badge tag-info hidden" data-i18n="topbar.local_badge">Lanceur Local PC</span>
@@ -697,7 +698,7 @@
 
   <div id="toastStack" class="toast-stack"></div>
 
-  <script src="config.js"></script>
-  <script src="admin.js"></script>
+  <script src="config.js?v=20261130lang"></script>
+  <script src="admin.js?v=20261130lang"></script>
 </body>
 </html>

@@ -39,10 +39,10 @@
         localStorage.getItem("frontier_lang") ||
         localStorage.getItem("frontier_admin_lang") ||
         document.documentElement.getAttribute("lang") ||
-        "fr";
-      return String(saved).toLowerCase().startsWith("en") ? "en" : "fr";
+        "en";
+      return String(saved).toLowerCase().startsWith("fr") ? "fr" : "en";
     } catch {
-      return "fr";
+      return "en";
     }
   }
 
@@ -123,7 +123,7 @@
 
   function tr(key) {
     const lang = getPageLang();
-    return (I18N[lang] && I18N[lang][key]) || I18N.fr[key] || key;
+    return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || I18N.fr[key] || key;
   }
 
   let authState = {

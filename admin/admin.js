@@ -41,7 +41,7 @@
       "login.mode_standalone": "Autonome Local (BDS local)",
       "login.mode_relay": "Proxy Relais Cloudflare (The Frontier live)",
       "login.failed": "Connexion refusee.",
-      "sidebar.subtitle": "WebAdmin OreUI",
+      "sidebar.subtitle": "Tableau de bord staff",
       "topbar.local_badge": "Lanceur Local PC",
       "status.online": "Serveur en ligne",
       "status.offline": "Serveur hors ligne / En attente",
@@ -423,7 +423,7 @@
       "login.mode_standalone": "Local Standalone (local BDS)",
       "login.mode_relay": "Cloudflare Relay Proxy (The Frontier live)",
       "login.failed": "Login refused.",
-      "sidebar.subtitle": "OreUI WebAdmin",
+      "sidebar.subtitle": "Staff dashboard",
       "topbar.local_badge": "Local PC Launcher",
       "status.online": "Server online",
       "status.offline": "Server offline / Waiting",
@@ -778,7 +778,7 @@
     if (saved === "fr" || saved === "en") return saved;
     const cfgDefault = window.FRONTIER_WEB_CONFIG?.defaultLang;
     if (cfgDefault === "en" || cfgDefault === "fr") return cfgDefault;
-    return navigator.language && navigator.language.toLowerCase().startsWith("en") ? "en" : "fr";
+    return "en";
   }
 
   const state = {
