@@ -128,6 +128,29 @@ body.frontier-wiki .filter-tab.active { background: var(--accent); border-color:
 .frontier-wiki .portal-card.portal-live.portal-aircraft { border-top: 3px solid var(--accent); }
 .frontier-wiki .portal-card:hover { border-color: var(--accent); }
 .frontier-wiki .topbar-actions .fe-acct-trigger { min-height: 34px; }
-.frontier-wiki .topbar-actions .fe-acct-trigger.is-logged-in { background: var(--bg-card-alt); }
 .frontier-wiki code { color: var(--accent-bright); background: var(--bg-input); border-color: var(--border-soft); }
 .frontier-wiki .search-dropdown { border: 1px solid var(--accent); }
+
+.frontier-wiki :is(.pixel-font, .mc-font, .search-hit-cat, .hub-hero-badge, .portal-status,
+  .sidebar-group-title, .chapter-kicker, .sec-num, .callout-title, .wiki-table th,
+  .badge, .craft-slot .slot-abbr, .craft-arrow, .craft-count, .stage-hint, .preset-lbl,
+  .ctrl-label, .mini-pill, .entity-stat-box .es-lbl, .entity-stat-box .es-val,
+  .tax-field label, .mc-nametag-pill, .mc-chat-line, .role-stat-lbl, .role-stat-val,
+  .workflow-step-num, .mc-lore-box, .dag-node-badge,
+  .nations-kpi-lbl, .nations-kpi-val, .nation-rank-badge, .nation-stat-lbl,
+  .nation-3d-tag .tag-role, .nation-diplo-lbl, .player-money-cell, .player-bounty-pill) {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+
+.frontier-wiki .nations-hero { background: var(--bg-panel); border-left: 3px solid var(--accent); }
+.frontier-wiki .nation-card,
+.frontier-wiki .player-card,
+.frontier-wiki .nations-podium-card { border: 1px solid var(--border-dark); border-top: 3px solid var(--accent); border-radius: 10px; }
+.frontier-wiki .nations-podium-card.podium-1,
+.frontier-wiki .player-card.podium-1 { border-top-color: #ffd166; }
+.frontier-wiki .nations-podium-card.podium-2,
+.frontier-wiki .player-card.podium-2 { border-top-color: #cfd8e3; }
+.frontier-wiki .nations-podium-card.podium-3,
+.frontier-wiki .player-card.podium-3 { border-top-color: #e09153; }

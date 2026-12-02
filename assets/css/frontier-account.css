@@ -44,15 +44,14 @@
   gap: 8px;
   min-height: 34px;
   padding: 4px 10px 4px 6px;
-  border-radius: 4px;
-  border: 2px solid #121316;
-  background: linear-gradient(180deg, #52565e 0%, #34373d 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -2px 0 rgba(0, 0, 0, 0.38), 0 3px 8px rgba(0, 0, 0, 0.4);
+  border-radius: 2px;
+  border: 1px solid rgba(172, 188, 224, .2);
+  background: #192239;
+  box-shadow: none;
   color: #eef0f3;
-  font-family: "MinecraftRegular", Consolas, monospace;
-  font-size: 11.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
   transition: transform 0.08s ease, filter 0.12s ease, border-color 0.12s ease;
@@ -64,9 +63,14 @@
   border-color: #f5b942;
 }
 
-.fe-acct-trigger.is-logged-in {
-  background: linear-gradient(180deg, #4b6c39 0%, #2f4922 100%);
-  border-color: #192b11;
+body .fe-acct-trigger.is-logged-in,
+body .landing-nav-links .fe-acct-trigger.is-logged-in,
+body.site-map-page .site-tab-bar .fe-acct-trigger.is-logged-in,
+body.frontier-wiki .topbar-actions .fe-acct-trigger.is-logged-in {
+  background: #32c76c;
+  border-color: #32c76c;
+  color: #071b10;
+  box-shadow: none;
 }
 
 .fe-acct-avatar {
@@ -87,7 +91,7 @@
 }
 
 [data-theme="light"] .fe-acct-trigger:not(.is-logged-in) {
-  background: linear-gradient(180deg, #e0e3ea 0%, #c6cbd6 100%);
+  background: #e4e9f2;
   color: #181b20;
   border-color: #7c8390;
 }
@@ -115,12 +119,29 @@
   max-height: 92vh;
   overflow-y: auto;
   padding: 22px;
-  background: var(--bg-panel, linear-gradient(180deg, #3c3f45 0%, #27292e 100%));
-  color: var(--text-main, #eef0f3);
-  border: 2px solid var(--border-dark, #0c0d0f);
-  border-radius: 8px;
-  box-shadow: inset 0 0 0 1px var(--border-inner, #5c6068), 0 18px 44px rgba(0, 0, 0, 0.65);
+  --bg-panel: #11182e;
+  --bg-input: #090e20;
+  --text-main: #f6f7fb;
+  --text-secondary: #c3ccda;
+  --border-dark: rgba(172, 188, 224, .18);
+  --border-soft: rgba(172, 188, 224, .15);
+  --gold: #ff858a;
+  background: var(--bg-panel);
+  color: var(--text-main);
+  border: 1px solid var(--border-dark);
+  border-radius: 10px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .45);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+[data-theme="light"] .fe-acct-dialog {
+  --bg-panel: #f7f8fa;
+  --bg-input: #f2f4f8;
+  --text-main: #1b1e24;
+  --text-secondary: #303b4b;
+  --border-dark: #b6becb;
+  --border-soft: #d3dae4;
+  --gold: #a91c2a;
 }
 
 .fe-acct-dialog.is-login {
@@ -134,11 +155,11 @@
   min-width: 32px;
   min-height: 30px;
   padding: 4px 10px;
-  border-radius: 4px;
-  border: 2px solid #4a0c13;
-  background: linear-gradient(#e0525f, #8a1220);
+  border-radius: 2px;
+  border: 1px solid #e62b33;
+  background: #e62b33;
   color: #fff;
-  font-family: "MinecraftRegular", monospace;
+  font-family: inherit;
   font-size: 12px;
   cursor: pointer;
 }
@@ -216,7 +237,7 @@
 .fe-acct-field label {
   display: block;
   margin-bottom: 5px;
-  font-family: "MinecraftRegular", monospace;
+  font-family: inherit;
   font-size: 11.5px;
   text-transform: uppercase;
   letter-spacing: 0.07em;
@@ -229,8 +250,8 @@
   box-sizing: border-box;
   background: var(--bg-input, #111215);
   color: var(--text-main, #eef0f3);
-  border: 2px solid var(--border-dark, #0c0d0f);
-  border-radius: 5px;
+  border: 1px solid var(--border-dark, #0c0d0f);
+  border-radius: 2px;
   padding: 9px 11px;
   font-family: inherit;
   font-size: 13.5px;
@@ -247,26 +268,23 @@
   justify-content: center;
   gap: 6px;
   padding: 8px 14px;
-  border-radius: 4px;
-  border: 2px solid #121316;
-  background: linear-gradient(#666b73, #43474e);
-  color: #fff;
-  font-family: "MinecraftRegular", monospace;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.7);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+  border-radius: 2px;
+  border: 1px solid var(--border-dark);
+  background: var(--bg-input);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: none;
   cursor: pointer;
   text-decoration: none;
 }
 
 .fe-acct-btn:hover { filter: brightness(1.1); }
 .fe-acct-btn:disabled { opacity: 0.55; cursor: not-allowed; }
-.fe-acct-btn-primary { background: linear-gradient(#8ed965, #4fa832); border-color: #1f4611; }
-.fe-acct-btn-gold { background: linear-gradient(#f2b544, #c97f18); border-color: #613b05; }
-.fe-acct-btn-danger { background: linear-gradient(#e0525f, #8a1220); border-color: #4a0c13; }
-.fe-acct-btn-info { background: linear-gradient(#5a8fc7, #35618f); border-color: #1a3550; }
+.fe-acct-btn-primary { background: #e62b33; border-color: #e62b33; color: #fff; }
+.fe-acct-btn-danger { background: #a82230; border-color: #a82230; color: #fff; }
+.fe-acct-trigger:focus-visible, .fe-acct-dialog :focus-visible { outline: 2px solid #ff7b7f; outline-offset: 3px; }
 
 .fe-acct-profile-grid {
   display: grid;

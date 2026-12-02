@@ -740,3 +740,39 @@ div.ol-mouse-position:empty { display: none; }
 .ol-ctx-menu-container li.ol-ctx-menu-submenu:after { border-color: #f6f7fb; }
 .ol-ctx-menu-container li.ol-ctx-menu-separator hr { background: rgba(172, 188, 224, .2); }
 .toastify { border: 1px solid rgba(172, 188, 224, .2); border-radius: 7px; background: #1b253b; color: #fff; }
+
+.territory-panel,
+.territory-modal,
+.territory-select-size {
+    background: #11182e;
+    border: 1px solid rgba(172, 188, 224, .2);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+}
+.territory-panel,
+.territory-panel button,
+.territory-panel input,
+.territory-panel span,
+.territory-btn,
+.territory-label,
+.territory-select-delete,
+.territory-tutorial-item-body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.territory-btn,
+.territory-toggle-btn {
+    background: #192239;
+    border: 1px solid rgba(172, 188, 224, .2);
+    border-radius: 2px;
+    box-shadow: none;
+    text-shadow: none;
+}
+.territory-btn:hover,
+.territory-toggle-btn:hover { background: #273149; }
+.territory-btn-active,
+.territory-btn-active:hover,
+.territory-select-delete { background: #e62b33; border-color: #e62b33; }
+.territory-select-delete { border-radius: 2px; box-shadow: none; }
+.territory-tutorial-item { background: #182139; border: 1px solid rgba(172, 188, 224, .18); }
+.territory-panel :focus-visible,
+.territory-modal :focus-visible,
+.territory-select-overlay :focus-visible { outline: 2px solid #ff7b7f; outline-offset: 2px; }

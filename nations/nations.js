@@ -255,7 +255,7 @@
       container.innerHTML = `
         <div class="oreui-card nations-weekly-banner">
           <div>
-            <strong style="font-family:'MinecraftTen',sans-serif;font-size:17px;letter-spacing:0.07em;">
+            <strong style="font-size:17px;">
               ${lang === "fr" ? `Classement Hebdomadaire — Semaine ${wk.week}` : `Weekly Ranking — Week ${wk.week}`}
             </strong>
             <div style="font-size:12px;color:var(--text-muted);">${W.escapeHtml(wk.range)} • ${

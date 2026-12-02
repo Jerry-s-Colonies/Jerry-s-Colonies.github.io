@@ -7,8 +7,8 @@
   <title>Jobs &amp; Skill Trees Wiki — The Frontier</title>
   <link rel="icon" href="../assets/img/jobs_skills_icon.png" type="image/png" />
   <link rel="stylesheet" href="../assets/css/oreui-wiki.css?v=20261201ia" />
-  <link rel="stylesheet" href="../assets/css/wiki-theme.css?v=20261201merge" />
-  <link rel="stylesheet" href="../../assets/css/frontier-account.css?v=20261127acc" />
+  <link rel="stylesheet" href="../assets/css/wiki-theme.css?v=20261201ui" />
+  <link rel="stylesheet" href="../../assets/css/frontier-account.css?v=20261201ui" />
 </head>
 
 <body class="theme-jobs frontier-wiki">
@@ -363,7 +363,7 @@
         container.innerHTML = `
           <div class="forge-sim-box">
             <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
-              <strong style="color:var(--accent-bright);font-family:'MinecraftTen',sans-serif;font-size:17px;">
+              <strong style="color:var(--accent-bright);font-size:17px;">
                 ${lang === "fr" ? "SIMULATEUR DE QUALITE & STATS DE FORGE" : "FORGE QUALITY & STAT ROLL SIMULATOR"}
               </strong>
               <span class="badge badge-gold">Total = round(0.35 * ${state.simHeat} + 0.65 * ${state.simStrike}) = <strong>${total}/100</strong></span>
@@ -406,7 +406,7 @@
                 <div class="mc-line-muted">---------------</div>
               </div>
               <div class="oreui-card" style="padding:12px;">
-                <div style="font-family:'MinecraftTen',sans-serif;font-size:15px;color:${th.hex};margin-bottom:6px;">
+                <div style="font-size:15px;font-weight:700;color:${th.hex};margin-bottom:6px;">
                   ${lang === "fr" ? `Tirage : ${statCount} statistique(s) sur ${eligibleStats.length} eligibles` : `Roll Result: ${statCount} stat(s) from ${eligibleStats.length} eligible`}
                 </div>
                 <p style="margin:0;font-size:12.5px;color:var(--text-secondary);">
@@ -584,7 +584,7 @@
             <p style="font-size:13px;color:var(--text-secondary);margin:0 0 12px;">${W.escapeHtml(W.t(selected.desc))}</p>
 
             <div style="margin-bottom:10px;">
-              <div style="font-size:11px;font-family:'MinecraftRegular',monospace;text-transform:uppercase;color:#57c5d8;margin-bottom:5px;">
+              <div style="font-size:11px;text-transform:uppercase;color:#57c5d8;margin-bottom:5px;">
                 ${lang === "fr" ? "Prerequis (Cyan)" : "Prerequisites (Cyan)"}
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:6px;">
@@ -598,7 +598,7 @@
             </div>
 
             <div>
-              <div style="font-size:11px;font-family:'MinecraftRegular',monospace;text-transform:uppercase;color:#7be356;margin-bottom:5px;">
+              <div style="font-size:11px;text-transform:uppercase;color:#7be356;margin-bottom:5px;">
                 ${lang === "fr" ? "Debloque ensuite (Vert)" : "Unlocks Next (Green)"}
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:6px;">
