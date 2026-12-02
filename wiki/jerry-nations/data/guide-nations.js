@@ -29,7 +29,7 @@ window.JN_GUIDE_MODULES.push(
               <li><strong>Mandatory Support Block</strong>: Must be placed on top of a <strong>Fence</strong>, <strong>Wall</strong>, or <strong>Flagpole</strong> (auto-snaps to the top of a flagpole column within a <strong>3-block click radius</strong>).</li>
               <li><strong>14 Flagpole Variants</strong>: Iron, Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Mangrove, Cherry, Bamboo, Crimson, Warped, Pale Oak, and Poplar. Craft: <code>1x Gold Nugget</code> + <code>2x Planks</code> (or <code>2x Iron Ingots</code>) vertically for <strong>2 flagpoles</strong>. Right-clicking a flagpole with another of the same type stacks it to the top and links base/mid/top textures.</li>
               <li><strong>Claim Validation</strong>: The <code>100x100</code> grid cell must be free and the flagpole top must not already hold a flag. There is no fixed block-distance minimum between capitals beyond distinct free grid cells.</li>
-              <li><strong>Co-Founders Rule</strong>: Default <code>minFounders = 1</code> (solo founding). On servers configured with <code>minFounders &gt; 1</code> (up to <code>10</code>), invited nationless players have <strong>30 seconds</strong> to accept before finalization.</li>
+              <li><strong>Co-Founders Rule</strong>: On The Frontier, founding a nation requires the founder and <strong>3 players without a nation</strong>, who have <strong>30 seconds</strong> to accept.</li>
             </ul>
             <div class="callout callout-tip">
               <div class="callout-title">Abandon & Disconnect Protection</div>
@@ -44,7 +44,7 @@ window.JN_GUIDE_MODULES.push(
               <li><strong>Support obligatoire</strong> : Doit etre pose sur une <strong>cloture</strong>, un <strong>muret</strong> ou un <strong>mat</strong> (accroche auto au sommet de la colonne, detection elargie a <strong>3 blocs</strong>).</li>
               <li><strong>14 Variantes de Mats</strong> : Fer, Chene, Sapin, Bouleau, Acajou, Acacia, Chene noir, Paletuvier, Cerisier, Bambou, Carmin, Biscornu, Chene pale et Peuplier. Recette : <code>1x Pepite d'or</code> + <code>2x Planches</code> (ou <code>2x Lingots de fer</code>) en colonne -> <strong>2 mats</strong>. Clic droit avec le meme mat l'empile au sommet.</li>
               <li><strong>Validation de parcelle</strong> : La cellule <code>100x100</code> doit etre libre et le sommet du mat inoccupé. Pas de distance fixe imposee en blocs au-dela de cellules distinctes.</li>
-              <li><strong>Co-fondateurs</strong> : Par defaut <code>minFounders = 1</code> (fondation solo). Si un serveur configure <code>minFounders &gt; 1</code> (max <code>10</code>), les invites sans nation ont <strong>30 secondes</strong> pour accepter.</li>
+              <li><strong>Co-fondateurs</strong> : Sur The Frontier, la fondation exige le fondateur et <strong>3 joueurs sans nation</strong>, qui ont <strong>30 secondes</strong> pour accepter.</li>
             </ul>
             <div class="callout callout-tip">
               <div class="callout-title">Securite anti-abandon</div>
@@ -64,9 +64,9 @@ window.JN_GUIDE_MODULES.push(
               <li><strong>Flag Studio</strong>: Customize patterns & layers with live camera preview.</li>
               <li><strong>Royal Crown</strong>: Choose <strong>1 of 12 free 3D Royal Crowns</strong> (auto-equipped on Head if empty, otherwise inventory). Protected on death.</li>
               <li><strong>Elections Setup</strong>: Optional immediate activation or configure later at the Leader Table.</li>
-              <li><strong>Co-Founders</strong>: Only shown if server requires <code>minFounders &gt; 1</code>.</li>
+              <li><strong>Co-Founders</strong>: Invite three players without a nation to join you.</li>
             </ol>
-            <p>Craft and place the <strong>Leader Table</strong> (<code>jn:mayor_table</code>: <code>1x Book + 3x Wooden Slabs + 2x Logs</code>). It automatically binds to the nearest nation flag within <strong>300 blocks</strong> (<code>MAX_FLAG_RANGE_BLOCKS = 300</code>) and serves as your nation's governance hub.</p>
+            <p>Craft and place the <strong>Leader Table</strong> (<code>1x Book + 3x Wooden Slabs + 2x Logs</code>). It automatically binds to the nearest nation flag within <strong>300 blocks</strong> and serves as your nation's governance hub.</p>
           `,
           fr: `
             <ol>
@@ -76,7 +76,7 @@ window.JN_GUIDE_MODULES.push(
               <li><strong>Studio de Drapeau</strong> : personnalisation complete avec camera de previsualisation.</li>
               <li><strong>Couronne Royale</strong> : choix gratuit parmi <strong>12 modeles 3D</strong> (equipee sur la tete si libre). Protegee contre la perte a la mort.</li>
               <li><strong>Configuration des Elections</strong> : activables des la creation ou plus tard.</li>
-              <li><strong>Co-fondateurs</strong> : affiche uniquement si <code>minFounders &gt; 1</code> sur le serveur.</li>
+              <li><strong>Co-fondateurs</strong> : invitez trois joueurs sans nation a vous rejoindre.</li>
             </ol>
             <p>Craftez et posez la <strong>Table du Maire</strong> (<code>jn:mayor_table</code> : <code>1x Livre + 3x Dalles bois + 2x Buches</code>). Elle se lie au drapeau de colonie le plus proche dans un rayon de <strong>300 blocs</strong> et sert de tableau de bord central.</p>
           `,
@@ -88,7 +88,7 @@ window.JN_GUIDE_MODULES.push(
           en: `
             <ul>
               <li><strong>Founding a Sub-City</strong>: Unlocked at <strong>Nation Tier 3+</strong>. A member with <code>territory_expand</code> places a <code>jn:colony_flag</code> on a mount in any unclaimed <code>100x100</code> Overworld cell. Name length: 2–24 characters; pick an unlocked Territory Type. Inherits capital banner automatically at no coin cost.</li>
-              <li><strong>Flag Studio Engine</strong>: <strong>59 patterns</strong> x <strong>24 colors</strong> = <strong>1,416 combinations</strong> (plus empty slot 0 = 1,417 native textures, and 32 API slots). Stack up to <strong>10 layers</strong>, reorder, delete, <strong>rotate 90 degrees</strong> around the pole, or reset to white. Includes a 2-second (40-tick) live camera preview after each edit.</li>
+              <li><strong>Flag Studio</strong>: Combine <strong>59 patterns</strong> and <strong>24 colors</strong>. Stack up to <strong>10 layers</strong>, reorder, delete, <strong>rotate 90 degrees</strong> around the pole, or reset to white. Includes a 2-second live camera preview after each edit.</li>
               <li><strong>Flag Relocation Permissions</strong>: Editing banners requires <code>table_banner</code>; relocating a sub-city flag requires <code>flag_relocate_subcity</code>; relocating the capital flag requires sovereign permission <code>capital_flag_relocate</code>.</li>
               <li><strong>Cosmetic Flag</strong> (<code>jn:cosmetic_flag</code>): Shapeless craft from <code>1x jn:colony_flag</code>. Displays and auto-syncs (every 5s / on banner edit) any chosen nation's banner. Right-click to configure or rotate; hit to retrieve as item (requires <code>cosmetic_flag_manage</code> in territory).</li>
             </ul>
@@ -96,7 +96,7 @@ window.JN_GUIDE_MODULES.push(
           fr: `
             <ul>
               <li><strong>Fonder une Sous-Ville</strong> : Debloquee au <strong>Palier 3+</strong>. Un membre ayant <code>territory_expand</code> pose un <code>jn:colony_flag</code> sur un support dans une parcelle <code>100x100</code> libre de l'Overworld. Nom 2-24 car., choix du Type de territoire debloque. Herite automatiquement de la banniere de la capitale (0 piece).</li>
-              <li><strong>Studio de Drapeau</strong> : <strong>59 motifs</strong> x <strong>24 couleurs</strong> = <strong>1 416 combinaisons</strong> (+ slot 0 vide = 1 417 textures natives, et 32 slots API). Jusqu'a <strong>10 calques</strong> superposables, reordonnables, pivotables a <strong>90°</strong>, avec camera libre de 2 secondes (40 ticks) apres chaque edition.</li>
+              <li><strong>Studio de Drapeau</strong> : Combinez <strong>59 motifs</strong> et <strong>24 couleurs</strong>. Jusqu'a <strong>10 calques</strong> superposables, reordonnables, pivotables a <strong>90°</strong>, avec camera libre de 2 secondes apres chaque edition.</li>
               <li><strong>Permissions Drapeau</strong> : editer = <code>table_banner</code> ; deplacer drapeau sous-ville = <code>flag_relocate_subcity</code> ; deplacer drapeau capitale = permission souveraine <code>capital_flag_relocate</code>.</li>
               <li><strong>Drapeau Cosmetique</strong> (<code>jn:cosmetic_flag</code>) : craft sans forme avec <code>1x jn:colony_flag</code>. Affiche et synchronise en direct (toutes les 5s) la banniere de la nation choisie. Clic droit pour editer/pivoter, frapper pour recuperer (<code>cosmetic_flag_manage</code>).</li>
             </ul>

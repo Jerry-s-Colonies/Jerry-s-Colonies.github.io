@@ -75,7 +75,7 @@ html, body {
     align-items: center;
     min-height: 38px;
     padding: 8px 12px;
-    border-radius: 7px;
+    border-radius: 2px;
     color: #b7c0d0;
     font-size: 13px;
     font-weight: 700;
@@ -91,7 +91,7 @@ html, body {
     min-height: 38px;
     padding: 4px 10px 4px 6px;
     border: 1px solid rgba(172, 188, 224, .2);
-    border-radius: 7px;
+    border-radius: 2px;
     background: #192239;
     box-shadow: none;
     color: #f6f7fb;

@@ -7,10 +7,11 @@
   <title>Jobs &amp; Skill Trees Wiki — The Frontier</title>
   <link rel="icon" href="../assets/img/jobs_skills_icon.png" type="image/png" />
   <link rel="stylesheet" href="../assets/css/oreui-wiki.css?v=20261126font" />
+  <link rel="stylesheet" href="../assets/css/wiki-theme.css?v=20261201" />
   <link rel="stylesheet" href="../../assets/css/frontier-account.css?v=20261127acc" />
 </head>
 
-<body class="theme-jobs">
+<body class="theme-jobs frontier-wiki">
   <header class="topbar">
     <div class="topbar-left">
       <button class="oreui-btn oreui-btn-sm mobile-menu-btn" id="btnMobileMenu" type="button">Menu</button>
@@ -18,8 +19,7 @@
         <img class="brand-icon" src="../assets/img/jobs_skills_icon.png" alt="Jobs &amp; Skill Trees" />
         <div>
           <div class="brand-title">JOBS &amp; SKILL TREES</div>
-          <span class="brand-sub" data-en="The Frontier Wiki • v1.0.2" data-fr="Wiki The Frontier • v1.0.2">The Frontier
-            Wiki • v1.0.2</span>
+          <span class="brand-sub">The Frontier Wiki</span>
         </div>
       </a>
     </div>
@@ -185,7 +185,6 @@
               <div class="chapter-kicker">${W.escapeHtml(it.category)}</div>
               <h2 style="margin:0 0 8px;font-family:'MinecraftTen',sans-serif;color:var(--accent-bright);">${W.escapeHtml(title)}</h2>
               <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-                <span class="badge badge-gold">ID: <code>${W.escapeHtml(it.id)}</code></span>
                 <span class="badge">Stack: ${it.maxStack}</span>
               </div>
               <p style="margin:6px 0 0;font-size:13px;color:var(--text-secondary);">${W.escapeHtml(W.t(it.desc))}</p>
@@ -577,7 +576,6 @@
               </div>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-              <span class="badge badge-gold">ID: <code>${W.escapeHtml(selected.id)}</code></span>
               <span class="badge">${lang === "fr" ? `Palier ${getNodeTier(selected.y)} • Cout : ${getNodeXpCost(selected.y)} Niv. XP` : `Tier ${getNodeTier(selected.y)} • Cost: ${getNodeXpCost(selected.y)} XP Lvls`}</span>
               ${selected.objective ? `<span class="badge badge-blue">${lang === "fr" ? "Objectif" : "Objective"}: ${selected.objective.target} ${W.escapeHtml(W.t(selected.objective.label))}</span>` : ""}
               <span class="badge">(${selected.x}, ${selected.y})</span>
@@ -679,7 +677,6 @@
                   <div class="render-stage" style="height:105px;"><img src="${it.icon}" alt="" style="width:64px;height:64px;image-rendering:pixelated;" /></div>
                   <div class="gallery-body">
                     <div class="gallery-name">${W.escapeHtml(W.t(it.name))}</div>
-                    <div class="gallery-id"><code>${W.escapeHtml(it.id)}</code></div>
                     <p style="font-size:12px;color:var(--text-secondary);margin:6px 0 0;">${W.escapeHtml(W.t(it.desc))}</p>
                   </div>
                 </div>

@@ -166,18 +166,18 @@ window.FE_GUIDE_MODULES.push(
       {
         heading: { en: "Interactive NameTag, Chat & Cosmetics Simulator", fr: "Simulateur Interactif NameTag, Chat & Cosmetiques" },
         html: {
-          en: `<p>Combine a Rank badge, 8 Name Colors, 7 Chat Styles, 7 Orbiting Auras (1 particle every 10 ticks at radius 0.65), and 6 Kill Effects below to preview your exact in-game appearance and Frontier Token cost. Note: <strong>Player Titles</strong> (<code>fe.custom.btn.titles</code>) are temporarily <em>Coming Soon</em>.</p>`,
+          en: `<p>Combine a Rank badge, 8 Name Colors, 7 Chat Styles, 7 Orbiting Auras (1 particle every 10 ticks at radius 0.65), and 6 Kill Effects below to preview your exact in-game appearance and Frontier Token cost. Note: <strong>Player Titles</strong> are temporarily <em>Coming Soon</em>.</p>`,
           fr: `<p>Combinez un badge de Rang, 8 Couleurs de Pseudo, 7 Styles de Chat, 7 Auras (1 particule toutes les 10 ticks a rayon 0.65) et 6 Effets de Kill pour previsualiser votre rendu et le cout en Jetons Frontier. Note : les <strong>Titres</strong> sont temporairement marques <em>Bientot disponible</em>.</p>`,
         },
         dynamicWidget: "custom_preview",
       },
       {
-        heading: { en: "Permanent Frontier HUD (ui/fe_hud.json)", fr: "HUD Permanent The Frontier (ui/fe_hud.json)" },
+        heading: { en: "Permanent Frontier HUD", fr: "HUD Permanent The Frontier" },
         html: {
           en: `
             <ul>
               <li><strong>Always Active</strong>: Replaces vanilla top-left player doll and vanilla coordinates (adds a 42px chat offset). No manual HUD toggle exists.</li>
-              <li><strong>Top-Left Kingdom Emblem</strong>: Displays your 3D live player portrait, live <strong>X / Y / Z coordinates</strong> (refreshed every 6 ticks / 0.3s), and live <strong>100x100 Territory Status</strong> (<code>Free Territory</code>, <code>Capital (Nation)</code>, <code>City (Nation)</code>, <code>Nether</code>, or <code>The End</code> — cached 5s via <code>jn_api</code>).</li>
+              <li><strong>Top-Left Kingdom Emblem</strong>: Displays your 3D live player portrait, live <strong>X / Y / Z coordinates</strong> (refreshed every 6 ticks / 0.3s), and live <strong>100x100 Territory Status</strong> (<code>Free Territory</code>, <code>Capital (Nation)</code>, <code>City (Nation)</code>, <code>Nether</code>, or <code>The End</code>).</li>
               <li><strong>Top-Right Economy Bar</strong>: Live display of your <strong>Safe Vault Coins</strong> and <strong>Frontier Tokens</strong>. Automatically pauses briefly during full-screen Lootbox reveal titles.</li>
             </ul>
           `,
@@ -249,7 +249,7 @@ window.FE_GUIDE_MODULES.push(
     searchKeywords: "death chest lava liquid keepInventory void vanishing curse public empty delete compass /frontier:death coords",
     sections: [
       {
-        heading: { en: "Death Chest Rules & Edge Cases (battlepass_death_chest.js)", fr: "Mecanismes & Cas Limites du Coffre de Mort" },
+        heading: { en: "Death Chest Rules & Edge Cases", fr: "Mecanismes & Cas Limites du Coffre de Mort" },
         html: {
           en: `
             <ul>
@@ -348,7 +348,7 @@ window.FE_GUIDE_MODULES.push(
             <ul>
               <li><strong>Mode 1 — Direct Hand Load</strong>: Right-click the cannon block while holding <code>mship:cannon_ball</code> (when unmounted) to consume 1 shell and fire.</li>
               <li><strong>Mode 2 — Mounted Rider Control</strong>: Right-click without a shell to ride the cannon, aim with your camera, and press <strong>Jump</strong> to fire (draws 1 Cannon Ball from anywhere in your inventory; blocked underwater).</li>
-              <li><strong>Mode 3 — Cannon Remote (<code>mship:cannon_remote</code>)</strong>: Right-click any cannon to bind it (unlimited cannons per remote, 1 remote per cannon), then use in-hand to fire all bound cannons in that dimension in a single salvo. <em>Survival Note</em>: Its craft recipe currently requires <code>minecraft:ender_pearl</code>, which is purged by <code>restrictions.js</code>.</li>
+              <li><strong>Mode 3 — Cannon Remote</strong>: Right-click any cannon to bind it (unlimited cannons per remote, 1 remote per cannon), then use in-hand to fire all bound cannons in that dimension in a single salvo. <em>Survival Note</em>: Its recipe requires an Ender Pearl, which is blocked on the server.</li>
               <li><strong>Vehicle / Ship Mode (<code>mship:isOnShip</code>)</strong>: Supports mounted moving-ship cannons with <code>0.9x0.9</code> entity hitboxes and despawn protection.</li>
               <li><strong>Classic Windmill (<code>hc:classic_windmill</code>)</strong>: Only 1 entity model exists with <strong>4 color skins</strong> (Plain, Red, Green, Blue). Right-click barehanded to toggle <code>spin_180</code> animation (+ 19s audio loop within 16 blocks), <strong>Sneak + Right-Click</strong> to cycle paint color, or break with any <strong>Axe</strong> to pick up.</li>
             </ul>
@@ -357,7 +357,7 @@ window.FE_GUIDE_MODULES.push(
             <ul>
               <li><strong>Mode 1 — Tir Direct</strong> : Clic droit sur le bloc avec un <code>mship:cannon_ball</code> en main (si personne n'est monte).</li>
               <li><strong>Mode 2 — Pilotage Monte</strong> : Clic droit sans boulet pour monter, visez avec la camera et appuyez sur <strong>Saut</strong> pour tirer (consomme depuis tout l'inventaire ; bloque sous l'eau).</li>
-              <li><strong>Mode 3 — Telecommande (<code>mship:cannon_remote</code>)</strong> : Clic droit sur plusieurs canons pour les appairer sur le meme canal et declencher une salve synchrone dans toute la dimension. <em>Note Survie</em> : sa recette demande actuellement une <code>minecraft:ender_pearl</code> bloquee par <code>restrictions.js</code>.</li>
+              <li><strong>Mode 3 — Telecommande</strong> : Clic droit sur plusieurs canons pour les appairer sur le meme canal et declencher une salve synchrone dans toute la dimension. <em>Note Survie</em> : sa recette demande une Perle de l'End, bloquee sur le serveur.</li>
               <li><strong>Mode Vehicule / Navire (<code>mship:isOnShip</code>)</strong> : Prend en charge les canons embarques sur structures mobiles.</li>
               <li><strong>Moulin a Vent Classique (<code>hc:classic_windmill</code>)</strong> : Entite unique a <strong>4 couleurs</strong> (Neutre, Rouge, Vert, Bleu). Clic droit a main nue pour activer la rotation et le son (16 blocs), <strong>Sneak + Clic droit</strong> pour changer la peinture, coup de <strong>Hache</strong> pour le recuperer en item.</li>
             </ul>

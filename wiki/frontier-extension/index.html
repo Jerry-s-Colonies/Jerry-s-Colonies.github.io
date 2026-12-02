@@ -6,9 +6,10 @@
   <title>Frontier Engine &amp; Extension Wiki — The Frontier</title>
   <link rel="icon" href="../assets/img/frontier_extension_icon.png" type="image/png" />
   <link rel="stylesheet" href="../assets/css/oreui-wiki.css?v=20261126font" />
+  <link rel="stylesheet" href="../assets/css/wiki-theme.css?v=20261201" />
   <link rel="stylesheet" href="../../assets/css/frontier-account.css?v=20261127acc" />
 </head>
-<body class="theme-frontier">
+<body class="theme-frontier frontier-wiki">
   <header class="topbar">
     <div class="topbar-left">
       <button class="oreui-btn oreui-btn-sm mobile-menu-btn" id="btnMobileMenu" type="button">Menu</button>
@@ -16,7 +17,7 @@
         <img class="brand-icon" src="../assets/img/frontier_extension_icon.png" alt="Frontier Engine &amp; Extension" />
         <div>
           <div class="brand-title">FRONTIER ENGINE &amp; EXT</div>
-          <span class="brand-sub" data-en="The Frontier Wiki • v1.0.1 / v1.0.4" data-fr="Wiki The Frontier • v1.0.1 / v1.0.4">The Frontier Wiki • v1.0.1 / v1.0.4</span>
+          <span class="brand-sub">The Frontier Wiki</span>
         </div>
       </a>
     </div>
@@ -61,8 +62,8 @@
   <script src="../assets/js/wiki-core.js?v=20261126nat"></script>
   <script src="data/catalog-frontier.js"></script>
   <script src="data/battlepass-data.js"></script>
-  <script src="data/guide-commands-world.js"></script>
-  <script src="data/guide-battlepass-custom.js"></script>
+  <script src="data/guide-commands-world.js?v=20261201wiki"></script>
+  <script src="data/guide-battlepass-custom.js?v=20261201wiki"></script>
 
   <script>
     (function () {
@@ -130,7 +131,6 @@
                 <div class="chapter-kicker">${W.escapeHtml(ent.category)}</div>
                 <h2 style="margin:0 0 8px;font-family:'MinecraftTen',sans-serif;color:var(--accent-bright);">${W.escapeHtml(title)}</h2>
                 <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-                  <span class="badge badge-crimson">ID: <code>${W.escapeHtml(ent.id)}</code></span>
                   <span class="badge">${W.escapeHtml(String(ent.hp || "—"))}</span>
                 </div>
                 <p style="margin:8px 0 0;font-size:13px;color:var(--text-secondary);">${W.escapeHtml(W.t(ent.desc))}</p>
@@ -151,7 +151,7 @@
         const title = W.t(obj.name);
         const recipes = obj.recipes || [];
 
-        let metaHtml = `<span class="badge badge-crimson">ID: <code>${W.escapeHtml(obj.id)}</code></span> `;
+        let metaHtml = "";
         if (obj.light) metaHtml += `<span class="badge badge-gold">Light: ${obj.light}</span> `;
         if (obj.mineSeconds !== undefined) metaHtml += `<span class="badge">${lang === "fr" ? "Minage" : "Mine"}: ${obj.mineSeconds}</span> `;
         if (obj.blastRes !== undefined) metaHtml += `<span class="badge">${lang === "fr" ? "Explosion" : "Blast"}: ${obj.blastRes}</span> `;
@@ -380,10 +380,9 @@
             <input class="ore-input" id="questSearchInput" type="search" value="${W.escapeHtml(state.questQuery)}" placeholder="${isFr ? "Filtrer quetes..." : "Filter quests..."}" style="max-width:220px;" />
           </div>
           <div class="table-wrap"><table class="wiki-table">
-            <thead><tr><th>ID</th><th>Pool</th><th>${isFr ? "Quete" : "Quest"}</th><th>${isFr ? "Type / Cible" : "Action / Target"}</th><th>XP</th></tr></thead>
+            <thead><tr><th>Pool</th><th>${isFr ? "Quete" : "Quest"}</th><th>${isFr ? "Type / Cible" : "Action / Target"}</th><th>XP</th></tr></thead>
             <tbody>
               ${filtered.map((q) => `<tr>
-                <td><code>${W.escapeHtml(q.id)}</code></td>
                 <td><span class="badge ${q.difficulty === "hard" ? "badge-crimson" : q.difficulty === "medium" ? "badge-gold" : "badge-blue"}">${q.cadence} / ${q.difficulty}</span></td>
                 <td><strong>${W.escapeHtml(isFr ? q.fr : q.en)}</strong></td>
                 <td><code>${W.escapeHtml(q.type)}</code> &bull; <strong>${q.target}</strong></td>
@@ -421,7 +420,7 @@
             <tbody>
               ${CAT.ranks.map((r) => `<tr>
                 <td><span class="rank-badge-wrap"><img class="rank-badge-img" src="${r.img}" alt="${W.escapeHtml(r.id)}" /></span></td>
-                <td><strong>${W.escapeHtml(isFr ? r.fr : r.en)}</strong><br><code>${W.escapeHtml(r.id)}</code></td>
+                <td><strong>${W.escapeHtml(isFr ? r.fr : r.en)}</strong></td>
                 <td>${statusBadge(r)}</td>
                 <td><strong>${r.limit} Coins</strong></td>
                 <td>${r.redeemable ? `<span class="badge badge-green">${isFr ? "Oui" : "Yes"}</span>` : `<span class="badge">${isFr ? "Non" : "No"}</span>`}</td>
@@ -591,7 +590,6 @@
                 <div class="gallery-card" onclick="window.__openInspector('block','${W.escapeHtml(b.shortId)}')">
                   <div class="render-stage"><img src="${b.render3d}" alt="${W.escapeHtml(W.t(b.name))}" /></div>
                   <div class="block-mini-title">${W.escapeHtml(W.t(b.name))}</div>
-                  <div class="block-mini-id">${W.escapeHtml(b.id)}</div>
                   <div style="margin-top:8px;display:flex;gap:5px;flex-wrap:wrap;">
                     <span class="badge">${W.escapeHtml(b.category)}</span>
                     ${b.recipes.length ? `<span class="badge badge-green">Craftable</span>` : ""}
@@ -630,7 +628,6 @@
                   <div class="gallery-card" onclick="window.__openInspector('item','${W.escapeHtml(it.id)}')">
                     <div class="render-stage">${img ? `<img class="${cls}" src="${img}" alt="${W.escapeHtml(W.t(it.name))}" />` : ""}</div>
                     <div class="block-mini-title">${W.escapeHtml(W.t(it.name))}</div>
-                    <div class="block-mini-id">${W.escapeHtml(it.id)}</div>
                     <div style="margin-top:8px;display:flex;gap:5px;flex-wrap:wrap;">
                       <span class="badge">${W.escapeHtml(it.category)}</span>
                       ${it.recipes.length ? `<span class="badge badge-green">Recipe</span>` : ""}
@@ -671,7 +668,6 @@
                 <div class="gallery-card" onclick="window.__openInspector('entity','${W.escapeHtml(e.id)}')">
                   <div class="render-stage">${e.render3d ? `<img src="${e.render3d}" alt="${W.escapeHtml(W.t(e.name))}" />` : ""}</div>
                   <div class="block-mini-title">${W.escapeHtml(W.t(e.name))}</div>
-                  <div class="block-mini-id">${W.escapeHtml(e.id)}</div>
                   <div style="margin-top:8px;display:flex;gap:5px;flex-wrap:wrap;">
                     <span class="badge">${W.escapeHtml(e.category)}</span>
                     <span class="badge badge-crimson">${W.escapeHtml(String(e.hp || "—"))}</span>
@@ -712,14 +708,12 @@
                   <div class="block-mini-card" onclick="window.__openInspector('block','${W.escapeHtml(b.shortId)}')">
                     <img src="${b.render3d}" alt="${W.escapeHtml(W.t(b.name))}" />
                     <div class="block-mini-title">${W.escapeHtml(W.t(b.name))}</div>
-                    <div class="block-mini-id">${W.escapeHtml(b.id)}</div>
                   </div>
                 `).join("")}
                 ${fItems.map((it) => `
                   <div class="block-mini-card" onclick="window.__openInspector('item','${W.escapeHtml(it.id)}')">
                     <img src="${it.render3d || it.icon}" alt="${W.escapeHtml(W.t(it.name))}" style="${it.render3d ? "" : "width:64px;height:64px;margin:16px 0;"}" />
                     <div class="block-mini-title">${W.escapeHtml(W.t(it.name))}</div>
-                    <div class="block-mini-id">${W.escapeHtml(it.id)}</div>
                   </div>
                 `).join("")}
               </div>
@@ -826,17 +820,17 @@
           }
           for (const b of CAT.blocks) {
             if (`${b.id} ${b.name.en} ${b.name.fr}`.toLowerCase().includes(q)) {
-              hits.push({ cat: "3D Block", title: W.t(b.name), desc: b.id, action: () => { navigateTo("enc-blocks"); openInspectorModal("block", b.shortId); } });
+              hits.push({ cat: "3D Block", title: W.t(b.name), desc: "", action: () => { navigateTo("enc-blocks"); openInspectorModal("block", b.shortId); } });
             }
           }
           for (const it of CAT.items) {
             if (`${it.id} ${it.name.en} ${it.name.fr}`.toLowerCase().includes(q)) {
-              hits.push({ cat: "Item", title: W.t(it.name), desc: it.id, action: () => { navigateTo("enc-items"); openInspectorModal("item", it.id); } });
+              hits.push({ cat: "Item", title: W.t(it.name), desc: "", action: () => { navigateTo("enc-items"); openInspectorModal("item", it.id); } });
             }
           }
           for (const ent of CAT.entities) {
             if (`${ent.id} ${ent.name.en} ${ent.name.fr}`.toLowerCase().includes(q)) {
-              hits.push({ cat: "3D Entity", title: W.t(ent.name), desc: ent.id, action: () => { navigateTo("enc-entities"); openInspectorModal("entity", ent.id); } });
+              hits.push({ cat: "3D Entity", title: W.t(ent.name), desc: "", action: () => { navigateTo("enc-entities"); openInspectorModal("entity", ent.id); } });
             }
           }
 

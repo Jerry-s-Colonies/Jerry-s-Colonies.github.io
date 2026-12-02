@@ -72,7 +72,7 @@ html, body {
     color: #fff;
     background: #e62b33;
     border: 1px solid #e62b33;
-    border-radius: 7px;
+    border-radius: 2px;
     cursor: pointer;
     font: inherit;
     font-weight: 700;
@@ -709,7 +709,7 @@ div.ol-mouse-position:empty { display: none; }
     width: 38px;
     height: 38px;
     margin: 0;
-    border-radius: 5px;
+    border-radius: 2px;
     background: transparent;
     color: #f6f7fb;
     font-family: inherit;
@@ -721,7 +721,7 @@ div.ol-mouse-position:empty { display: none; }
 .ol-control button:hover,
 .ol-control button:focus-visible { background: #273149; color: #fff; outline: 2px solid #ff7b7f; outline-offset: -2px; }
 .ol-zoom .ol-zoom-in,
-.ol-zoom .ol-zoom-out { border-radius: 5px; }
+.ol-zoom .ol-zoom-out { border-radius: 2px; }
 .map-settings-control button,
 .ol-touch .map-settings-control button { font-size: 24px; }
 .ol-attribution { right: 12px; bottom: 12px; }

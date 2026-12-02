@@ -1,0 +1,132 @@
+body.frontier-wiki {
+  --bg-page: #090e20;
+  --bg-panel: #11182e;
+  --bg-panel-solid: #0d1428;
+  --bg-card: #11182e;
+  --bg-card-alt: #182139;
+  --bg-input: #090e20;
+  --bg-table-head: #182139;
+  --bg-table-row: #11182e;
+  --bg-table-alt: #151d34;
+  --border-dark: rgba(172, 188, 224, .18);
+  --border-inner: transparent;
+  --border-soft: rgba(172, 188, 224, .15);
+  --text-main: #f6f7fb;
+  --text-secondary: #c3ccda;
+  --text-muted: #a7b0c5;
+  --crimson: #e62b33;
+  --crimson-bright: #ff777d;
+  --gold: #ff858a;
+  --accent: #e62b33;
+  --accent-bright: #ff858a;
+  --accent-deep: #96232d;
+  --accent-soft: rgba(230, 43, 51, .14);
+  --accent-glow: rgba(230, 43, 51, .1);
+  --text-outline-lg: none;
+  --text-outline-sm: none;
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, .35);
+}
+
+[data-theme="light"] body.frontier-wiki {
+  --bg-page: #e7e9ed;
+  --bg-panel: #f7f8fa;
+  --bg-panel-solid: #eceef2;
+  --bg-card: #fff;
+  --bg-card-alt: #f0f2f6;
+  --bg-input: #f2f4f8;
+  --bg-table-head: #e6e9ef;
+  --bg-table-row: #fff;
+  --bg-table-alt: #f7f8fb;
+  --border-dark: #b6becb;
+  --border-soft: #d3dae4;
+  --text-main: #1b1e24;
+  --text-secondary: #303b4b;
+  --text-muted: #525965;
+  --crimson-bright: #a91c2a;
+  --gold: #a91c2a;
+  --accent: #b3212d;
+  --accent-bright: #991925;
+  --accent-deep: #9c1b27;
+  --accent-soft: rgba(179, 33, 45, .1);
+  --accent-glow: rgba(179, 33, 45, .06);
+}
+
+.frontier-wiki .topbar,
+[data-theme="light"] .frontier-wiki .topbar {
+  background: var(--bg-panel-solid);
+  border-bottom: 1px solid var(--border-dark);
+  box-shadow: none;
+}
+.frontier-wiki .brand-sub { color: var(--text-muted); font-family: inherit; letter-spacing: .04em; }
+.frontier-wiki .oreui-panel,
+.frontier-wiki .oreui-card,
+.frontier-wiki .wiki-section {
+  border: 1px solid var(--border-dark);
+  border-radius: 10px;
+  box-shadow: none;
+}
+.frontier-wiki .oreui-btn,
+.frontier-wiki .filter-tab,
+.frontier-wiki .topbar-actions .fe-acct-trigger {
+  border: 1px solid var(--border-dark);
+  border-radius: 2px;
+  background: var(--bg-card-alt);
+  box-shadow: none;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  word-spacing: normal;
+  text-shadow: none;
+  text-transform: none;
+}
+.frontier-wiki .oreui-btn:hover { background: var(--bg-panel-solid); }
+.frontier-wiki .oreui-btn-primary,
+.frontier-wiki .oreui-btn-crimson,
+.frontier-wiki .filter-tab.active {
+  border-color: #e62b33;
+  background: #e62b33;
+  color: #fff;
+}
+.frontier-wiki .oreui-btn-primary:hover,
+.frontier-wiki .oreui-btn-crimson:hover { background: #f33a42; }
+.frontier-wiki a.oreui-btn { color: var(--text-main); text-shadow: none; }
+.frontier-wiki a.oreui-btn-primary,
+.frontier-wiki a.oreui-btn-crimson { color: #fff; }
+.frontier-wiki :focus-visible { outline: 2px solid #ff7b7f; outline-offset: 3px; }
+.frontier-wiki .topbar-search input,
+.frontier-wiki .ore-input,
+.frontier-wiki .ore-select { border: 1px solid var(--border-dark); border-radius: 2px; }
+.frontier-wiki .topbar-search input:focus-visible,
+.frontier-wiki .ore-input:focus-visible,
+.frontier-wiki .ore-select:focus-visible { outline: 2px solid #ff7b7f; outline-offset: 2px; }
+.frontier-wiki .sidebar { background: var(--bg-panel-solid); border-right: 1px solid var(--border-dark); }
+.frontier-wiki .sidebar-group { background: transparent; }
+body.frontier-wiki .nav-item.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-bright); }
+.frontier-wiki .hub-hero,
+body.frontier-wiki .chapter-header,
+[data-theme="light"] body.frontier-wiki .chapter-header {
+  background: var(--bg-panel);
+  border-left: 3px solid var(--accent);
+}
+.frontier-wiki .hub-hero h1,
+.frontier-wiki .portal-title,
+.frontier-wiki .chapter-header h1,
+.frontier-wiki .wiki-section > h2 {
+  font-family: inherit;
+  font-weight: 750;
+  letter-spacing: -.025em;
+  word-spacing: normal;
+}
+body.frontier-wiki .wiki-section > h2 { color: var(--text-main); border-left-color: var(--accent); }
+body.frontier-wiki .filter-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.frontier-wiki .portal-card.portal-live,
+.frontier-wiki .portal-card.portal-live.portal-frontier,
+.frontier-wiki .portal-card.portal-live.portal-jobs,
+.frontier-wiki .portal-card.portal-live.portal-knights { border-top: 3px solid var(--accent); }
+.frontier-wiki .portal-card:hover { border-color: var(--accent); }
+.frontier-wiki .topbar-actions .fe-acct-trigger { min-height: 34px; }
+.frontier-wiki .topbar-actions .fe-acct-trigger.is-logged-in { background: var(--bg-card-alt); }
+.frontier-wiki code { color: var(--accent-bright); background: var(--bg-input); border-color: var(--border-soft); }
+.frontier-wiki .search-dropdown { border: 1px solid var(--accent); }

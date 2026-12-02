@@ -100,7 +100,7 @@ html, body {
   color: var(--text-main);
   background: var(--bg-button);
   border: 1px solid var(--border-dark);
-  border-radius: 7px;
+  border-radius: 2px;
   box-shadow: none;
   padding: 8px 14px;
   cursor: pointer;

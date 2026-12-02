@@ -58,7 +58,7 @@ button { font: inherit; }
     min-height: 44px;
     padding: 11px 17px;
     border: 1px solid rgba(181, 194, 224, .2);
-    border-radius: 7px;
+    border-radius: 2px;
     background: rgba(25, 34, 57, .88);
     color: #f8f9fc;
     font-size: 13px;
@@ -188,7 +188,7 @@ button { font: inherit; }
 .landing-nav-links .fe-acct-trigger {
     min-height: 38px;
     border: 1px solid var(--border);
-    border-radius: 7px;
+    border-radius: 2px;
     background: #192239;
     box-shadow: none;
     font-family: inherit;
@@ -376,7 +376,7 @@ button { font: inherit; }
     gap: 8px;
     padding: 8px 10px;
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: 2px;
     background: rgba(9, 14, 32, .45);
     color: #e8ebf3;
     font-size: 11px;
@@ -423,7 +423,7 @@ button { font: inherit; }
     height: 40px;
     padding: 0;
     border: 1px solid rgba(255, 255, 255, .22);
-    border-radius: 50%;
+    border-radius: 2px;
     background: rgba(9, 14, 32, .8);
     color: white;
     cursor: pointer;

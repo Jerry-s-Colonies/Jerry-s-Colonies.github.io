@@ -6,9 +6,10 @@
   <title>Epic Knights Frontier Wiki — The Frontier</title>
   <link rel="icon" href="../assets/img/epic_knights_icon.png" type="image/png" />
   <link rel="stylesheet" href="../assets/css/oreui-wiki.css?v=20261126font" />
+  <link rel="stylesheet" href="../assets/css/wiki-theme.css?v=20261201" />
   <link rel="stylesheet" href="../../assets/css/frontier-account.css?v=20261127acc" />
 </head>
-<body class="theme-knights">
+<body class="theme-knights frontier-wiki">
   <header class="topbar">
     <div class="topbar-left">
       <button class="oreui-btn oreui-btn-sm mobile-menu-btn" id="btnMobileMenu" type="button">Menu</button>
@@ -16,7 +17,7 @@
         <img class="brand-icon" src="../assets/img/epic_knights_icon.png" alt="Epic Knights Frontier" />
         <div>
           <div class="brand-title">EPIC KNIGHTS FRONTIER</div>
-          <span class="brand-sub" data-en="The Frontier Edition • Rebalanced v1.0.0" data-fr="Edition The Frontier • Reequilibre v1.0.0">The Frontier Edition • Rebalanced v1.0.0</span>
+          <span class="brand-sub">The Frontier Wiki</span>
         </div>
       </a>
     </div>
@@ -61,7 +62,7 @@
   <script src="../assets/js/wiki-core.js?v=20261126nat"></script>
   <script src="data/ek-geometries.js?v=20261124ek"></script>
   <script src="data/ek-catalog.js?v=20261124ek2"></script>
-  <script src="data/guide-ek.js?v=20261124ek2"></script>
+  <script src="data/guide-ek.js?v=20261201wiki"></script>
   <script src="js/ek-armor-3d.js?v=20261124ek"></script>
 
   <script>
@@ -161,7 +162,7 @@
                     ${p.icon ? `<img src="${p.icon}" style="width:32px;height:32px;image-rendering:pixelated;" />` : ""}
                     <div style="flex:1;min-width:140px;">
                       <strong style="color:var(--accent-bright);font-size:13px;">${W.escapeHtml(p.name)}</strong>
-                      <div style="font-size:11px;color:var(--text-muted);">${slot.toUpperCase()} • Prot +${p.prot} • Dur ${p.dur} • <code>${W.escapeHtml(p.id)}</code></div>
+                      <div style="font-size:11px;color:var(--text-muted);">${slot.toUpperCase()} • Prot +${p.prot} • Dur ${p.dur}</div>
                     </div>
                   </div>
                 `).join("")}
@@ -231,7 +232,6 @@
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
                 ${tierBadge(p.tier)}
-                <span class="badge badge-gold">ID: <code>${W.escapeHtml(p.id)}</code></span>
                 <span class="badge">${lang === "fr" ? "Protection" : "Armor"}: +${p.prot}</span>
                 <span class="badge">${lang === "fr" ? "Durabilite" : "Durability"}: ${p.dur}</span>
                 ${p.fire ? `<span class="badge badge-crimson">Fire Resistant</span>` : ""}
@@ -299,7 +299,6 @@
               <div class="chapter-kicker">${W.escapeHtml((itemObj.arch || "EPIC KNIGHTS").toUpperCase())}</div>
               <h2 style="margin:0 0 8px;font-family:'MinecraftTen',sans-serif;color:var(--accent-bright);">${W.escapeHtml(itemObj.name)}</h2>
               <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                <span class="badge badge-gold">ID: <code>${W.escapeHtml(itemObj.id)}</code></span>
                 ${itemObj.dmg !== undefined ? `<span class="badge badge-crimson">${lang === "fr" ? "Degats" : "Damage"}: <strong>${itemObj.dmg}</strong></span>` : ""}
                 ${itemObj.handedness ? `<span class="badge">${W.escapeHtml(itemObj.handedness === "2H" ? (lang === "fr" ? "2 Mains" : "2-Handed") : (lang === "fr" ? "1 Main" : "1-Handed"))}</span>` : ""}
                 ${itemObj.reachBonus ? `<span class="badge ${itemObj.reachBonus < 0 ? "badge-crimson" : "badge-blue"}">${itemObj.reachBonus > 0 ? `+${itemObj.reachBonus}` : itemObj.reachBonus} ${lang === "fr" ? "Portee" : "Reach"}</span>` : ""}
@@ -692,7 +691,6 @@
                 <div class="render-stage" style="height:88px;"><img src="${it.icon}" alt="" style="width:52px;height:52px;image-rendering:pixelated;" /></div>
                 <div class="gallery-body">
                   <div class="gallery-name">${W.escapeHtml(it.name)}</div>
-                  <div class="gallery-id"><code>${W.escapeHtml(it.id)}</code></div>
                   <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;">
                     ${it.dmg !== undefined ? `<span class="badge badge-crimson">Dmg: ${it.dmg}</span>` : ""}
                     ${it.handedness ? `<span class="badge">${W.escapeHtml(it.handedness)}</span>` : ""}
@@ -768,7 +766,6 @@
                 <div class="render-stage" style="height:84px;"><img src="${it.icon}" style="width:50px;height:50px;image-rendering:pixelated;" /></div>
                 <div class="gallery-body">
                   <div class="gallery-name">${W.escapeHtml(it.name)}</div>
-                  <div class="gallery-id"><code>${W.escapeHtml(it.id)}</code></div>
                 </div>
               </div>
             `;
@@ -800,8 +797,8 @@
           body += `
             <div class="toolbar"><input class="ore-input" id="dispSearchInp" type="search" value="${W.escapeHtml(state.dispSearch)}" placeholder="${lang === "fr" ? "Filtrer presentoir..." : "Filter displays..."}" /></div>
             <div class="table-wrap"><table class="wiki-table">
-              <thead><tr><th>${lang === "fr" ? "Presentoir" : "Display Stand"}</th><th>${lang === "fr" ? "Identifiant Bloc" : "Block ID"}</th></tr></thead>
-              <tbody>${filt.map((d) => `<tr><td><strong>${W.escapeHtml(d.name)}</strong></td><td><code>${W.escapeHtml(d.id)}</code></td></tr>`).join("")}</tbody>
+              <thead><tr><th>${lang === "fr" ? "Presentoir" : "Display Stand"}</th></tr></thead>
+              <tbody>${filt.map((d) => `<tr><td><strong>${W.escapeHtml(d.name)}</strong></td></tr>`).join("")}</tbody>
             </table></div>
           `;
         }
@@ -879,7 +876,7 @@
           docs.push({ cat: `Armor (${f.slot})`, title: f.name, desc: `${f.tier} +${f.prot}`, hay: `${f.key} ${f.name} ${f.variants.join(" ")}`.toLowerCase(), go: () => { navigateTo("enc-armors"); setTimeout(() => openArmorPieceModal(f.key), 90); } });
         }
         for (const w of [...CAT.weapons, ...CAT.bows, ...CAT.materials]) {
-          docs.push({ cat: w.dmg !== undefined ? `Weapon (Dmg ${w.dmg})` : "Material", title: w.name, desc: w.id, hay: `${w.id} ${w.name}`.toLowerCase(), go: () => openItemModal(w) });
+          docs.push({ cat: w.dmg !== undefined ? `Weapon (Dmg ${w.dmg})` : "Material", title: w.name, desc: "", hay: `${w.id} ${w.name}`.toLowerCase(), go: () => openItemModal(w) });
         }
 
         input.addEventListener("input", () => {

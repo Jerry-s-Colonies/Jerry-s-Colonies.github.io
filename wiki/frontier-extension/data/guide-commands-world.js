@@ -21,8 +21,8 @@ window.FE_GUIDE_MODULES.push(
       {
         heading: { en: "Interactive Commands Directory", fr: "Repertoire Interactif des Commandes" },
         html: {
-          en: `<p>FrontierEngineBP has <strong>zero prefix chat commands</strong> (all commands are native Bedrock <code>/frontier:*</code> slash commands), while FrontierExtensionBP registers both slash commands and convenient chat triggers (<code>!cmd</code>, <code>!skills</code>, <code>!metier</code>). Filter the full table below:</p>`,
-          fr: `<p>FrontierEngineBP n'utilise aucune commande chat a prefixe (toutes sont des commandes slash natives <code>/frontier:*</code>), tandis que FrontierExtensionBP propose des commandes slash plus des raccourcis chat pratiques (<code>!cmd</code>, <code>!skills</code>, <code>!metier</code>). Filtrez la liste complete ci-dessous :</p>`,
+          en: `<p>Use the slash commands below or chat shortcuts such as <code>!cmd</code>, <code>!skills</code>, and <code>!metier</code>. Filter the full table below:</p>`,
+          fr: `<p>Utilisez les commandes slash ci-dessous ou les raccourcis chat comme <code>!cmd</code>, <code>!skills</code> et <code>!metier</code>. Filtrez la liste complete ci-dessous :</p>`,
         },
         dynamicWidget: "commands_table",
       },
@@ -95,7 +95,7 @@ window.FE_GUIDE_MODULES.push(
         html: {
           en: `
             <ol>
-              <li>Run <code>/verify</code> (or <code>/frontier:verify</code>) inside Minecraft. Restricted strictly to <code>PlayerPermissionLevel.Member</code> (note: <code>auto_deop.js</code> automatically runs <code>deop @a</code> at spawn).</li>
+              <li>Run <code>/verify</code> (or <code>/frontier:verify</code>) inside Minecraft.</li>
               <li>The server generates a single-use <strong>6-character uppercase alphanumeric code</strong> valid for <strong>10 minutes</strong> (running <code>/verify</code> again invalidates the previous code).</li>
               <li>Join The Frontier Discord server (<code>discord.gg/ZgSvHvs5pb</code>) and execute the slash command <code>/verify code:&lt;6-CHAR&gt;</code>. Rate-limit: maximum <strong>5 failed attempts per 10 minutes</strong>.</li>
               <li>Once verified (<strong>1-to-1 binding</strong> in world properties), Continent NPC Teleporters unlock immediately.</li>
@@ -104,7 +104,7 @@ window.FE_GUIDE_MODULES.push(
           `,
           fr: `
             <ol>
-              <li>Executez <code>/verify</code> (ou <code>/frontier:verify</code>) en jeu. Reserve au niveau <code>Member</code> (<code>auto_deop.js</code> applique <code>deop @a</code> automatiquement a la connexion).</li>
+              <li>Executez <code>/verify</code> (ou <code>/frontier:verify</code>) en jeu.</li>
               <li>Vous recevez un code unique de <strong>6 caracteres majuscules</strong> valable <strong>10 minutes</strong> (relancer <code>/verify</code> annule le code precedent).</li>
               <li>Sur le serveur Discord The Frontier (<code>discord.gg/ZgSvHvs5pb</code>), executez la commande slash <code>/verify code:&lt;CODE&gt;</code>. Anti-bruteforce : maximum <strong>5 echecs par fenetre de 10 minutes</strong>.</li>
               <li>Une fois lie (liaison stricte <strong>1 pour 1</strong>), les PNJ Teleporteurs de Continents sont immediatement debloques.</li>
@@ -118,18 +118,18 @@ window.FE_GUIDE_MODULES.push(
         html: {
           en: `
             <ul>
-              <li><strong>Discord Nickname Sync (<code>setNickname: true</code>)</strong>: Automatically updates your Discord server nickname to match your Minecraft gamertag on verification and whenever you spawn with a changed gamertag.</li>
-              <li><strong>Discord Roles</strong>: No automatic Discord role sync is active in FrontierEngineBP.</li>
-              <li><strong>One-Way Ban Sync (Discord -> Minecraft)</strong>: If a verified player is banned on Discord (live or at server startup), FrontierEngineBP automatically marks them <code>STATUS_BANNED</code> in <code>player_manager.js</code> and kicks them within 5 seconds. Unbanning on Discord lifts Discord-sourced bans only (never manual staff bans).</li>
-              <li><strong>Chat Relay (Minecraft -> Discord)</strong>: Only the <strong>Global Chat</strong> channel (<code>frontier_chat:global</code>) is relayed to Discord. Nation, Organization, and muted/blocked messages stay strictly in-game.</li>
+              <li><strong>Discord Nickname Sync</strong>: Automatically updates your Discord server nickname to match your Minecraft gamertag on verification and whenever you spawn with a changed gamertag.</li>
+              <li><strong>Discord Roles</strong>: Discord roles are not synchronized automatically.</li>
+              <li><strong>One-Way Ban Sync (Discord -> Minecraft)</strong>: A verified player banned on Discord is also banned in Minecraft and kicked within 5 seconds. Unbanning on Discord lifts Discord-sourced bans only, not manual staff bans.</li>
+              <li><strong>Chat Relay (Minecraft -> Discord)</strong>: Only <strong>Global Chat</strong> is relayed to Discord. Nation, Organization, and muted/blocked messages stay strictly in-game.</li>
             </ul>
           `,
           fr: `
             <ul>
-              <li><strong>Synchronisation des Pseudos (<code>setNickname: true</code>)</strong> : Met automatiquement a jour votre pseudo sur le Discord du serveur avec votre gamertag Minecraft lors de la liaison et a chaque connexion en cas de changement.</li>
-              <li><strong>Roles Discord</strong> : Aucune synchronisation automatique de roles n'est active dans FrontierEngineBP.</li>
-              <li><strong>Synchronisation des Bans (Discord -> Minecraft)</strong> : Un joueur verifie banni sur Discord est automatiquement banni en jeu via <code>player_manager.js</code> (kick dans les 5s). Un deban Discord ne leve que les bans d'origine Discord (jamais les bans manuels staff).</li>
-              <li><strong>Relais Chat (Minecraft -> Discord)</strong> : Seul le <strong>Chat Global</strong> (<code>frontier_chat:global</code>) est relaye sur Discord ; les canaux de Nation et d'Organisation restent prives en jeu.</li>
+              <li><strong>Synchronisation des Pseudos</strong> : Met automatiquement a jour votre pseudo sur le Discord du serveur avec votre gamertag Minecraft lors de la liaison et a chaque connexion en cas de changement.</li>
+              <li><strong>Roles Discord</strong> : Les roles Discord ne sont pas synchronises automatiquement.</li>
+              <li><strong>Synchronisation des Bans (Discord -> Minecraft)</strong> : Un joueur verifie banni sur Discord est aussi banni en jeu et expulse dans les 5 secondes. Un deban Discord ne leve que les bans d'origine Discord, jamais les bans manuels staff.</li>
+              <li><strong>Relais Chat (Minecraft -> Discord)</strong> : Seul le <strong>Chat Global</strong> est relaye sur Discord ; les canaux de Nation et d'Organisation restent prives en jeu.</li>
             </ul>
           `,
         },
@@ -329,7 +329,7 @@ window.FE_GUIDE_MODULES.push(
         html: {
           en: `
             <ul>
-              <li><strong>Founding Rule Override (<code>nation_founding.js</code>)</strong>: On The Frontier, establishing a new nation requires <strong>4 co-founders total</strong> (founder + 3 nationless players who accept within 30s).</li>
+              <li><strong>Founding Rule</strong>: On The Frontier, establishing a new nation requires <strong>4 co-founders total</strong> (founder + 3 nationless players who accept within 30s).</li>
               <li><strong>Overworld Only</strong>: Claims in the Nether or The End are automatically released during reconciliation and cannot be held.</li>
               <li><strong>Exemptions</strong>: Capital core cells (up to <strong>1</strong> at Tier 0, <strong>5</strong> in a cross at Tier 1, or <strong>9</strong> in a 3x3 at Tier 2+) and nations created after the round due time pay <strong>0</strong>.</li>
               <li><strong>Collection Schedule</strong>: Billed automatically every <strong>Sunday at 18:00:00 UTC</strong>. Previewed live in your Nation Treasury UI.</li>
@@ -345,7 +345,7 @@ window.FE_GUIDE_MODULES.push(
           `,
           fr: `
             <ul>
-              <li><strong>Fondation de Nation (<code>nation_founding.js</code>)</strong> : Sur The Frontier, creer une nation exige <strong>4 fondateurs</strong> au total (le fondateur + 3 joueurs sans nation qui acceptent sous 30s).</li>
+              <li><strong>Fondation de Nation</strong> : Sur The Frontier, creer une nation exige <strong>4 fondateurs</strong> au total (le fondateur + 3 joueurs sans nation qui acceptent sous 30s).</li>
               <li><strong>Overworld uniquement</strong> : Tout claim dans le Nether ou l'End est automatiquement libere.</li>
               <li><strong>Exemptions</strong> : Les parcelles de Capitale (<strong>1</strong> au Palier 0, <strong>5</strong> au Palier 1, <strong>9</strong> au Palier 2+) sont gratuites.</li>
               <li><strong>Prelevement</strong> : Chaque <strong>dimanche a 18h00 UTC</strong> (apercu temps reel dans votre Tresorerie).</li>
@@ -367,16 +367,16 @@ window.FE_GUIDE_MODULES.push(
         html: {
           en: `
             <ul>
-              <li><strong>Blocked Items &amp; Entities (<code>restrictions.js</code>)</strong>: <strong>All 17 Bundles</strong>, <strong>Ender Chests</strong>, <strong>Ender Pearls</strong>, and <strong>Withers</strong> are completely disabled (recipes replaced with Bedrock + inventories/containers/drops swept every 10 ticks). In addition, FrontierExtension Fair-Play rules block <strong>Locator Maps</strong> (<code>map</code>/<code>filled_map</code>/<code>empty_map</code>), <strong>Shulker Boxes</strong>, and illegal/Creative items, plus native blocking of <code>minecraft:agent</code> and <code>command_block_minecart</code>.</li>
-              <li><strong>Rustic Food Integration (<code>rustic_integration.js</code>)</strong>: Registers <strong>27 Rustic crops, fruits, brews &amp; oils</strong> (beers, wines, mead, juices, chili, grapes, tomatoes, olives, wildberries) with Jerry's Nations Food Crates at <strong>+1 food point each</strong>.</li>
+              <li><strong>Blocked Items &amp; Entities</strong>: <strong>All 17 Bundles</strong>, <strong>Ender Chests</strong>, <strong>Ender Pearls</strong>, and <strong>Withers</strong> are disabled. Fair-Play rules also block <strong>Locator Maps</strong>, <strong>Shulker Boxes</strong>, illegal or Creative items, Agents, and command block minecarts.</li>
+              <li><strong>Rustic Food</strong>: <strong>27 Rustic crops, fruits, brews &amp; oils</strong> (beers, wines, mead, juices, chili, grapes, tomatoes, olives, wildberries) provide <strong>+1 food point each</strong> in Jerry's Nations Food Crates.</li>
               <li><strong>Playtime Rolling Leaderboard</strong>: Tracks active playtime in a <strong>7-day (168h) rolling window</strong> (credited every 60s, max 5 min/tick) to populate floating Top 10 Playtime world panels (no automatic coin/XP rewards).</li>
               <li><strong>Fair-Play &amp; Anti-Cheat Overview</strong>: Server protections guard melee combat reach/angle, block reach/fast-break/scaffold, chat spam, illegal enchantments/overstacks, and sneak/distance name-tag hiding. Staff can inspect alerts via <code>/frontier:ac</code>.</li>
             </ul>
           `,
           fr: `
             <ul>
-              <li><strong>Objets &amp; Entites Bloques (<code>restrictions.js</code>)</strong> : Les <strong>17 Bundles</strong>, <strong>Ender Chests</strong>, <strong>Ender Pearls</strong> et <strong>Withers</strong> sont bannis (recette Bedrock + suppression toutes les 10 ticks). De plus, les regles Fair-Play bloquent les <strong>Cartes de localisation</strong> (<code>map</code>/<code>filled_map</code>), les <strong>Shulker Boxes</strong> et tout item/enchantement illegal, ainsi que <code>minecraft:agent</code> et <code>command_block_minecart</code>.</li>
-              <li><strong>Integration Rustic (<code>rustic_integration.js</code>)</strong> : Enregistre <strong>27 aliments et boissons Rustic</strong> (bieres, vins, hydromel, jus, huiles, tomates, raisins, olives, piments) dans les caisses de vivres Jerry's Nations pour <strong>+1 point de nourriture</strong> chacun.</li>
+              <li><strong>Objets &amp; Entites Bloques</strong> : Les <strong>17 Bundles</strong>, <strong>Ender Chests</strong>, <strong>Ender Pearls</strong> et <strong>Withers</strong> sont bannis. Les regles Fair-Play bloquent aussi les <strong>Cartes de localisation</strong>, les <strong>Shulker Boxes</strong>, les objets ou enchantements illegaux, les Agents et les wagonnets a bloc de commande.</li>
+              <li><strong>Aliments Rustic</strong> : Les <strong>27 aliments et boissons Rustic</strong> (bieres, vins, hydromel, jus, huiles, tomates, raisins, olives, piments) apportent <strong>+1 point de nourriture</strong> chacun dans les caisses de vivres Jerry's Nations.</li>
               <li><strong>Temps de Jeu (Top 10 sur 7 jours)</strong> : Enregistre l'activite sur une <strong>fenetre glissante de 7 jours (168h)</strong> pour les panneaux flottants Top 10 Playtime (sans recompense automatique).</li>
               <li><strong>Fair-Play &amp; Anti-Cheat</strong> : Protection active sur la portee/frequence de combat, vitesse de minage, scaffold, anti-spam chat, enchantements illegaux et masquage des pseudos a distance ou accroupi (panneau staff <code>/frontier:ac</code>).</li>
             </ul>

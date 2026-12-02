@@ -7,10 +7,10 @@ window.EK_GUIDE_MODULES = [
   {
     id: "ek-overview",
     groupId: "guide",
-    kicker: { en: "SERVER EDITION • ATTRIBUTION & ZERO-LAG ARCHITECTURE", fr: "EDITION SERVEUR • ATTRIBUTION & ARCHITECTURE ZERO-LAG" },
+    kicker: { en: "SERVER EDITION • ATTRIBUTION & BALANCE", fr: "EDITION SERVEUR • ATTRIBUTION & EQUILIBRAGE" },
     title: { en: "Epic Knights Frontier — Disclaimer, Balance & Overview", fr: "Epic Knights Frontier — Attribution, Equilibrage & Presentation" },
     subtitle: {
-      en: "Complete technical & crafting guide to the Frontier-rebalanced adaptation of Magistu's Epic Knights mod: 58 full armor sets, 1,332 armors, 302 nerfed weapons, and 1,584 recipes.",
+      en: "Crafting and equipment guide to the Frontier-rebalanced adaptation of Magistu's Epic Knights mod: 58 full armor sets, 1,332 armors, 302 rebalanced weapons, and 1,584 recipes.",
       fr: "Guide complet de l'adaptation reequilibree d'Epic Knights pour The Frontier : 58 sets complets, 1 332 armures, 302 armes reequilibrees et 1 584 recettes.",
     },
     sections: [
@@ -27,7 +27,7 @@ window.EK_GUIDE_MODULES = [
                 <strong>Magistu</strong>, <strong>theblackchimera</strong>, <strong>iPuchinin</strong>, and <strong>SteveMc</strong>.
               </p>
               <p style="margin:0;">
-                This <strong>Frontier Edition (<code>FrontierEK_BP</code> / <code>FrontierEK_RP</code>)</strong> was solely <strong>reworked, stripped of lag-heavy scripts, and carefully nerfed/rebalanced by our team</strong> so that all 1,662 medieval items integrate cleanly with Vanilla Netherite ceilings, our Nations economy, and the Blacksmith / Hunter / Knight skill trees of <code>JobsSkillsBP</code>.
+                This <strong>Frontier Edition</strong> was reworked and rebalanced by our team to fit Vanilla Netherite equipment limits, the Nations economy, and the Blacksmith, Hunter, and Knight skill trees.
               </p>
             </div>
           `,
@@ -40,7 +40,7 @@ window.EK_GUIDE_MODULES = [
                 <strong>Magistu</strong>, <strong>theblackchimera</strong>, <strong>iPuchinin</strong> et <strong>SteveMc</strong>.
               </p>
               <p style="margin:0;">
-                Cette <strong>Edition The Frontier (<code>FrontierEK_BP</code> / <code>FrontierEK_RP</code>)</strong> a simplement ete <strong>nettoyee (zero script, zero lag) et reequilibree / nerfee par nos soins</strong> afin que les 1 662 objets respectent la vision du serveur, les plafonds d'armure Vanilla, les recettes Netherite et l'artisanat du Forgeron de <code>JobsSkillsBP</code>.
+                Cette <strong>Edition The Frontier</strong> a ete reequilibree par notre equipe pour respecter les limites d'equipement Netherite vanilla, l'economie des Nations et les arbres de competences du Forgeron, du Chasseur et du Chevalier.
               </p>
             </div>
           `,
@@ -57,10 +57,9 @@ window.EK_GUIDE_MODULES = [
           },
           rows: [
             ["<strong>Armor Protection</strong>", { en: "Varying non-vanilla values breaking progression", fr: "Valeurs disparates depassant les paliers vanilla" }, { en: "Strict 4-Tier Vanilla Parity: <strong>T1 Leather (1/3/2/1)</strong>, <strong>T2 Iron (2/6/5/2)</strong>, <strong>T3 Diamond (3/8/6/3)</strong>, <strong>T4 Netherite (3/8/6/3 + Fire Res)</strong>.", fr: "Parite Vanilla stricte en 4 paliers : <strong>T1 Cuir (1/3/2/1)</strong>, <strong>T2 Fer (2/6/5/2)</strong>, <strong>T3 Diamant (3/8/6/3)</strong>, <strong>T4 Netherite (3/8/6/3 + Ignifuge)</strong>." }],
-            ["<strong>Weapon Damage</strong>", { en: "10–15+ burst hits & dual-wield/two-handed script overrides", fr: "Degats 10–15+ et scripts two-handed / dual-wield" }, { en: "All 302 weapons rebalanced (<code>v1.2.0</code>): strict damage ceiling <strong>10</strong>, 9 combat archetypes with real scripted passives, 2H weapons gain <strong>+1 to +3 blocks reach (-5% atk speed)</strong>, short daggers/sai get <strong>-1 block reach & Fast swing</strong>, other 1H weapons <strong>-2% atk speed</strong>.", fr: "302 armes reequilibrees (<code>v1.2.0</code>) : plafond strict a <strong>10 degats</strong>, 9 categories d'armes avec bonus de style scriptes, armes 2 Mains <strong>+1 a +3 blocs de portee (-5% vitesse)</strong>, dagues/armes courtes <strong>-1 bloc de portee & rapide</strong>, autres 1 Main <strong>-2% vitesse</strong>." }],
-            ["<strong>Netherite Upgrades</strong>", { en: "Missing on most Epic Knights sets", fr: "Absentes sur la majorite des armures" }, { en: "Added <strong>324 Smithing Table upgrade recipes</strong> converting every T3 Diamond piece into T4 Netherite with <code>fire_resistant: true</code> + Forge Toughness/KB synergy.", fr: "Ajout de <strong>324 recettes Table de Forgeron</strong> transformant chaque piece T3 Diamant en T4 Netherite ignifuge + synergie Toughness/KB dans <code>JobsSkillsBP</code>." }],
+            ["<strong>Weapon Damage</strong>", { en: "10–15+ burst hits & dual-wield/two-handed mechanics", fr: "Degats 10–15+ et armes a deux mains ou en double" }, { en: "All 302 weapons rebalanced: strict damage ceiling <strong>10</strong>, 9 combat archetypes with passives, 2H weapons gain <strong>+1 to +3 blocks reach (-5% atk speed)</strong>, short daggers/sai get <strong>-1 block reach & Fast swing</strong>, other 1H weapons <strong>-2% atk speed</strong>.", fr: "302 armes reequilibrees : plafond strict a <strong>10 degats</strong>, 9 categories d'armes avec bonus de style, armes 2 Mains <strong>+1 a +3 blocs de portee (-5% vitesse)</strong>, dagues/armes courtes <strong>-1 bloc de portee & rapide</strong>, autres 1 Main <strong>-2% vitesse</strong>." }],
+            ["<strong>Netherite Upgrades</strong>", { en: "Missing on most Epic Knights sets", fr: "Absentes sur la majorite des armures" }, { en: "Added <strong>324 Smithing Table upgrade recipes</strong> converting every T3 Diamond piece into fire-resistant T4 Netherite with Forge Toughness/KB synergy.", fr: "Ajout de <strong>324 recettes Table de Forgeron</strong> transformant chaque piece T3 Diamant en T4 Netherite ignifuge + synergie Robustesse/Anti-Recul de la forge." }],
             ["<strong>Steel Economy</strong>", { en: "Free furnace smelting Iron -> Steel", fr: "Fonte directe Fer -> Acier au fourneau" }, { en: "Removed free furnace Steel smelting! Requires <strong>Blacksmith 3-Zone Blast Furnace</strong> (or Forge Anvil) for Steel Ingots, and Diamonds or Blacksmith Anvil for Steel Plates.", fr: "Fonte gratuite en fourneau supprimee ! Exige le <strong>Forgeron Haut-Fourneau 3 zones</strong> pour les lingots, puis Diamant ou Enclume Forgeron pour les Plaques." }],
-            ["<strong>Performance & Inventory</strong>", { en: "Ticking dynamic properties & 1,600 flat creative icons", fr: "Proprietes dynamiques + inventaire creatif surcharge" }, { en: "<strong>0 BP scripts</strong>, <strong>0 custom runtime entities</strong>, <strong>0 placeable blocks / helmet displays</strong>, <strong>6 collapsible Creative folders</strong> (<code>1.21.60</code> catalog), upgraded Java-style item icons.", fr: "<strong>0 script BP</strong>, <strong>0 entite serveur</strong>, <strong>0 bloc posable / presentoir</strong>, <strong>6 dossiers Creatifs repliables</strong> (catalogue <code>1.21.60</code>), textures Java nettes." }],
           ],
         },
       },
@@ -89,7 +88,7 @@ window.EK_GUIDE_MODULES = [
             ["<strong>Tier 1 — Leather & Cloth</strong><br/>(Gambesons, Surcoats, Cloaks, Plumes, Hats)", "579 items", "<code>1 / 3 / 2 / 1</code> (Total 7)", "<code>55 / 80 / 75 / 65</code>", { en: "Ench: <code>15</code> • Repairs with Woollen Cloth or Leather", fr: "Ench : <code>15</code> • Reparation : Tissu de Laine ou Cuir" }],
             ["<strong>Tier 2 — Iron, Chainmail & Brigandine</strong><br/>(Chainmail, Brigandine, Barbutes, Half-Armor)", "105 items", "<code>2 / 6 / 5 / 2</code> (Total 15)", "<code>165 / 240 / 225 / 195</code>", { en: "Ench: <code>9</code> • Repairs with Iron Ingot or Steel Ingot", fr: "Ench : <code>9</code> • Reparation : Lingot de Fer ou d'Acier" }],
             ["<strong>Tier 3 — Diamond / Master Steel Plate</strong><br/>(Gothic, Maximilian, Greenwich, Samurai, Crusader)", "324 items", "<code>3 / 8 / 6 / 3</code> (Total 20)", "<code>363 / 528 / 495 / 429</code>", { en: "Ench: <code>10</code> • Repairs with Steel Plate or Diamond", fr: "Ench : <code>10</code> • Reparation : Plaque d'Acier ou Diamant" }],
-            ["<strong>Tier 4 — Netherite Upgrade (Fireproof)</strong><br/>(All 324 T3 pieces upgraded at Smithing Table)", "324 items", "<code>3 / 8 / 6 / 3</code> (Total 20)", "<code>407 / 592 / 555 / 481</code>", { en: "Ench: <code>15</code> • <strong>Fire Resistant</strong> + JobsSkillsBP Toughness (+2%/pc) & KB Resist (+10%/pc)", fr: "Ench : <code>15</code> • <strong>Ignifuge</strong> + JobsSkillsBP Toughness (+2%/pc) & Anti-Recul (+10%/pc)" }],
+            ["<strong>Tier 4 — Netherite Upgrade (Fireproof)</strong><br/>(All 324 T3 pieces upgraded at Smithing Table)", "324 items", "<code>3 / 8 / 6 / 3</code> (Total 20)", "<code>407 / 592 / 555 / 481</code>", { en: "Ench: <code>15</code> • <strong>Fire Resistant</strong> + Toughness (+2%/pc) & KB Resist (+10%/pc)", fr: "Ench : <code>15</code> • <strong>Ignifuge</strong> + Robustesse (+2%/pc) & Anti-Recul (+10%/pc)" }],
           ],
         },
       },
@@ -124,12 +123,12 @@ window.EK_GUIDE_MODULES = [
             items: {
               en: [
                 "All <strong>324 T3 Diamond items</strong> upgrade 1:1 on a <strong>Smithing Table</strong> using <code>1x Netherite Upgrade Template + Base Armor + 1x Netherite Ingot</code>.",
-                "Every resulting T4 piece gains native <code>fire_resistant: true</code> plus <strong>JobsSkillsBP Netherite Synergy</strong> (<code>+2%</code> Armor Toughness on heavy hits per piece, <code>+10%</code> Knockback Resistance per piece = max <code>+8% / +40%</code>).",
+                "Every resulting T4 piece is fire-resistant and gains <strong>Netherite Synergy</strong> (<code>+2%</code> Armor Toughness on heavy hits per piece, <code>+10%</code> Knockback Resistance per piece = max <code>+8% / +40%</code>).",
                 "Every FrontierEK armor and melee weapon can ALSO be tempered through the <strong>Blacksmith 3-Stage Forge</strong> (Furnace -> Forge Hammer Anvil -> Cauldron) to roll <code>[1/5]–[5/5] Masterwork</code> bonuses!",
               ],
               fr: [
                 "Les <strong>324 pieces T3 Diamant</strong> s'ameliorent 1:1 en <strong>Table de Forgeron</strong> (<code>Modele Amelioration Netherite + Armure Base + Lingot Netherite</code>).",
-                "Chaque piece T4 recoit <code>fire_resistant: true</code> (ne brule pas dans la lave) et la <strong>Synergie Netherite de JobsSkillsBP</strong> (<code>+2%</code> Armor Toughness / piece des 4 degats, <code>+10%</code> anti-recul / piece = max <code>+8% / +40%</code>).",
+                "Chaque piece T4 est ignifuge et recoit la <strong>Synergie Netherite</strong> (<code>+2%</code> Robustesse / piece des 4 degats, <code>+10%</code> anti-recul / piece = max <code>+8% / +40%</code>).",
                 "Toutes les armures et armes FrontierEK passent aussi dans la <strong>Forge 3 Etapes du Forgeron</strong> pour obtenir jusqu'a 3 stats <code>[5/5] Chef-d'Oeuvre</code> !",
               ],
             },
@@ -170,7 +169,7 @@ window.EK_GUIDE_MODULES = [
         callouts: [
           {
             kind: "info",
-            title: { en: "Reach (-1 to +3 Blocks), Attack Speed, Archetypes & Max 10 Damage (v1.2.0)", fr: "Portee (-1 a +3 Blocs), Vitesse, Categories & Plafond 10 Degats (v1.2.0)" },
+            title: { en: "Reach (-1 to +3 Blocks), Attack Speed, Archetypes & Max 10 Damage", fr: "Portee (-1 a +3 Blocs), Vitesse, Categories & Plafond 10 Degats" },
             items: {
               en: [
                 "<strong>Maximum damage is strictly capped at 10</strong> across all 302 weapons (Netherite Heavy = 10, Diamond Heavy = 9, Steel Heavy = 8).",

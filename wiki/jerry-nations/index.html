@@ -6,9 +6,10 @@
   <title>Jerry's Nations Wiki — The Frontier</title>
   <link rel="icon" href="../assets/img/jerry_nations_icon.png" type="image/png" />
   <link rel="stylesheet" href="../assets/css/oreui-wiki.css?v=20261126font" />
+  <link rel="stylesheet" href="../assets/css/wiki-theme.css?v=20261201" />
   <link rel="stylesheet" href="../../assets/css/frontier-account.css?v=20261127acc" />
 </head>
-<body class="theme-jn">
+<body class="theme-jn frontier-wiki">
   <header class="topbar">
     <div class="topbar-left">
       <button class="oreui-btn oreui-btn-sm mobile-menu-btn" id="btnMobileMenu" type="button">Menu</button>
@@ -16,7 +17,7 @@
         <img class="brand-icon" src="../assets/img/jerry_nations_icon.png" alt="Jerry's Nations" />
         <div>
           <div class="brand-title">JERRY'S NATIONS</div>
-          <span class="brand-sub" data-en="The Frontier Wiki • v1.0.4" data-fr="Wiki The Frontier • v1.0.4">The Frontier Wiki • v1.0.4</span>
+          <span class="brand-sub">The Frontier Wiki</span>
         </div>
       </a>
     </div>
@@ -61,7 +62,7 @@
   <script src="../assets/js/wiki-core.js?v=20261126nat"></script>
   <script src="data/catalog-generated.js"></script>
   <script src="data/nation-quests-data.js"></script>
-  <script src="data/guide-nations.js"></script>
+  <script src="data/guide-nations.js?v=20261201wiki"></script>
   <script src="data/guide-diplomacy.js"></script>
   <script src="data/guide-citizens.js"></script>
   <script src="data/guide-economy.js"></script>
@@ -75,6 +76,7 @@
       const W = window.FrontierWiki;
       const CAT = window.JN_CATALOG || { blocks: [], items: [], entities: [], research: [], structures: [], byId: {} };
       const ENT_EXTRA = window.JN_ENTITY_EXTRA || {};
+      const visibleEntities = CAT.entities.filter((entity) => entity.id !== "jn:raid_bar");
       const MIL_DATA = window.JN_MILITARY_DATA || { grades: [], classes: [], trainingRanks: [], combatStats: [] };
       const MODULES = window.JN_GUIDE_MODULES || [];
       const QUESTS = window.JN_NATION_QUESTS || [];
@@ -91,7 +93,7 @@
       const ENCYCLOPEDIAS = [
         { id: "enc-blocks", label: { en: "3D Blocks Gallery", fr: "Galerie Blocs 3D" }, count: CAT.blocks.length },
         { id: "enc-items", label: { en: "Items & Crafting", fr: "Objets & Recettes" }, count: CAT.items.length },
-        { id: "enc-entities", label: { en: "Entities & Bestiary", fr: "Entites & Bestiaire" }, count: CAT.entities.length },
+        { id: "enc-entities", label: { en: "Entities & Bestiary", fr: "Entites & Bestiaire" }, count: visibleEntities.length },
       ];
 
       const PAGE_ORDER = [...MODULES.map((m) => m.id), ...ENCYCLOPEDIAS.map((e) => e.id)];
@@ -135,7 +137,6 @@
                 <div class="chapter-kicker">${W.escapeHtml(roleTxt)}</div>
                 <h2 style="margin:0 0 8px;font-family:'MinecraftTen',sans-serif;color:var(--accent-bright);">${W.escapeHtml(title)}</h2>
                 <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-                  <span class="badge badge-green">ID: <code>${W.escapeHtml(ent.id)}</code></span>
                   <span class="badge">${W.escapeHtml(ent.category)}</span>
                 </div>
                 ${extra.desc ? `<p style="margin:6px 0 0;font-size:13px;color:var(--text-secondary);">${W.escapeHtml(W.t(extra.desc))}</p>` : ""}
@@ -191,7 +192,7 @@
         const title = W.t(obj.name);
         const recipes = obj.recipes || [];
 
-        let metaHtml = `<span class="badge badge-gold">ID: <code>${W.escapeHtml(obj.id)}</code></span> `;
+        let metaHtml = "";
         if (obj.light) metaHtml += `<span class="badge badge-blue">Light: ${obj.light}</span> `;
         if (obj.mineSeconds !== undefined) metaHtml += `<span class="badge">${lang === "fr" ? "Minage" : "Mine"}: ${obj.mineSeconds}s</span> `;
         if (obj.blastRes !== undefined) metaHtml += `<span class="badge">${lang === "fr" ? "Res. Explosion" : "Blast Res"}: ${obj.blastRes}</span> `;
@@ -351,7 +352,7 @@
             <thead><tr><th>Technology</th><th>Branch</th><th>Cost</th><th>Min Tier</th><th>Prerequisite</th><th>Status</th><th>Effect</th></tr></thead>
             <tbody>
               ${filtered.map((r) => `<tr>
-                <td><strong>${W.escapeHtml(W.t(r.name))}</strong><br><code>${W.escapeHtml(r.id)}</code></td>
+                <td><strong>${W.escapeHtml(W.t(r.name))}</strong></td>
                 <td>${W.escapeHtml(r.category)}</td>
                 <td><strong>${r.cost} PR</strong></td>
                 <td>Tier ${r.minTier}</td>
@@ -389,7 +390,7 @@
             <tbody>
               ${filtered.map((q) => `<tr>
                 <td><span class="badge ${q.rank === "S" ? "badge-crimson" : q.rank === "A" ? "badge-gold" : "badge-blue"}">${q.rank}</span></td>
-                <td><strong>${W.escapeHtml(W.t(q.name))}</strong><br><code>${W.escapeHtml(q.id)}</code></td>
+                <td><strong>${W.escapeHtml(W.t(q.name))}</strong></td>
                 <td>${W.escapeHtml(W.t(q.obj))}</td>
                 <td><strong>${q.gold} G</strong></td>
                 <td>${q.pxp} XP</td>
@@ -433,7 +434,6 @@
                 <div class="gallery-card" onclick="window.__openInspector('block','${W.escapeHtml(b.shortId)}')">
                   <div class="render-stage"><img src="${b.render3d}" alt="${W.escapeHtml(W.t(b.name))}" loading="lazy" /></div>
                   <div class="block-mini-title">${W.escapeHtml(W.t(b.name))}</div>
-                  <div class="block-mini-id">${W.escapeHtml(b.id)}</div>
                   <div style="margin-top:8px;display:flex;gap:5px;flex-wrap:wrap;">
                     <span class="badge">${W.escapeHtml(b.category)}</span>
                     ${b.recipes.length ? `<span class="badge badge-green">${lang === "fr" ? "Craftable" : "Craftable"}</span>` : ""}
@@ -483,7 +483,6 @@
                   <div class="gallery-card" onclick="window.__openInspector('item','${W.escapeHtml(it.id)}')">
                     <div class="render-stage">${img ? `<img class="${cls}" src="${img}" alt="${W.escapeHtml(W.t(it.name))}" loading="lazy" />` : ""}</div>
                     <div class="block-mini-title">${W.escapeHtml(W.t(it.name))}</div>
-                    <div class="block-mini-id">${W.escapeHtml(it.id)}</div>
                     <div style="margin-top:8px;display:flex;gap:5px;flex-wrap:wrap;">
                       <span class="badge">${W.escapeHtml(it.category)}</span>
                       ${it.armor ? `<span class="badge badge-blue">Armor +${it.armor}</span>` : ""}
@@ -506,22 +505,22 @@
         if (id === "enc-entities") {
           const isFr = lang === "fr";
           const filters = [
-            { id: "all", label: { en: `All (${CAT.entities.length})`, fr: `Toutes (${CAT.entities.length})` } },
+            { id: "all", label: { en: `All (${visibleEntities.length})`, fr: `Toutes (${visibleEntities.length})` } },
             { id: "citizens", label: { en: "Citizens (3)", fr: "Citoyens (3)" } },
             { id: "military", label: { en: "Military & Knights (4)", fr: "Armee & Chevaliers (4)" } },
             { id: "marauders", label: { en: "Marauders & Raid (8)", fr: "Maraudeurs & Raid (8)" } },
-            { id: "utility", label: { en: "Flags & Technical (8)", fr: "Drapeaux & Technique (8)" } },
+            { id: "utility", label: { en: "Flags & Markers", fr: "Drapeaux & Marqueurs" } },
           ];
-          const list = CAT.entities.filter((e) => state.entityFilter === "all" || e.category === state.entityFilter);
+          const list = visibleEntities.filter((e) => state.entityFilter === "all" || e.category === state.entityFilter);
           main.innerHTML = `
             <div class="oreui-panel chapter-header">
               <div class="chapter-kicker">ENTITIES, SOLDIER CLASSES &amp; 3D CUSTOMIZER</div>
-              <h1>${isFr ? "Entites 3D, Classes de Soldats & Configurateur (23)" : "3D Entities, Soldier Classes & Customizer (23)"}</h1>
+              <h1>${isFr ? "Entites 3D, Classes de Soldats & Configurateur" : "3D Entities, Soldier Classes & Customizer"}</h1>
               <p>${isFr ? "Cliquez sur une entite pour ouvrir sa fiche 3D detaillee, testez toutes les tenues Citoyen/Chevalier en 3D et consultez les 4 Grades et 9 Classes militaires." : "Click any entity card to inspect its 3D model & stats, preview all Citizen & Knight skin/outfit patterns in 3D, and explore all 4 Military Grades & 9 Soldier Classes."}</p>
             </div>
 
             <section class="wiki-section" id="entityGallerySection">
-              <h2><span class="sec-num">01</span>${isFr ? "Galerie 3D des Entites & Bestiaire (23)" : "3D Entities & Bestiary Gallery (23)"}</h2>
+              <h2><span class="sec-num">01</span>${isFr ? "Galerie 3D des Entites & Bestiaire" : "3D Entities & Bestiary Gallery"}</h2>
               <div class="filter-bar">
                 ${filters.map((f) => `<button class="filter-tab ${state.entityFilter === f.id ? "active" : ""}" data-ef="${f.id}">${W.escapeHtml(W.t(f.label))}</button>`).join("")}
               </div>
@@ -536,7 +535,6 @@
                         ${ex.render3d ? `<img class="${isSmallSprite ? "item-sprite" : ""}" src="${ex.render3d}" alt="${W.escapeHtml(W.t(e.name))}" />` : ""}
                       </div>
                       <div style="font-weight:700;font-size:14px;">${W.escapeHtml(W.t(e.name))}</div>
-                      <div style="font-family:Consolas,monospace;font-size:11px;color:var(--text-muted);margin:2px 0 8px;">${W.escapeHtml(e.id)}</div>
                       <div style="margin-top:auto;display:flex;gap:5px;flex-wrap:wrap;">
                         <span class="badge">${W.escapeHtml(roleTxt)}</span>
                         ${e.hp ? `<span class="badge badge-green">HP ${e.hp}</span>` : ""}
@@ -562,7 +560,7 @@
                 <thead><tr><th>Grade</th><th>HP</th><th>Base Atk</th><th>Min Cmdt</th><th>Research Req.</th><th>${isFr ? "Classes Autorisees / Aura Tactique" : "Allowed Classes / Tactical Aura"}</th></tr></thead>
                 <tbody>
                   ${MIL_DATA.grades.map((g) => `<tr>
-                    <td><strong>${W.escapeHtml(W.t(g.name))}</strong><br><code>${W.escapeHtml(g.id)}</code></td>
+                    <td><strong>${W.escapeHtml(W.t(g.name))}</strong></td>
                     <td><span class="badge badge-green">${g.hp} HP</span></td>
                     <td><span class="badge badge-gold">${g.atk}</span></td>
                     <td>${g.minCmdt}</td>
@@ -642,14 +640,12 @@
                   <div class="block-mini-card" onclick="window.__openInspector('block','${W.escapeHtml(b.shortId)}')">
                     <img src="${b.render3d}" alt="${W.escapeHtml(W.t(b.name))}" />
                     <div class="block-mini-title">${W.escapeHtml(W.t(b.name))}</div>
-                    <div class="block-mini-id">${W.escapeHtml(b.id)}</div>
                   </div>
                 `).join("")}
                 ${fItems.map((it) => `
                   <div class="block-mini-card" onclick="window.__openInspector('item','${W.escapeHtml(it.id)}')">
                     <img src="${it.render3d || it.icon}" alt="${W.escapeHtml(W.t(it.name))}" style="${it.render3d ? "" : "width:64px;height:64px;margin:16px 0;"}" />
                     <div class="block-mini-title">${W.escapeHtml(W.t(it.name))}</div>
-                    <div class="block-mini-id">${W.escapeHtml(it.id)}</div>
                   </div>
                 `).join("")}
               </div>
@@ -743,7 +739,7 @@
               hits.push({
                 cat: "3D Block",
                 title: W.t(b.name),
-                desc: b.id,
+                desc: "",
                 action: () => {
                   navigateTo("enc-blocks");
                   openInspectorModal("block", b.shortId);
@@ -756,7 +752,7 @@
               hits.push({
                 cat: "Item",
                 title: W.t(it.name),
-                desc: it.id,
+                desc: "",
                 action: () => {
                   navigateTo("enc-items");
                   openInspectorModal("item", it.id);
@@ -764,12 +760,12 @@
               });
             }
           }
-          for (const ent of CAT.entities) {
+          for (const ent of visibleEntities) {
             if (`${ent.id} ${ent.name.en} ${ent.name.fr} ${ent.category}`.toLowerCase().includes(q)) {
               hits.push({
                 cat: "3D Entity",
                 title: W.t(ent.name),
-                desc: ent.id,
+                desc: "",
                 action: () => {
                   navigateTo("enc-entities");
                   openInspectorModal("entity", ent.id);
