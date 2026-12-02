@@ -124,7 +124,8 @@ body.frontier-wiki .filter-tab.active { background: var(--accent); border-color:
 .frontier-wiki .portal-card.portal-live,
 .frontier-wiki .portal-card.portal-live.portal-frontier,
 .frontier-wiki .portal-card.portal-live.portal-jobs,
-.frontier-wiki .portal-card.portal-live.portal-knights { border-top: 3px solid var(--accent); }
+.frontier-wiki .portal-card.portal-live.portal-knights,
+.frontier-wiki .portal-card.portal-live.portal-aircraft { border-top: 3px solid var(--accent); }
 .frontier-wiki .portal-card:hover { border-color: var(--accent); }
 .frontier-wiki .topbar-actions .fe-acct-trigger { min-height: 34px; }
 .frontier-wiki .topbar-actions .fe-acct-trigger.is-logged-in { background: var(--bg-card-alt); }

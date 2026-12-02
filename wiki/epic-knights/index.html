@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Epic Knights Frontier Wiki — The Frontier</title>
   <link rel="icon" href="../assets/img/epic_knights_icon.png" type="image/png" />
-  <link rel="stylesheet" href="../assets/css/oreui-wiki.css?v=20261126font" />
-  <link rel="stylesheet" href="../assets/css/wiki-theme.css?v=20261201" />
+  <link rel="stylesheet" href="../assets/css/oreui-wiki.css?v=20261201ia" />
+  <link rel="stylesheet" href="../assets/css/wiki-theme.css?v=20261201merge" />
   <link rel="stylesheet" href="../../assets/css/frontier-account.css?v=20261127acc" />
 </head>
 <body class="theme-knights frontier-wiki">
@@ -58,11 +58,11 @@
     </div>
   </div>
 
-  <script src="../assets/js/vanilla-icons.js?v=20261124ek"></script>
-  <script src="../assets/js/wiki-core.js?v=20261126nat"></script>
+  <script src="../assets/js/vanilla-icons.js?v=20261201v2"></script>
+  <script src="../assets/js/wiki-core.js?v=20261201v2"></script>
   <script src="data/ek-geometries.js?v=20261124ek"></script>
-  <script src="data/ek-catalog.js?v=20261124ek2"></script>
-  <script src="data/guide-ek.js?v=20261201wiki"></script>
+  <script src="data/ek-catalog.js?v=20261201v2"></script>
+  <script src="data/guide-ek.js?v=20261201merge"></script>
   <script src="js/ek-armor-3d.js?v=20261124ek"></script>
 
   <script>
@@ -304,6 +304,8 @@
                 ${itemObj.reachBonus ? `<span class="badge ${itemObj.reachBonus < 0 ? "badge-crimson" : "badge-blue"}">${itemObj.reachBonus > 0 ? `+${itemObj.reachBonus}` : itemObj.reachBonus} ${lang === "fr" ? "Portee" : "Reach"}</span>` : ""}
                 ${itemObj.handedness ? `<span class="badge">${itemObj.speedPenaltyPct === 0 ? (lang === "fr" ? "Rapide" : "Fast") : `-${itemObj.speedPenaltyPct}% ${lang === "fr" ? "Vit." : "Atk Spd"}`}</span>` : ""}
                 ${itemObj.passive ? `<span class="badge badge-gold">${W.escapeHtml(itemObj.passive)}</span>` : ""}
+                ${itemObj.cat ? `<span class="badge">${W.escapeHtml(itemObj.cat.toUpperCase())}</span>` : ""}
+                ${itemObj.kinetic ? `<span class="badge badge-gold">Kinetic Charge</span>` : ""}
                 ${itemObj.dur ? `<span class="badge">${lang === "fr" ? "Durabilite" : "Durability"}: ${itemObj.dur}</span>` : ""}
                 ${itemObj.fire ? `<span class="badge badge-crimson">Fire Resistant</span>` : ""}
               </div>
@@ -666,10 +668,10 @@
                   <option value="all">${lang === "fr" ? "Tous Materiaux" : "All Materials"}</option>
                   <option value="netherite" ${state.weapTier === "netherite" ? "selected" : ""}>Netherite (8–10)</option>
                   <option value="diamond" ${state.weapTier === "diamond" ? "selected" : ""}>Diamond (7–9)</option>
-                  <option value="steel" ${state.weapTier === "steel" ? "selected" : ""}>Steel (5–8)</option>
-                  <option value="iron" ${state.weapTier === "iron" ? "selected" : ""}>Iron / Bronze (5–7)</option>
+                  <option value="steel" ${state.weapTier === "steel" ? "selected" : ""}>Steel (2–8)</option>
+                  <option value="iron" ${state.weapTier === "iron" ? "selected" : ""}>Iron / Bronze (6–7)</option>
                   <option value="stone" ${state.weapTier === "stone" ? "selected" : ""}>Stone (5–6)</option>
-                  <option value="wood" ${state.weapTier === "wood" ? "selected" : ""}>Wood (3–5)</option>
+                  <option value="wood" ${state.weapTier === "wood" ? "selected" : ""}>Wood (4–5)</option>
                   <option value="gold" ${state.weapTier === "gold" ? "selected" : ""}>Gold (4–5)</option>
                 </select>
               ` : ""}
@@ -696,6 +698,8 @@
                     ${it.handedness ? `<span class="badge">${W.escapeHtml(it.handedness)}</span>` : ""}
                     ${it.reachBonus ? `<span class="badge ${it.reachBonus < 0 ? "badge-crimson" : "badge-blue"}">${it.reachBonus > 0 ? `+${it.reachBonus}` : it.reachBonus} Reach</span>` : ""}
                     ${it.passive ? `<span class="badge badge-gold">${W.escapeHtml(it.passive)}</span>` : ""}
+                    ${it.cat ? `<span class="badge">${W.escapeHtml(it.cat)}</span>` : ""}
+                    ${it.kinetic ? `<span class="badge badge-gold">Charge</span>` : ""}
                     ${it.dur ? `<span class="badge">Dur: ${it.dur}</span>` : ""}
                     ${it.fire ? `<span class="badge badge-crimson">Fire Res</span>` : ""}
                   </div>

@@ -113,6 +113,7 @@
     "minecraft:gold_block": "GoldBlk",
     "minecraft:glass_pane": "GlassP",
     "jobskills:forge_hammer": "Hammer",
+    "jobskills:engineer_wrench": "Wrench",
     "jobskills:skill_book": "S.Book",
     "jobskills:soaked_hide": "S.Hide",
   };

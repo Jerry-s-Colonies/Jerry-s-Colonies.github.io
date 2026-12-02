@@ -7,7 +7,7 @@ window.JS_GUIDE_MODULES = [
   {
     id: "jobs-overview",
     groupId: "core-system",
-    kicker: { en: "SYSTEM ARCHITECTURE • 8 PROFESSIONS • 156 SKILLS", fr: "ARCHITECTURE SYSTEME • 8 METIERS • 156 COMPETENCES" },
+    kicker: { en: "SYSTEM ARCHITECTURE • 9 PROFESSIONS • 174 SKILLS", fr: "ARCHITECTURE SYSTEME • 9 METIERS • 174 COMPETENCES" },
     title: { en: "Jobs System, Commands & 3D Minigames", fr: "Systeme de Metiers, Commandes & Mini-jeux 3D" },
     subtitle: {
       en: "How to choose a profession, unlock nodes using vanilla XP levels, configure Magnet & Sneak skills, and master the 3D forge_bar minigames.",
@@ -41,15 +41,15 @@ window.JS_GUIDE_MODULES = [
             items: {
               en: [
                 "<strong>1 Active Profession:</strong> Each player commits to one profession at a time (saved compactly in Dynamic Property <code>jobskills_data</code>).",
-                "<strong>Reduced XP Curve + Individual Skill Objectives:</strong> Unlocking a node now uses a much softer XP curve per vertical tier: <code>2</code> (Roots) &rarr; <code>4</code> &rarr; <code>8</code> &rarr; <code>14</code> &rarr; <code>22</code> vanilla XP levels (free in Creative), combined with a dedicated activity objective required for every single research node (blocks mined, logs chopped, forge actions, harvests, catches, kills, etc.). Full job mastery costs <code>116</code> (Lumberjack), <code>160</code> (Blacksmith), <code>164</code> (Rancher/Farmer/Fisher/Hunter/Knight), or <code>224</code> (Miner) total XP levels.",
+                "<strong>Fixed Skill Cost — 10 Vanilla XP Levels:</strong> There is no separate custom job XP bar. Every node costs a flat <code>10 player XP levels</code> (free in Creative).",
                 "<strong>2 Personal Toggles (Settings Menu):</strong> <strong>Magnet</strong> (pulls matching profession drops within <code>6.5 blocks</code> every 10 ticks) and <strong>Sneak Skills</strong> (disables Sneak+Use workstation/vein/treecap triggers when building).",
-                "<strong>Reset / Switch Profession:</strong> Available inside Settings. Resets the active profession, unlocked nodes, and activity counters — <strong>spent XP levels are not refunded</strong>.",
+                "<strong>Reset / Switch Profession:</strong> Available inside Settings. Resets the active profession and all unlocked nodes — <strong>spent XP levels are not refunded</strong>.",
               ],
               fr: [
                 "<strong>1 Metier Actif :</strong> Chaque joueur choisit un seul metier a la fois (sauvegarde compacte dans <code>jobskills_data</code>).",
-                "<strong>Courbe XP Adoucie + Objectif par Recherche :</strong> Debloquer un noeud utilise desormais une courbe progressive reduite : <code>2</code> (Racines) &rarr; <code>4</code> &rarr; <code>8</code> &rarr; <code>14</code> &rarr; <code>22</code> niveaux d'XP vanilla (gratuit en Creatif), associee a un objectif d'activite propre a chaque competence (blocs mines, buches, operations de forge, recoltes, prises, combats, etc.). Tout maxer coute au total <code>116</code> (Bucheron), <code>160</code> (Forgeron), <code>164</code> (Eleveur/Fermier/Pecheur/Chasseur/Chevalier) ou <code>224</code> (Mineur) niveaux d'XP.",
+                "<strong>Cout Fixe — 10 Niveaux d'XP Vanilla :</strong> Aucune jauge d'XP metier separee. Chaque competence coute exactement <code>10 niveaux d'XP joueur</code> (gratuit en Creatif).",
                 "<strong>2 Options Personnelles (Parametres) :</strong> <strong>Aimant (Magnet)</strong> (attire les drops du metier sous <code>6.5 blocs</code> toutes les 10 ticks) et <strong>Competences Sneak</strong> (desactive les triggers Sneak+Clic pour construire tranquille).",
-                "<strong>Reinitialisation / Changement :</strong> Disponible dans les Parametres. Efface le metier actif, les talents et les compteurs d'objectifs — <strong>l'XP depensee n'est pas remboursee</strong>.",
+                "<strong>Reinitialisation / Changement :</strong> Disponible dans les Parametres. Efface le metier actif et les talents — <strong>l'XP depensee n'est pas remboursee</strong>.",
               ],
             },
           },
@@ -57,28 +57,12 @@ window.JS_GUIDE_MODULES = [
       },
       {
         num: "02",
-        title: { en: "Overview of All 8 Professions & Total XP Costs", fr: "Presentation des 8 Metiers & Couts Totaux XP" },
+        title: { en: "Overview of All 9 Professions", fr: "Presentation des 9 Metiers" },
         lead: {
-          en: "Click any role card below to jump directly to its complete illustrated guide, workstation workflows, and stat tables. Costs scale softly per tier (2 / 4 / 8 / 14 / 22 XP levels + individual activity objective).",
-          fr: "Cliquez sur n'importe quelle carte metier ci-dessous pour ouvrir sa presentation complete, ses schemas d'artisanat et ses tableaux de stats. Chaque palier coute desormais 2 / 4 / 8 / 14 / 22 niveaux d'XP + son objectif dedie.",
+          en: "Click any role card below to jump directly to its complete illustrated guide, workstation workflows, and stat tables.",
+          fr: "Cliquez sur n'importe quelle carte metier ci-dessous pour ouvrir sa presentation complete, ses schema d'artisanat et ses tableaux de stats.",
         },
         widget: "jobs-overview-cards",
-        table: {
-          headers: {
-            en: ["Profession", "Total Nodes", "Tier Breakdown (T1=2 / T2=4 / T3=8 / T4=14 / T5=22)", "Full Mastery Total"],
-            fr: ["Metier", "Total Noeuds", "Repartition (P1=2 / P2=4 / P3=8 / P4=14 / P5=22)", "Total pour Maxer"],
-          },
-          rows: [
-            [{ en: "Miner", fr: "Mineur" }, "<code>23</code>", "<code>3 / 5 / 6 / 6 / 3</code>", "<strong>224 XP Lvls</strong>"],
-            [{ en: "Lumberjack", fr: "Bucheron" }, "<code>14</code>", "<code>2 / 4 / 4 / 3 / 1</code>", "<strong>116 XP Lvls</strong>"],
-            [{ en: "Blacksmith", fr: "Forgeron" }, "<code>19</code>", "<code>3 / 5 / 6 / 3 / 2</code>", "<strong>160 XP Lvls</strong>"],
-            [{ en: "Rancher", fr: "Eleveur" }, "<code>20</code>", "<code>3 / 6 / 6 / 3 / 2</code>", "<strong>164 XP Lvls</strong>"],
-            [{ en: "Farmer", fr: "Fermier" }, "<code>20</code>", "<code>3 / 6 / 6 / 3 / 2</code>", "<strong>164 XP Lvls</strong>"],
-            [{ en: "Fisher", fr: "Pecheur" }, "<code>20</code>", "<code>3 / 6 / 6 / 3 / 2</code>", "<strong>164 XP Lvls</strong>"],
-            [{ en: "Hunter", fr: "Chasseur" }, "<code>20</code>", "<code>3 / 6 / 6 / 3 / 2</code>", "<strong>164 XP Lvls</strong>"],
-            [{ en: "Knight", fr: "Chevalier" }, "<code>20</code>", "<code>3 / 6 / 6 / 3 / 2</code>", "<strong>164 XP Lvls</strong>"],
-          ],
-        },
       },
       {
         num: "03",
