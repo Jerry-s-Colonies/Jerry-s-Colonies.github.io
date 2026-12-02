@@ -74,6 +74,77 @@
       "an.sub.jobs": "Metiers & Equilibrage",
       "an.sub.eco": "Economie & Tebex",
       "an.sub.gameplay": "Combat & Churn",
+      "an.sub.calendar": "Calendrier & Jour",
+      "an.period.day": "Jour",
+      "an.period.week": "Semaine",
+      "an.period.month": "Mois",
+      "an.period.year": "Annee",
+      "an.period.global": "Global",
+      "an.period.today": "Aujourd'hui",
+      "an.period.prev_tip": "Periode precedente",
+      "an.period.next_tip": "Periode suivante",
+      "an.period.open_cal": "Calendrier",
+      "an.period.global_label": "Vue globale (cumule)",
+      "an.period.days_archived": "{n} jours archives",
+      "an.period.vs_prev_day": "{arrow} {val}% vs veille",
+      "an.period.vs_prev_week": "{arrow} {val}% vs sem. prec.",
+      "an.period.vs_prev_month": "{arrow} {val}% vs mois prec.",
+      "an.period.vs_prev_year": "{arrow} {val}% vs annee prec.",
+      "an.period.no_prev_data": "Aucune donnee periode prec.",
+      "an.period.click_day_hint": "Cliquer un jour pour l'inspecter",
+      "an.period.click_month_hint": "Cliquer un mois pour zoomer",
+      "an.pkpi.active_day": "Joueurs actifs (jour)",
+      "an.pkpi.active_period": "Moy. joueurs actifs / jour",
+      "an.pkpi.active_tip": "Moyenne et maximum d'actifs quotidiens sur la periode",
+      "an.pkpi.active_sub_day": "Connus: {known} | Discord lies: {disc} ({discPct}%)",
+      "an.pkpi.active_sub": "Pic jour: {maxDau} ({maxDay}) | {days}/{total}j suivis",
+      "an.pkpi.peak_period": "Pic simultane & TPS",
+      "an.pkpi.peak_tip": "Pic maximal en ligne et TPS moyen sur la periode",
+      "an.pkpi.peak_sub": "Moy. en ligne: {avg} | TPS moy: {tps}",
+      "an.pkpi.new_period": "Nouveaux joueurs (periode)",
+      "an.pkpi.new_tip": "Premieres connexions cumulees sur la periode selectionnee",
+      "an.pkpi.new_sub": "Discord lies (fin periode): {disc} ({discPct}%)",
+      "an.pkpi.ret_period": "Fidelisation & Stickiness",
+      "an.pkpi.ret_tip": "Retention J+7 et stickiness en fin de periode",
+      "an.pkpi.ret_sub": "J+1: {d1} | Stickiness: {stick}%",
+      "an.pkpi.playtime_period": "Temps de jeu (periode)",
+      "an.pkpi.playtime_tip": "Heures jouees gagnees sur la periode (via snapshots quotidiens)",
+      "an.pkpi.playtime_cumul_sub": "Cumul fin periode: {tot}h",
+      "an.pkpi.playtime_no_delta": "Delta complet apres 2 jours d'archive",
+      "an.pkpi.activity_period": "Tebex & Combat (periode)",
+      "an.pkpi.activity_tip": "Revenu/commandes Tebex et kills/morts sur la periode",
+      "an.pkpi.act_sub1": "Commandes: {orders} | Rev: ${rev}",
+      "an.pkpi.act_sub2": "PvP: {pvp} | PvE: {pve} | Morts: {deaths}",
+      "an.chart.week_title": "Activite de la semaine (Lun-Dim UTC)",
+      "an.chart.month_title": "Activite du mois (jour par jour UTC)",
+      "an.chart.year_title": "Activite annuelle (moy. DAU / nouveaux par mois)",
+      "an.chart.day_context_title": "Contexte +/- 3 jours autour du {day}",
+      "an.chart.hourly_day_title": "Heures de pointe du {day} (24h UTC)",
+      "an.cal.legend_none": "Aucune donnee",
+      "an.cal.legend_low": "Faible",
+      "an.cal.legend_mid": "Moyen",
+      "an.cal.legend_high": "Fort",
+      "an.cal.legend_full": "Archive complete",
+      "an.cal.legend_basic": "DAU seul",
+      "an.day.badge_full": "Archive complete",
+      "an.day.badge_basic": "DAU & nouveaux seuls",
+      "an.day.badge_empty": "Aucune donnee",
+      "an.day.to_week": "Voir cette semaine",
+      "an.day.to_month": "Voir ce mois",
+      "an.day.export_json": "Exporter ce jour JSON",
+      "an.day.empty_msg": "Aucune donnee archivee pour ce jour.",
+      "an.day.no_hourly": "Profil horaire non enregistre pour ce jour.",
+      "an.day.no_jobs": "Repartition metiers non enregistree pour ce jour.",
+      "an.day.hourly_title": "Profil horaire du jour (24h UTC)",
+      "an.day.jobs_title": "Metiers enregistres ce jour",
+      "an.day.m_dau": "Joueurs actifs (DAU)",
+      "an.day.m_new": "Nouveaux joueurs",
+      "an.day.m_peak": "Pic / Moy. en ligne",
+      "an.day.m_avg_tps": "TPS moyen",
+      "an.day.m_playtime": "Temps de jeu (+jour)",
+      "an.day.m_tebex": "Tebex (+jour)",
+      "an.day.m_combat": "PvP / PvE / Morts (+jour)",
+      "an.day.m_eco": "Coins / Jetons / Discord",
       "an.waiting": "En attente des statistiques serveur (redemarrez le serveur si la mise a jour vient d'etre installee).",
       "an.updated": "Mise a jour stats: {date} | Pic 7j: {peak} joueurs",
       "an.export_json": "Export Stats JSON",
@@ -456,6 +527,77 @@
       "an.sub.jobs": "Jobs & Balancing",
       "an.sub.eco": "Economy & Tebex",
       "an.sub.gameplay": "Combat & Churn",
+      "an.sub.calendar": "Calendar & Day",
+      "an.period.day": "Day",
+      "an.period.week": "Week",
+      "an.period.month": "Month",
+      "an.period.year": "Year",
+      "an.period.global": "Global",
+      "an.period.today": "Today",
+      "an.period.prev_tip": "Previous period",
+      "an.period.next_tip": "Next period",
+      "an.period.open_cal": "Calendar",
+      "an.period.global_label": "Global view (lifetime)",
+      "an.period.days_archived": "{n} days archived",
+      "an.period.vs_prev_day": "{arrow} {val}% vs prev day",
+      "an.period.vs_prev_week": "{arrow} {val}% vs prev week",
+      "an.period.vs_prev_month": "{arrow} {val}% vs prev month",
+      "an.period.vs_prev_year": "{arrow} {val}% vs prev year",
+      "an.period.no_prev_data": "No previous period data",
+      "an.period.click_day_hint": "Click a day to inspect",
+      "an.period.click_month_hint": "Click a month to drill down",
+      "an.pkpi.active_day": "Active players (day)",
+      "an.pkpi.active_period": "Avg daily active (DAU)",
+      "an.pkpi.active_tip": "Average and peak daily active players in period",
+      "an.pkpi.active_sub_day": "Known: {known} | Discord linked: {disc} ({discPct}%)",
+      "an.pkpi.active_sub": "Day peak: {maxDau} ({maxDay}) | {days}/{total}d tracked",
+      "an.pkpi.peak_period": "Concurrent peak & TPS",
+      "an.pkpi.peak_tip": "Maximum online peak and average TPS over period",
+      "an.pkpi.peak_sub": "Avg online: {avg} | Avg TPS: {tps}",
+      "an.pkpi.new_period": "New players (period)",
+      "an.pkpi.new_tip": "Total first-time joins during selected period",
+      "an.pkpi.new_sub": "Discord linked (end): {disc} ({discPct}%)",
+      "an.pkpi.ret_period": "Retention & Stickiness",
+      "an.pkpi.ret_tip": "D7 retention and stickiness at period end",
+      "an.pkpi.ret_sub": "D1: {d1} | Stickiness: {stick}%",
+      "an.pkpi.playtime_period": "Playtime gained",
+      "an.pkpi.playtime_tip": "Hours gained over the period (from daily snapshots)",
+      "an.pkpi.playtime_cumul_sub": "Period end total: {tot}h",
+      "an.pkpi.playtime_no_delta": "Full delta available after 2 archived days",
+      "an.pkpi.activity_period": "Tebex & Combat (period)",
+      "an.pkpi.activity_tip": "Tebex orders/revenue and combat activity in period",
+      "an.pkpi.act_sub1": "Orders: {orders} | Rev: ${rev}",
+      "an.pkpi.act_sub2": "PvP: {pvp} | PvE: {pve} | Deaths: {deaths}",
+      "an.chart.week_title": "Weekly activity (Mon-Sun UTC)",
+      "an.chart.month_title": "Monthly activity (day by day UTC)",
+      "an.chart.year_title": "Yearly activity (avg DAU / new per month)",
+      "an.chart.day_context_title": "Context +/- 3 days around {day}",
+      "an.chart.hourly_day_title": "Peak hours on {day} (24h UTC)",
+      "an.cal.legend_none": "No data",
+      "an.cal.legend_low": "Low",
+      "an.cal.legend_mid": "Medium",
+      "an.cal.legend_high": "High",
+      "an.cal.legend_full": "Full snapshot",
+      "an.cal.legend_basic": "DAU only",
+      "an.day.badge_full": "Full snapshot",
+      "an.day.badge_basic": "DAU & new only",
+      "an.day.badge_empty": "No data",
+      "an.day.to_week": "View this week",
+      "an.day.to_month": "View this month",
+      "an.day.export_json": "Export day JSON",
+      "an.day.empty_msg": "No archived data recorded for this day.",
+      "an.day.no_hourly": "Hourly profile not recorded for this day.",
+      "an.day.no_jobs": "Jobs breakdown not recorded for this day.",
+      "an.day.hourly_title": "Day hourly profile (24h UTC)",
+      "an.day.jobs_title": "Jobs recorded on this day",
+      "an.day.m_dau": "Daily Active (DAU)",
+      "an.day.m_new": "New Players",
+      "an.day.m_peak": "Peak / Avg Online",
+      "an.day.m_avg_tps": "Average TPS",
+      "an.day.m_playtime": "Playtime (+day)",
+      "an.day.m_tebex": "Tebex (+day)",
+      "an.day.m_combat": "PvP / PvE / Deaths (+day)",
+      "an.day.m_eco": "Coins / Tokens / Discord",
       "an.waiting": "Waiting for server analytics snapshot (restart the Bedrock server if the update was just installed).",
       "an.updated": "Stats updated: {date} | 7d Peak: {peak} players",
       "an.export_json": "Export Stats JSON",
@@ -801,6 +943,15 @@
     sessionStartedAt: 0,
     activeAnalyticsSub: "anSubExec",
     isLocalLauncher: false,
+    anPeriodMode: "week",
+    anAnchorDate: new Date().toISOString().slice(0, 10),
+    anSelectedDay: new Date().toISOString().slice(0, 10),
+    anCalMonth: new Date().toISOString().slice(0, 7),
+    anHistoryDays: [],
+    anHistoryByDay: new Map(),
+    anHistoryLoadedAt: 0,
+    anHistoryLoading: false,
+    anDayDetailCache: new Map(),
   };
 
   // Expose pour controle automatise si besoin sans secret
@@ -1055,6 +1206,9 @@
         $("pageTitle").textContent = b.textContent;
       }
     });
+    if (tabId === "tabAnalytics") {
+      fetchAnalyticsHistory(false);
+    }
   }
 
   function renderHeaderAndSidebar() {
@@ -1143,6 +1297,11 @@
     document.querySelectorAll(".subtab-btn").forEach((b) => {
       b.classList.toggle("active", b.getAttribute("data-sub") === subId);
     });
+    if (subId === "anSubCalendar") {
+      fetchAnalyticsHistory(false);
+      fetchDayDetail(state.anSelectedDay);
+      renderCalendarView();
+    }
   }
 
   function buildFallbackAnalytics(snap) {
@@ -1276,6 +1435,732 @@
     };
   }
 
+  function todayUtcStr() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function parseUtcDate(str) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(str || ""));
+    if (!m) return new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate()));
+    return new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  }
+
+  function fmtUtcDate(d) {
+    return d.toISOString().slice(0, 10);
+  }
+
+  function addUtcDays(dayStr, delta) {
+    const d = parseUtcDate(dayStr);
+    d.setUTCDate(d.getUTCDate() + delta);
+    return fmtUtcDate(d);
+  }
+
+  function addUtcMonths(ymStr, delta) {
+    const m = /^(\d{4})-(\d{2})/.exec(String(ymStr || ""));
+    const y = m ? Number(m[1]) : new Date().getUTCFullYear();
+    const mo = m ? Number(m[2]) - 1 : new Date().getUTCMonth();
+    const d = new Date(Date.UTC(y, mo + delta, 1));
+    return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+  }
+
+  function getIsoWeekBounds(dayStr) {
+    const d = parseUtcDate(dayStr);
+    const dow = d.getUTCDay() || 7; // Mon=1..Sun=7
+    const mon = new Date(d);
+    mon.setUTCDate(d.getUTCDate() - (dow - 1));
+    const days = [];
+    for (let i = 0; i < 7; i++) {
+      const cur = new Date(mon);
+      cur.setUTCDate(mon.getUTCDate() + i);
+      days.push(fmtUtcDate(cur));
+    }
+    const thu = new Date(mon);
+    thu.setUTCDate(mon.getUTCDate() + 3);
+    const isoYear = thu.getUTCFullYear();
+    const jan4 = new Date(Date.UTC(isoYear, 0, 4));
+    const jan4Dow = jan4.getUTCDay() || 7;
+    const week1Mon = new Date(jan4);
+    week1Mon.setUTCDate(jan4.getUTCDate() - (jan4Dow - 1));
+    const isoWeek = Math.round((mon - week1Mon) / (7 * 86400000)) + 1;
+    return { start: days[0], end: days[6], isoYear, isoWeek, days };
+  }
+
+  function getMonthBounds(dayStr) {
+    const d = parseUtcDate(dayStr);
+    const year = d.getUTCFullYear();
+    const monthIndex = d.getUTCMonth();
+    const daysInMonth = new Date(Date.UTC(year, monthIndex + 1, 0)).getUTCDate();
+    const ym = `${year}-${String(monthIndex + 1).padStart(2, "0")}`;
+    const days = [];
+    for (let i = 1; i <= daysInMonth; i++) {
+      days.push(`${ym}-${String(i).padStart(2, "0")}`);
+    }
+    return { ym, year, monthIndex, start: days[0], end: days[days.length - 1], days };
+  }
+
+  function getYearBounds(dayStr) {
+    const d = parseUtcDate(dayStr);
+    const year = d.getUTCFullYear();
+    const months = [];
+    for (let m = 1; m <= 12; m++) {
+      months.push(`${year}-${String(m).padStart(2, "0")}`);
+    }
+    const days = [];
+    const cur = new Date(Date.UTC(year, 0, 1));
+    while (cur.getUTCFullYear() === year) {
+      days.push(fmtUtcDate(cur));
+      cur.setUTCDate(cur.getUTCDate() + 1);
+    }
+    return { year, start: `${year}-01-01`, end: `${year}-12-31`, months, days };
+  }
+
+  function shiftAnchor(mode, anchor, dir) {
+    const today = todayUtcStr();
+    let next = anchor;
+    if (mode === "day") {
+      next = addUtcDays(anchor, dir);
+      if (next > today) next = today;
+    } else if (mode === "week") {
+      next = addUtcDays(anchor, dir * 7);
+      const currWeek = getIsoWeekBounds(today);
+      if (next > currWeek.end) next = today;
+    } else if (mode === "month") {
+      const d = parseUtcDate(anchor);
+      const target = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + dir, 1));
+      const maxYm = today.slice(0, 7);
+      const tgtYm = `${target.getUTCFullYear()}-${String(target.getUTCMonth() + 1).padStart(2, "0")}`;
+      next = tgtYm > maxYm ? today : `${tgtYm}-01`;
+    } else if (mode === "year") {
+      const y = parseUtcDate(anchor).getUTCFullYear() + dir;
+      const curY = Number(today.slice(0, 4));
+      next = y >= curY ? today : `${y}-01-01`;
+    }
+    return next;
+  }
+
+  function canGoNextPeriod(mode, anchor) {
+    const today = todayUtcStr();
+    if (mode === "day") return anchor < today;
+    if (mode === "week") return getIsoWeekBounds(anchor).end < getIsoWeekBounds(today).end;
+    if (mode === "month") return anchor.slice(0, 7) < today.slice(0, 7);
+    if (mode === "year") return anchor.slice(0, 4) < today.slice(0, 4);
+    return false;
+  }
+
+  function formatPeriodLabel(mode, anchor) {
+    const locale = getLocale();
+    if (mode === "global") return t("an.period.global_label");
+    if (mode === "day") {
+      const d = parseUtcDate(anchor);
+      return d.toLocaleDateString(locale, { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+    }
+    if (mode === "week") {
+      const wk = getIsoWeekBounds(anchor);
+      const s = parseUtcDate(wk.start).toLocaleDateString(locale, { day: "numeric", month: "short", timeZone: "UTC" });
+      const e = parseUtcDate(wk.end).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+      return `${state.lang === "en" ? "Wk" : "Sem."} ${wk.isoWeek} - ${s} - ${e}`;
+    }
+    if (mode === "month") {
+      const d = parseUtcDate(`${anchor.slice(0, 7)}-01`);
+      const str = d.toLocaleDateString(locale, { month: "long", year: "numeric", timeZone: "UTC" });
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+    if (mode === "year") {
+      return `${state.lang === "en" ? "Year" : "Annee"} ${anchor.slice(0, 4)}`;
+    }
+    return anchor;
+  }
+
+  function synthesizeHistoryFromSnapshot(an) {
+    if (!an) return [];
+    const today = todayUtcStr();
+    const map = new Map();
+    for (const pt of an.dailySeries || []) {
+      if (!pt?.day) continue;
+      map.set(pt.day, {
+        day: pt.day,
+        hasFull: false,
+        backfilled: true,
+        dau: Number(pt.dau) || 0,
+        newPlayers: Number(pt.newPlayers) || 0,
+        peakOnline: 0,
+        avgOnline: 0,
+        avgTps: 0,
+      });
+    }
+    const prevToday = map.get(today) || {};
+    const k = an.kpis || {};
+    const eco = an.economy || {};
+    const gp = an.gameplay || {};
+    map.set(today, {
+      ...prevToday,
+      day: today,
+      hasFull: true,
+      backfilled: false,
+      dau: Number(prevToday.dau || k.dau || 0),
+      newPlayers: Number(prevToday.newPlayers || 0),
+      wau: Number(k.wau || 0),
+      mau: Number(k.mau || 0),
+      regularPlayers: Number(k.regularPlayers || 0),
+      stickinessPct: Number(k.stickinessPct || 0),
+      peakOnline: Math.max(Number(k.peakOnline7d || 0), Number(state.snapshot?.meta?.onlineCount || 0)),
+      avgOnline: Number(k.avgOnline7d || state.snapshot?.meta?.onlineCount || 0),
+      avgTps: Number(state.snapshot?.meta?.tps || 0),
+      retentionD1Pct: k.retentionD1Pct ?? null,
+      retentionD7Pct: k.retentionD7Pct ?? null,
+      retentionD30Pct: k.retentionD30Pct ?? null,
+      knownCount: Number(state.snapshot?.meta?.knownCount || 0),
+      discordLinkedCount: Number(k.discordLinkedCount || 0),
+      discordLinkedPct: Number(k.discordLinkedPct || 0),
+      totalPlayHours: Number(k.totalPlayHours || 0),
+      totalCoins: Number(eco.totalCoins || 0),
+      totalTokens: Number(eco.totalTokens || 0),
+      tebexOrdersTotal: Number(eco.tebexOrdersTotal || 0),
+      estRevenueUsd: Number(eco.estRevenueUsd || 0),
+      conversionRatePct: Number(eco.conversionRatePct || 0),
+      payingPlayersCount: Number(eco.payingPlayersCount || 0),
+      pvpKills: Number(gp.pvpKills || 0),
+      pveKills: Number(gp.pveKills || 0),
+      playerDeaths: Number(gp.playerDeaths || 0),
+      playHoursDelta: null,
+      coinsDelta: null,
+      tebexOrdersDelta: null,
+      revenueDelta: null,
+      pvpDelta: null,
+      pveDelta: null,
+      deathsDelta: null,
+    });
+    return [...map.values()].sort((a, b) => a.day.localeCompare(b.day));
+  }
+
+  function applyHistoryDays(rawDays) {
+    const days = Array.isArray(rawDays) ? rawDays.slice() : [];
+    const byDay = new Map();
+    for (const d of days) {
+      if (d?.day) byDay.set(d.day, d);
+    }
+    const liveAn = getAnalyticsData();
+    if (liveAn && liveAn.kpis) {
+      const today = todayUtcStr();
+      const synth = synthesizeHistoryFromSnapshot(liveAn);
+      const liveToday = synth.find((x) => x.day === today);
+      for (const s of synth) {
+        if (!byDay.has(s.day)) byDay.set(s.day, s);
+      }
+      if (liveToday) {
+        const existingToday = byDay.get(today);
+        if (existingToday && existingToday.hasFull) {
+          byDay.set(today, {
+            ...existingToday,
+            dau: Math.max(existingToday.dau || 0, liveToday.dau || 0),
+            newPlayers: Math.max(existingToday.newPlayers || 0, liveToday.newPlayers || 0),
+            peakOnline: Math.max(existingToday.peakOnline || 0, Number(state.snapshot?.meta?.onlineCount || 0)),
+          });
+        } else {
+          byDay.set(today, liveToday);
+        }
+      }
+    }
+    state.anHistoryDays = [...byDay.values()].sort((a, b) => a.day.localeCompare(b.day));
+    state.anHistoryByDay = byDay;
+  }
+
+  async function fetchAnalyticsHistory(force = false) {
+    if (!state.token || state.anHistoryLoading) return;
+    const now = Date.now();
+    if (!force && state.anHistoryLoadedAt && now - state.anHistoryLoadedAt < 60000) return;
+    state.anHistoryLoading = true;
+    try {
+      const res = await apiFetch("/api/panel/analytics/history");
+      if (res && Array.isArray(res.days)) {
+        applyHistoryDays(res.days);
+      } else {
+        applyHistoryDays([]);
+      }
+      state.anHistoryLoadedAt = Date.now();
+    } catch {
+      applyHistoryDays([]);
+      state.anHistoryLoadedAt = Date.now();
+    } finally {
+      state.anHistoryLoading = false;
+      renderAnalytics();
+    }
+  }
+
+  async function fetchDayDetail(dayStr) {
+    if (!dayStr || !state.token) return null;
+    const today = todayUtcStr();
+    if (dayStr === today) {
+      const liveAn = getAnalyticsData();
+      const rec = state.anHistoryByDay.get(today);
+      if (liveAn) {
+        state.anDayDetailCache.set(today, {
+          ...(rec || { day: today, dau: liveAn.kpis?.dau || 0, newPlayers: 0, hasFull: true }),
+          kpis: liveAn.kpis || {},
+          jobs: liveAn.jobs || {},
+          economy: liveAn.economy || {},
+          gameplay: liveAn.gameplay || {},
+          hourlyProfile: liveAn.hourlyProfile || [],
+        });
+      }
+    }
+    const existing = state.anHistoryByDay.get(dayStr);
+    if (!existing) return null;
+    if (!existing.hasFull && dayStr !== today) {
+      state.anDayDetailCache.set(dayStr, existing);
+      return existing;
+    }
+    const cached = state.anDayDetailCache.get(dayStr);
+    if (cached && dayStr !== today) return cached;
+    try {
+      const res = await apiFetch(`/api/panel/analytics/history?day=${encodeURIComponent(dayStr)}`);
+      if (res?.dayDetail) {
+        state.anDayDetailCache.set(dayStr, res.dayDetail);
+        if (state.anSelectedDay === dayStr || (state.anPeriodMode === "day" && state.anAnchorDate === dayStr)) {
+          renderAnalytics();
+        }
+        return res.dayDetail;
+      }
+    } catch {}
+    return state.anDayDetailCache.get(dayStr) || existing;
+  }
+
+  function pctDelta(curr, prev) {
+    if (curr === null || curr === undefined || prev === null || prev === undefined) return null;
+    if (prev === 0) return curr === 0 ? 0 : null;
+    return Math.round(((curr - prev) / prev) * 1000) / 10;
+  }
+
+  function aggregateDayList(dayKeys) {
+    let daysWithData = 0;
+    let dauSum = 0;
+    let maxDau = 0;
+    let maxDauDay = "";
+    let totalNewPlayers = 0;
+    let peakOnline = 0;
+    let avgOnlineSum = 0;
+    let avgOnlineCount = 0;
+    let tpsSum = 0;
+    let tpsCount = 0;
+    let playHoursGain = 0;
+    let hasPlayDelta = false;
+    let tebexOrdersGain = 0;
+    let revenueGain = 0;
+    let hasTebexDelta = false;
+    let pvpGain = 0;
+    let pveGain = 0;
+    let deathsGain = 0;
+    let hasCombatDelta = false;
+    let lastFull = null;
+
+    for (const dayKey of dayKeys) {
+      const rec = state.anHistoryByDay.get(dayKey);
+      if (!rec) continue;
+      daysWithData++;
+      const dau = Number(rec.dau || 0);
+      dauSum += dau;
+      if (dau >= maxDau) {
+        maxDau = dau;
+        maxDauDay = dayKey;
+      }
+      totalNewPlayers += Number(rec.newPlayers || 0);
+      peakOnline = Math.max(peakOnline, Number(rec.peakOnline || 0));
+      if (rec.hasFull) {
+        lastFull = rec;
+        if (Number(rec.avgOnline) > 0) {
+          avgOnlineSum += Number(rec.avgOnline);
+          avgOnlineCount++;
+        }
+        if (Number(rec.avgTps) > 0) {
+          tpsSum += Number(rec.avgTps);
+          tpsCount++;
+        }
+        if (rec.playHoursDelta !== null && rec.playHoursDelta !== undefined) {
+          playHoursGain += Number(rec.playHoursDelta);
+          hasPlayDelta = true;
+        }
+        if (rec.tebexOrdersDelta !== null && rec.tebexOrdersDelta !== undefined) {
+          tebexOrdersGain += Number(rec.tebexOrdersDelta);
+          revenueGain += Number(rec.revenueDelta || 0);
+          hasTebexDelta = true;
+        }
+        if (rec.pvpDelta !== null && rec.pvpDelta !== undefined) {
+          pvpGain += Number(rec.pvpDelta);
+          pveGain += Number(rec.pveDelta || 0);
+          deathsGain += Number(rec.deathsDelta || 0);
+          hasCombatDelta = true;
+        }
+      }
+    }
+
+    return {
+      totalDays: dayKeys.length,
+      daysWithData,
+      avgDau: daysWithData > 0 ? Math.round((dauSum / daysWithData) * 10) / 10 : 0,
+      maxDau,
+      maxDauDay,
+      totalNewPlayers,
+      peakOnline,
+      avgOnline: avgOnlineCount > 0 ? Math.round((avgOnlineSum / avgOnlineCount) * 10) / 10 : 0,
+      avgTps: tpsCount > 0 ? Math.round((tpsSum / tpsCount) * 10) / 10 : 0,
+      playHoursGain: Math.round(playHoursGain * 10) / 10,
+      hasPlayDelta,
+      tebexOrdersGain,
+      revenueGain: Math.round(revenueGain * 100) / 100,
+      hasTebexDelta,
+      pvpGain,
+      pveGain,
+      deathsGain,
+      hasCombatDelta,
+      lastFull,
+    };
+  }
+
+  function getPeriodDayKeys(mode, anchor) {
+    if (mode === "day") return [anchor];
+    if (mode === "week") return getIsoWeekBounds(anchor).days;
+    if (mode === "month") return getMonthBounds(anchor).days;
+    if (mode === "year") return getYearBounds(anchor).days;
+    return state.anHistoryDays.map((d) => d.day);
+  }
+
+  function renderPeriodDeltaEl(el, pct, mode) {
+    if (!el) return;
+    if (pct === null || pct === undefined || Number.isNaN(Number(pct))) {
+      el.className = "kpi-delta flat";
+      el.textContent = t("an.period.no_prev_data");
+      return;
+    }
+    const key =
+      mode === "day"
+        ? "an.period.vs_prev_day"
+        : mode === "month"
+          ? "an.period.vs_prev_month"
+          : mode === "year"
+            ? "an.period.vs_prev_year"
+            : "an.period.vs_prev_week";
+    const num = Number(pct);
+    if (num > 0) {
+      el.className = "kpi-delta up";
+      el.textContent = t(key, { arrow: "\u25B2", val: `+${num}` });
+    } else if (num < 0) {
+      el.className = "kpi-delta down";
+      el.textContent = t(key, { arrow: "\u25BC", val: String(num) });
+    } else {
+      el.className = "kpi-delta flat";
+      el.textContent = t(key, { arrow: "=", val: "0" });
+    }
+  }
+
+  function buildDailyChartColumns(mode, anchor, an) {
+    if (mode === "global") {
+      return {
+        gridClass: "",
+        title: t("an.chart.daily_title"),
+        legend: t("an.chart.daily_legend"),
+        items: (an.dailySeries || []).map((d) => ({
+          key: d.day,
+          attr: `data-day="${esc(d.day)}"`,
+          label: d.day.slice(5),
+          val: d.dau || 0,
+          barA: d.dau || 0,
+          barB: d.newPlayers || 0,
+          tip: t("an.chart.daily_tip", { day: d.day, dau: d.dau || 0, nw: d.newPlayers || 0 }),
+          selected: false,
+          odd: false,
+        })),
+      };
+    }
+
+    if (mode === "year") {
+      const yb = getYearBounds(anchor);
+      const locale = getLocale();
+      const items = yb.months.map((ym) => {
+        const mDays = getMonthBounds(`${ym}-01`).days;
+        const agg = aggregateDayList(mDays);
+        const mDate = parseUtcDate(`${ym}-01`);
+        const lbl = mDate.toLocaleDateString(locale, { month: "short", timeZone: "UTC" }).replace(".", "");
+        return {
+          key: ym,
+          attr: `data-month="${esc(ym)}"`,
+          label: lbl,
+          val: agg.daysWithData > 0 ? Math.round(agg.avgDau) : 0,
+          barA: agg.avgDau,
+          barB: agg.totalNewPlayers,
+          tip: `${ym} : avg DAU ${agg.avgDau}, +${agg.totalNewPlayers} (${t("an.period.click_month_hint")})`,
+          selected: ym === state.anSelectedDay.slice(0, 7),
+          odd: false,
+        };
+      });
+      return {
+        gridClass: "chart-cols-12",
+        title: t("an.chart.year_title"),
+        legend: t("an.period.click_month_hint"),
+        items,
+      };
+    }
+
+    let dayKeys = [];
+    let gridClass = "chart-cols-7";
+    let title = t("an.chart.week_title");
+    if (mode === "week") {
+      dayKeys = getIsoWeekBounds(anchor).days;
+    } else if (mode === "month") {
+      dayKeys = getMonthBounds(anchor).days;
+      gridClass = "chart-cols-31";
+      title = t("an.chart.month_title");
+    } else {
+      for (let i = -3; i <= 3; i++) dayKeys.push(addUtcDays(anchor, i));
+      title = t("an.chart.day_context_title", { day: anchor });
+    }
+
+    const items = dayKeys.map((day, idx) => {
+      const rec = state.anHistoryByDay.get(day);
+      const dau = rec ? Number(rec.dau || 0) : 0;
+      const nw = rec ? Number(rec.newPlayers || 0) : 0;
+      return {
+        key: day,
+        attr: `data-day="${esc(day)}"`,
+        label: mode === "month" ? String(Number(day.slice(8, 10))) : day.slice(5),
+        val: dau,
+        barA: dau,
+        barB: nw,
+        tip: t("an.chart.daily_tip", { day, dau, nw }),
+        selected: day === (mode === "day" ? anchor : state.anSelectedDay),
+        odd: mode === "month" && idx % 2 === 1,
+      };
+    });
+
+    return {
+      gridClass,
+      title,
+      legend: t("an.period.click_day_hint"),
+      items,
+    };
+  }
+
+  function renderCalendarView() {
+    const grid = $("anCalendarGrid");
+    if (!grid) return;
+
+    const ym = /^\d{4}-\d{2}$/.test(state.anCalMonth) ? state.anCalMonth : todayUtcStr().slice(0, 7);
+    state.anCalMonth = ym;
+    const monthStart = parseUtcDate(`${ym}-01`);
+    const locale = getLocale();
+    if ($("anCalMonthTitle")) {
+      const mTitle = monthStart.toLocaleDateString(locale, { month: "long", year: "numeric", timeZone: "UTC" });
+      $("anCalMonthTitle").textContent = mTitle.charAt(0).toUpperCase() + mTitle.slice(1);
+    }
+    if ($("anCalDatePick")) {
+      $("anCalDatePick").value = state.anSelectedDay;
+      $("anCalDatePick").max = todayUtcStr();
+    }
+    if ($("anCalNextMonth")) {
+      $("anCalNextMonth").disabled = ym >= todayUtcStr().slice(0, 7);
+    }
+
+    const wdEl = $("anCalWeekdays");
+    if (wdEl) {
+      const wds = [];
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(Date.UTC(2026, 10, 30 + i)); // Mon 2026-11-30 .. Sun 2026-12-06
+        wds.push(`<div class="an-cal-wd">${esc(d.toLocaleDateString(locale, { weekday: "short", timeZone: "UTC" }).replace(".", ""))}</div>`);
+      }
+      wdEl.innerHTML = wds.join("");
+    }
+
+    const firstDow = monthStart.getUTCDay() || 7;
+    const gridStart = new Date(monthStart);
+    gridStart.setUTCDate(1 - (firstDow - 1));
+    const daysInMonth = new Date(Date.UTC(monthStart.getUTCFullYear(), monthStart.getUTCMonth() + 1, 0)).getUTCDate();
+    const totalCells = firstDow - 1 + daysInMonth > 35 ? 42 : 35;
+
+    const monthRecs = [];
+    for (let i = 1; i <= daysInMonth; i++) {
+      const key = `${ym}-${String(i).padStart(2, "0")}`;
+      const r = state.anHistoryByDay.get(key);
+      if (r && r.dau > 0) monthRecs.push(r.dau);
+    }
+    const maxCalDau = Math.max(1, ...monthRecs, ...state.anHistoryDays.map((d) => d.dau || 0));
+    const today = todayUtcStr();
+    const activeWeekSet = state.anPeriodMode === "week" ? new Set(getIsoWeekBounds(state.anAnchorDate).days) : new Set();
+
+    const cells = [];
+    for (let i = 0; i < totalCells; i++) {
+      const d = new Date(gridStart);
+      d.setUTCDate(gridStart.getUTCDate() + i);
+      const dayKey = fmtUtcDate(d);
+      const outside = dayKey.slice(0, 7) !== ym;
+      const rec = state.anHistoryByDay.get(dayKey);
+      const dau = rec ? Number(rec.dau || 0) : 0;
+      const nw = rec ? Number(rec.newPlayers || 0) : 0;
+      let heat = 0;
+      if (dau > 0) {
+        const ratio = dau / maxCalDau;
+        heat = ratio >= 0.75 ? 4 : ratio >= 0.45 ? 3 : ratio >= 0.2 ? 2 : 1;
+      }
+      const dotHtml = rec
+        ? `<span class="${rec.hasFull ? "cal-dot-full" : "cal-dot-basic"}"></span>`
+        : "";
+      const classes = [
+        "an-cal-cell",
+        `heat-${heat}`,
+        outside ? "is-outside" : "",
+        dayKey === today ? "is-today" : "",
+        dayKey === state.anSelectedDay ? "is-selected" : "",
+        activeWeekSet.has(dayKey) ? "in-selected-week" : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+
+      cells.push(`<div class="${classes}" data-day="${esc(dayKey)}" title="${esc(dayKey)} : ${dau} DAU, +${nw}">
+        <div class="cal-cell-top">
+          <span>${d.getUTCDate()}</span>
+          ${dotHtml}
+        </div>
+        <div class="cal-cell-bot">
+          <span class="cal-cell-dau">${rec ? fmtNum(dau) : "--"}</span>
+          ${nw > 0 ? `<span class="cal-cell-new">+${nw}</span>` : ""}
+        </div>
+      </div>`);
+    }
+    grid.innerHTML = cells.join("");
+
+    renderDayDetail(state.anSelectedDay);
+  }
+
+  function renderDayDetail(dayStr) {
+    const titleEl = $("anDayDetailTitle");
+    const badgeEl = $("anDayDetailBadge");
+    const sumEl = $("anDayDetailSummary");
+    const extraEl = $("anDayDetailExtra");
+    if (!titleEl || !sumEl || !extraEl) return;
+
+    const d = parseUtcDate(dayStr);
+    titleEl.textContent = d.toLocaleDateString(getLocale(), {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    });
+
+    const baseRec = state.anHistoryByDay.get(dayStr);
+    const detail = state.anDayDetailCache.get(dayStr) || baseRec || null;
+
+    if (!detail) {
+      if (badgeEl) {
+        badgeEl.className = "tag-badge";
+        badgeEl.textContent = t("an.day.badge_empty");
+      }
+      sumEl.innerHTML = "";
+      extraEl.innerHTML = `<div class="feed-item">${esc(t("an.day.empty_msg"))}</div>`;
+      return;
+    }
+
+    if (badgeEl) {
+      badgeEl.className = `tag-badge ${detail.hasFull ? "tag-ok" : "tag-warn"}`;
+      badgeEl.textContent = detail.hasFull ? t("an.day.badge_full") : t("an.day.badge_basic");
+    }
+
+    const ptVal =
+      detail.playHoursDelta !== null && detail.playHoursDelta !== undefined
+        ? `+${detail.playHoursDelta}h`
+        : detail.hasFull
+          ? `${fmtNum(detail.totalPlayHours)}h`
+          : "--";
+    const tebexVal =
+      detail.tebexOrdersDelta !== null && detail.tebexOrdersDelta !== undefined
+        ? `+${detail.tebexOrdersDelta} ($${Number(detail.revenueDelta || 0).toFixed(2)})`
+        : detail.hasFull
+          ? `${fmtNum(detail.tebexOrdersTotal)} ($${Number(detail.estRevenueUsd || 0).toFixed(2)})`
+          : "--";
+    const combatVal =
+      detail.pvpDelta !== null && detail.pvpDelta !== undefined
+        ? `+${detail.pvpDelta} / +${detail.pveDelta || 0} / +${detail.deathsDelta || 0}`
+        : detail.hasFull
+          ? `${fmtNum(detail.pvpKills)} / ${fmtNum(detail.pveKills)} / ${fmtNum(detail.playerDeaths)}`
+          : "--";
+    const ecoVal = detail.hasFull
+      ? `${fmtNum(detail.totalCoins)} C | ${fmtNum(detail.totalTokens)} J | ${fmtNum(detail.discordLinkedCount)} Disc.`
+      : "--";
+
+    const cells = [
+      [t("an.day.m_dau"), fmtNum(detail.dau), detail.dau > 0 ? "pos" : "neutral"],
+      [t("an.day.m_new"), `+${fmtNum(detail.newPlayers)}`, detail.newPlayers > 0 ? "pos" : "neutral"],
+      [t("an.day.m_peak"), detail.hasFull ? `${detail.peakOnline || 0} / ${detail.avgOnline || 0}` : "--", "neutral"],
+      [t("an.day.m_avg_tps"), detail.hasFull && detail.avgTps ? Number(detail.avgTps).toFixed(1) : "--", detail.avgTps >= 18 ? "pos" : detail.avgTps > 0 ? "warn" : "neutral"],
+      [t("an.day.m_playtime"), ptVal, "pos"],
+      [t("an.day.m_tebex"), tebexVal, (detail.revenueDelta || 0) > 0 ? "pos" : "neutral"],
+      [t("an.day.m_combat"), combatVal, "neutral"],
+      [t("an.day.m_eco"), ecoVal, "neutral"],
+    ];
+
+    sumEl.innerHTML = cells
+      .map(([lbl, val, tone]) => `<div class="eco-cell"><div class="eco-cell-lbl">${esc(lbl)}</div><div class="eco-cell-val val-${tone}">${esc(val)}</div></div>`)
+      .join("");
+
+    let extraHtml = "";
+    const hourly = Array.isArray(detail.hourlyProfile) ? detail.hourlyProfile : [];
+    if (hourly.length) {
+      const maxHr = Math.max(1, ...hourly.map((h) => Math.max(h.peakOnline || 0, h.avgOnline || 0)));
+      const bars = hourly
+        .map((h) => {
+          const v = h.avgOnline > 0 ? h.avgOnline : h.peakOnline;
+          const pct = Math.max(2, Math.round((v / maxHr) * 100));
+          const tip = t("an.chart.hourly_tip", {
+            hour: String(h.hour).padStart(2, "0"),
+            avg: h.avgOnline,
+            peak: h.peakOnline,
+            tps: h.avgTps || "--",
+          });
+          return `<div class="chart-col" title="${esc(tip)}">
+            <div class="chart-col-val">${h.peakOnline || 0}</div>
+            <div class="chart-bar-wrap"><div class="chart-bar" style="height:${pct}%"></div></div>
+            <div class="chart-col-lbl">${h.hour}</div>
+          </div>`;
+        })
+        .join("");
+      extraHtml += `<div class="an-subhead">${esc(t("an.day.hourly_title"))}</div><div class="chart-cols chart-cols-24" style="margin-bottom:14px;">${bars}</div>`;
+    } else {
+      extraHtml += `<div class="feed-item" style="margin-bottom:10px;">${esc(t("an.day.no_hourly"))}</div>`;
+    }
+
+    const jobsList = detail.jobs?.breakdown || [];
+    if (jobsList.length) {
+      const denom = Math.max(1, detail.jobs?.totalWithJob || Math.max(...jobsList.map((j) => j.players || 0), 1));
+      const rows = jobsList
+        .slice(0, 6)
+        .map((j) => {
+          const pct = Math.min(100, Math.round(((j.players || 0) / denom) * 1000) / 10);
+          return `<div class="hbar-row">
+            <div class="hbar-meta"><strong>${esc(jobLabel(j.id))}</strong><span>${fmtNum(j.players)} (${pct}%)</span></div>
+            <div class="hbar-track"><div class="hbar-fill" style="width:${pct}%"></div></div>
+          </div>`;
+        })
+        .join("");
+      extraHtml += `<div class="an-subhead">${esc(t("an.day.jobs_title"))}</div><div class="hbar-list">${rows}</div>`;
+    } else {
+      extraHtml += `<div class="feed-item">${esc(t("an.day.no_jobs"))}</div>`;
+    }
+
+    extraEl.innerHTML = extraHtml;
+  }
+
+  function exportSelectedDayJson(dayStr) {
+    const detail = state.anDayDetailCache.get(dayStr) || state.anHistoryByDay.get(dayStr);
+    if (!detail) {
+      showToast(t("an.day.empty_msg"), false);
+      return;
+    }
+    const blob = new Blob([JSON.stringify(detail, null, 2)], { type: "application/json;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `frontier-day-${dayStr}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
   function getAnalyticsData() {
     return state.snapshot?.analytics || state.snapshot?.meta?.analytics || buildFallbackAnalytics(state.snapshot);
   }
@@ -1304,81 +2189,262 @@
     if ($("anPreviewBanner")) {
       $("anPreviewBanner").classList.toggle("hidden", !(an && an._isFallback));
     }
+    if (!state.anHistoryDays.length && an) {
+      applyHistoryDays([]);
+    }
+
+    const mode = state.anPeriodMode || "week";
+    const anchor = state.anAnchorDate || todayUtcStr();
+
+    document.querySelectorAll(".period-mode-btn").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-mode") === mode);
+    });
+    if ($("anPeriodLabel")) $("anPeriodLabel").textContent = formatPeriodLabel(mode, anchor);
+    if ($("anPeriodNav")) $("anPeriodNav").classList.toggle("hidden", mode === "global");
+    if ($("anPeriodNext")) $("anPeriodNext").disabled = !canGoNextPeriod(mode, anchor);
+    if ($("anHistoryBadge")) {
+      $("anHistoryBadge").textContent = t("an.period.days_archived", { n: fmtNum(state.anHistoryDays.length) });
+    }
+
     if (!an || !an.kpis) {
       if ($("anGeneratedAt")) $("anGeneratedAt").textContent = t("an.waiting");
       if ($("anTopPlayersBody")) {
         $("anTopPlayersBody").innerHTML = `<tr><td colspan="9">${esc(t("an.waiting"))}</td></tr>`;
       }
+      renderCalendarView();
       return;
     }
     const k = an.kpis;
     const eco = an.economy || {};
     $("anGeneratedAt").textContent = t("an.updated", { date: fmtDate(an.generatedAt), peak: k.peakOnline7d ?? 0 });
 
-    $("anKpiWau").textContent = fmtNum(k.wau);
-    setValColor($("anKpiWau"), k.wau > 0 ? "pos" : "neutral");
-    renderDeltaEl($("anKpiWauDelta"), k.wauDeltaPct);
-    $("anKpiWauSub").textContent = t("an.kpi.wau_sub", { dau: fmtNum(k.dau), mau: fmtNum(k.mau) });
+    if (mode === "global") {
+      if ($("anKpiTitle1")) $("anKpiTitle1").textContent = t("an.kpi.wau");
+      if ($("anKpiTip1")) $("anKpiTip1").title = t("an.kpi.wau_tip");
+      if ($("anKpiTitle2")) $("anKpiTitle2").textContent = t("an.kpi.regulars");
+      if ($("anKpiTip2")) $("anKpiTip2").title = t("an.kpi.regulars_tip");
+      if ($("anKpiTitle3")) $("anKpiTitle3").textContent = t("an.kpi.new7");
+      if ($("anKpiTip3")) $("anKpiTip3").title = t("an.kpi.new7_tip");
+      if ($("anKpiTitle4")) $("anKpiTitle4").textContent = t("an.kpi.retention");
+      if ($("anKpiTip4")) $("anKpiTip4").title = t("an.kpi.retention_tip");
+      if ($("anKpiTitle5")) $("anKpiTitle5").textContent = t("an.kpi.playtime");
+      if ($("anKpiTip5")) $("anKpiTip5").title = t("an.kpi.playtime_tip");
+      if ($("anKpiTitle6")) $("anKpiTitle6").textContent = t("an.kpi.monetization");
+      if ($("anKpiTip6")) $("anKpiTip6").title = t("an.kpi.monetization_tip");
+      if ($("anKpiPlaytimeDelta")) $("anKpiPlaytimeDelta").classList.add("hidden");
+      if ($("anKpiMonDelta")) $("anKpiMonDelta").classList.add("hidden");
 
-    $("anKpiRegulars").textContent = fmtNum(k.regularPlayers);
-    setValColor($("anKpiRegulars"), k.regularPlayers > 0 ? "pos" : "neutral");
-    renderDeltaEl($("anKpiRegularsDelta"), k.regularDeltaPct);
-    $("anKpiRegularsSub").textContent = t("an.kpi.regulars_sub", { stick: k.stickinessPct ?? 0, avg: k.avgOnline7d ?? 0 });
+      $("anKpiWau").textContent = fmtNum(k.wau);
+      setValColor($("anKpiWau"), k.wau > 0 ? "pos" : "neutral");
+      renderDeltaEl($("anKpiWauDelta"), k.wauDeltaPct);
+      $("anKpiWauSub").textContent = t("an.kpi.wau_sub", { dau: fmtNum(k.dau), mau: fmtNum(k.mau) });
 
-    $("anKpiNew7").textContent = fmtNum(k.newWeekly);
-    setValColor($("anKpiNew7"), k.newWeekly > 0 ? "pos" : "neutral");
-    renderDeltaEl($("anKpiNew7Delta"), k.newWeeklyDeltaPct);
-    $("anKpiNew7Sub").textContent = t("an.kpi.new7_sub", {
-      known: fmtNum(state.snapshot?.meta?.knownCount ?? 0),
-      disc: fmtNum(k.discordLinkedCount),
-      discPct: k.discordLinkedPct ?? 0,
-    });
+      $("anKpiRegulars").textContent = fmtNum(k.regularPlayers);
+      setValColor($("anKpiRegulars"), k.regularPlayers > 0 ? "pos" : "neutral");
+      renderDeltaEl($("anKpiRegularsDelta"), k.regularDeltaPct);
+      $("anKpiRegularsSub").textContent = t("an.kpi.regulars_sub", { stick: k.stickinessPct ?? 0, avg: k.avgOnline7d ?? 0 });
 
-    const hasRet7 = k.retentionD7Pct !== null && k.retentionD7Pct !== undefined;
-    $("anKpiRet7").textContent = hasRet7 ? `${k.retentionD7Pct}%` : "--";
-    setValColor($("anKpiRet7"), !hasRet7 ? "neutral" : k.retentionD7Pct >= 40 ? "pos" : k.retentionD7Pct >= 20 ? "warn" : "neg");
-    renderDeltaEl($("anKpiRet7Delta"), k.retentionD7DeltaPct);
-    $("anKpiRet7Sub").textContent = t("an.kpi.retention_sub", {
-      d1: k.retentionD1Pct !== null && k.retentionD1Pct !== undefined ? `${k.retentionD1Pct}%` : "--",
-      d30: k.retentionD30Pct !== null && k.retentionD30Pct !== undefined ? `${k.retentionD30Pct}%` : "--",
-    });
+      $("anKpiNew7").textContent = fmtNum(k.newWeekly);
+      setValColor($("anKpiNew7"), k.newWeekly > 0 ? "pos" : "neutral");
+      renderDeltaEl($("anKpiNew7Delta"), k.newWeeklyDeltaPct);
+      $("anKpiNew7Sub").textContent = t("an.kpi.new7_sub", {
+        known: fmtNum(state.snapshot?.meta?.knownCount ?? 0),
+        disc: fmtNum(k.discordLinkedCount),
+        discPct: k.discordLinkedPct ?? 0,
+      });
 
-    $("anKpiPlaytime").textContent = `${fmtNum(k.totalPlayHours)}h`;
-    setValColor($("anKpiPlaytime"), (k.totalPlayHours || 0) > 0 ? "pos" : "neutral");
-    $("anKpiPlaytimeSub1").textContent = t("an.kpi.playtime_sub1", { avg: k.avgPlayHoursPerActive ?? 0 });
-    $("anKpiPlaytimeSub2").textContent = t("an.kpi.playtime_sub2", { sess: k.avgSessionMinutes ?? 0 });
+      const hasRet7 = k.retentionD7Pct !== null && k.retentionD7Pct !== undefined;
+      $("anKpiRet7").textContent = hasRet7 ? `${k.retentionD7Pct}%` : "--";
+      setValColor($("anKpiRet7"), !hasRet7 ? "neutral" : k.retentionD7Pct >= 40 ? "pos" : k.retentionD7Pct >= 20 ? "warn" : "neg");
+      renderDeltaEl($("anKpiRet7Delta"), k.retentionD7DeltaPct);
+      $("anKpiRet7Sub").textContent = t("an.kpi.retention_sub", {
+        d1: k.retentionD1Pct !== null && k.retentionD1Pct !== undefined ? `${k.retentionD1Pct}%` : "--",
+        d30: k.retentionD30Pct !== null && k.retentionD30Pct !== undefined ? `${k.retentionD30Pct}%` : "--",
+      });
 
-    const conv = Number(eco.conversionRatePct) || 0;
-    $("anKpiConversion").textContent = `${conv}%`;
-    setValColor($("anKpiConversion"), conv >= 5 ? "pos" : conv > 0 ? "warn" : "neutral");
-    $("anKpiMonSub1").textContent = t("an.kpi.mon_sub1", {
-      buyers: fmtNum(eco.payingPlayersCount),
-      orders: fmtNum(eco.tebexOrdersTotal),
-    });
-    $("anKpiMonSub2").textContent = t("an.kpi.mon_sub2", {
-      tok: fmtNum(eco.tebexTokensTotal),
-      arppu: fmtNum(eco.arppuTokens),
-    });
+      $("anKpiPlaytime").textContent = `${fmtNum(k.totalPlayHours)}h`;
+      setValColor($("anKpiPlaytime"), (k.totalPlayHours || 0) > 0 ? "pos" : "neutral");
+      $("anKpiPlaytimeSub1").textContent = t("an.kpi.playtime_sub1", { avg: k.avgPlayHoursPerActive ?? 0 });
+      $("anKpiPlaytimeSub2").textContent = t("an.kpi.playtime_sub2", { sess: k.avgSessionMinutes ?? 0 });
 
-    const daily = an.dailySeries || [];
-    const maxDau = Math.max(1, ...daily.map((d) => Math.max(d.dau || 0, d.newPlayers || 0)));
-    $("anDailyChart").innerHTML = daily
-      .map((d) => {
-        const hDau = Math.max(2, Math.round(((d.dau || 0) / maxDau) * 100));
-        const hNew = Math.max(2, Math.round(((d.newPlayers || 0) / maxDau) * 100));
-        const tip = t("an.chart.daily_tip", { day: d.day, dau: d.dau || 0, nw: d.newPlayers || 0 });
-        return `<div class="chart-col" title="${esc(tip)}">
-          <div class="chart-col-val">${d.dau || 0}</div>
-          <div class="chart-bar-wrap">
-            <div class="chart-bar" style="height:${hDau}%"></div>
-            <div class="chart-bar chart-bar-new" style="height:${hNew}%"></div>
-          </div>
-          <div class="chart-col-lbl">${esc(d.day.slice(5))}</div>
-        </div>`;
-      })
-      .join("");
+      const conv = Number(eco.conversionRatePct) || 0;
+      $("anKpiConversion").textContent = `${conv}%`;
+      setValColor($("anKpiConversion"), conv >= 5 ? "pos" : conv > 0 ? "warn" : "neutral");
+      $("anKpiMonSub1").textContent = t("an.kpi.mon_sub1", {
+        buyers: fmtNum(eco.payingPlayersCount),
+        orders: fmtNum(eco.tebexOrdersTotal),
+      });
+      $("anKpiMonSub2").textContent = t("an.kpi.mon_sub2", {
+        tok: fmtNum(eco.tebexTokensTotal),
+        arppu: fmtNum(eco.arppuTokens),
+      });
+    } else {
+      const currKeys = getPeriodDayKeys(mode, anchor);
+      const prevAnchor = shiftAnchor(mode, anchor, -1);
+      const prevKeys = prevAnchor !== anchor ? getPeriodDayKeys(mode, prevAnchor) : [];
+      const curr = aggregateDayList(currKeys);
+      const prev = prevKeys.length ? aggregateDayList(prevKeys) : { daysWithData: 0 };
+      const refFull = curr.lastFull || {};
+      const prevFull = prev.lastFull || {};
 
-    const hourly = an.hourlyProfile || [];
+      if ($("anKpiTitle1")) $("anKpiTitle1").textContent = mode === "day" ? t("an.pkpi.active_day") : t("an.pkpi.active_period");
+      if ($("anKpiTip1")) $("anKpiTip1").title = t("an.pkpi.active_tip");
+      if ($("anKpiTitle2")) $("anKpiTitle2").textContent = t("an.pkpi.peak_period");
+      if ($("anKpiTip2")) $("anKpiTip2").title = t("an.pkpi.peak_tip");
+      if ($("anKpiTitle3")) $("anKpiTitle3").textContent = t("an.pkpi.new_period");
+      if ($("anKpiTip3")) $("anKpiTip3").title = t("an.pkpi.new_tip");
+      if ($("anKpiTitle4")) $("anKpiTitle4").textContent = t("an.pkpi.ret_period");
+      if ($("anKpiTip4")) $("anKpiTip4").title = t("an.pkpi.ret_tip");
+      if ($("anKpiTitle5")) $("anKpiTitle5").textContent = t("an.pkpi.playtime_period");
+      if ($("anKpiTip5")) $("anKpiTip5").title = t("an.pkpi.playtime_tip");
+      if ($("anKpiTitle6")) $("anKpiTitle6").textContent = t("an.pkpi.activity_period");
+      if ($("anKpiTip6")) $("anKpiTip6").title = t("an.pkpi.activity_tip");
+      if ($("anKpiPlaytimeDelta")) $("anKpiPlaytimeDelta").classList.remove("hidden");
+      if ($("anKpiMonDelta")) $("anKpiMonDelta").classList.remove("hidden");
+
+      const dauVal = mode === "day" ? curr.maxDau : curr.avgDau;
+      const prevDauVal = prev.daysWithData > 0 ? (mode === "day" ? prev.maxDau : prev.avgDau) : null;
+      $("anKpiWau").textContent = curr.daysWithData > 0 ? fmtNum(dauVal) : "--";
+      setValColor($("anKpiWau"), dauVal > 0 ? "pos" : "neutral");
+      renderPeriodDeltaEl($("anKpiWauDelta"), prevDauVal !== null ? pctDelta(dauVal, prevDauVal) : null, mode);
+      $("anKpiWauSub").textContent =
+        mode === "day"
+          ? t("an.pkpi.active_sub_day", {
+              known: fmtNum(refFull.knownCount || 0),
+              disc: fmtNum(refFull.discordLinkedCount || 0),
+              discPct: refFull.discordLinkedPct ?? 0,
+            })
+          : t("an.pkpi.active_sub", {
+              maxDau: fmtNum(curr.maxDau),
+              maxDay: curr.maxDauDay ? curr.maxDauDay.slice(5) : "--",
+              days: curr.daysWithData,
+              total: curr.totalDays,
+            });
+
+      $("anKpiRegulars").textContent = curr.peakOnline > 0 ? fmtNum(curr.peakOnline) : "--";
+      setValColor($("anKpiRegulars"), curr.peakOnline > 0 ? "pos" : "neutral");
+      renderPeriodDeltaEl(
+        $("anKpiRegularsDelta"),
+        prev.daysWithData > 0 && prev.peakOnline > 0 ? pctDelta(curr.peakOnline, prev.peakOnline) : null,
+        mode,
+      );
+      $("anKpiRegularsSub").textContent = t("an.pkpi.peak_sub", {
+        avg: curr.avgOnline || "--",
+        tps: curr.avgTps ? Number(curr.avgTps).toFixed(1) : "--",
+      });
+
+      $("anKpiNew7").textContent = curr.daysWithData > 0 ? fmtNum(curr.totalNewPlayers) : "--";
+      setValColor($("anKpiNew7"), curr.totalNewPlayers > 0 ? "pos" : "neutral");
+      renderPeriodDeltaEl(
+        $("anKpiNew7Delta"),
+        prev.daysWithData > 0 ? pctDelta(curr.totalNewPlayers, prev.totalNewPlayers) : null,
+        mode,
+      );
+      $("anKpiNew7Sub").textContent = t("an.pkpi.new_sub", {
+        disc: fmtNum(refFull.discordLinkedCount ?? k.discordLinkedCount ?? 0),
+        discPct: refFull.discordLinkedPct ?? k.discordLinkedPct ?? 0,
+      });
+
+      const ret7 = refFull.retentionD7Pct;
+      const hasRet7 = ret7 !== null && ret7 !== undefined;
+      $("anKpiRet7").textContent = hasRet7 ? `${ret7}%` : "--";
+      setValColor($("anKpiRet7"), !hasRet7 ? "neutral" : ret7 >= 40 ? "pos" : ret7 >= 20 ? "warn" : "neg");
+      renderPeriodDeltaEl(
+        $("anKpiRet7Delta"),
+        hasRet7 && prevFull.retentionD7Pct !== null && prevFull.retentionD7Pct !== undefined
+          ? Math.round((ret7 - prevFull.retentionD7Pct) * 10) / 10
+          : null,
+        mode,
+      );
+      $("anKpiRet7Sub").textContent = t("an.pkpi.ret_sub", {
+        d1: refFull.retentionD1Pct !== null && refFull.retentionD1Pct !== undefined ? `${refFull.retentionD1Pct}%` : "--",
+        stick: refFull.stickinessPct ?? "--",
+      });
+
+      if (curr.hasPlayDelta) {
+        $("anKpiPlaytime").textContent = `+${fmtNum(curr.playHoursGain)}h`;
+        setValColor($("anKpiPlaytime"), curr.playHoursGain > 0 ? "pos" : "neutral");
+        renderPeriodDeltaEl(
+          $("anKpiPlaytimeDelta"),
+          prev.hasPlayDelta ? pctDelta(curr.playHoursGain, prev.playHoursGain) : null,
+          mode,
+        );
+        $("anKpiPlaytimeSub1").textContent = t("an.pkpi.playtime_cumul_sub", { tot: fmtNum(refFull.totalPlayHours || 0) });
+        $("anKpiPlaytimeSub2").textContent = formatPeriodLabel(mode, anchor);
+      } else {
+        $("anKpiPlaytime").textContent = refFull.totalPlayHours !== undefined ? `${fmtNum(refFull.totalPlayHours)}h` : "--";
+        setValColor($("anKpiPlaytime"), "neutral");
+        renderPeriodDeltaEl($("anKpiPlaytimeDelta"), null, mode);
+        $("anKpiPlaytimeSub1").textContent = t("an.pkpi.playtime_no_delta");
+        $("anKpiPlaytimeSub2").textContent = t("an.pkpi.playtime_cumul_sub", { tot: fmtNum(refFull.totalPlayHours ?? k.totalPlayHours ?? 0) });
+      }
+
+      if (curr.hasTebexDelta || curr.hasCombatDelta) {
+        $("anKpiConversion").textContent = `$${Number(curr.revenueGain || 0).toFixed(2)}`;
+        setValColor($("anKpiConversion"), curr.revenueGain > 0 ? "pos" : "neutral");
+        renderPeriodDeltaEl(
+          $("anKpiMonDelta"),
+          prev.hasTebexDelta ? pctDelta(curr.revenueGain, prev.revenueGain) : null,
+          mode,
+        );
+        $("anKpiMonSub1").textContent = t("an.pkpi.act_sub1", {
+          orders: fmtNum(curr.tebexOrdersGain),
+          rev: Number(curr.revenueGain || 0).toFixed(2),
+        });
+        $("anKpiMonSub2").textContent = t("an.pkpi.act_sub2", {
+          pvp: fmtNum(curr.pvpGain),
+          pve: fmtNum(curr.pveGain),
+          deaths: fmtNum(curr.deathsGain),
+        });
+      } else {
+        $("anKpiConversion").textContent = refFull.estRevenueUsd !== undefined ? `$${Number(refFull.estRevenueUsd || 0).toFixed(2)}` : "--";
+        setValColor($("anKpiConversion"), "neutral");
+        renderPeriodDeltaEl($("anKpiMonDelta"), null, mode);
+        $("anKpiMonSub1").textContent = t("an.pkpi.playtime_no_delta");
+        $("anKpiMonSub2").textContent = t("an.pkpi.act_sub2", {
+          pvp: fmtNum(refFull.pvpKills ?? 0),
+          pve: fmtNum(refFull.pveKills ?? 0),
+          deaths: fmtNum(refFull.playerDeaths ?? 0),
+        });
+      }
+    }
+
+    const chartSpec = buildDailyChartColumns(mode, anchor, an);
+    if ($("anDailyChartTitle")) $("anDailyChartTitle").textContent = chartSpec.title;
+    if ($("anDailyChartLegend")) $("anDailyChartLegend").textContent = chartSpec.legend;
+    const dailyChartEl = $("anDailyChart");
+    if (dailyChartEl) {
+      dailyChartEl.className = `chart-cols ${chartSpec.gridClass}`.trim();
+      const maxDau = Math.max(1, ...chartSpec.items.map((d) => Math.max(d.barA || 0, d.barB || 0)));
+      dailyChartEl.innerHTML = chartSpec.items
+        .map((d) => {
+          const hDau = Math.max(2, Math.round(((d.barA || 0) / maxDau) * 100));
+          const hNew = Math.max(2, Math.round(((d.barB || 0) / maxDau) * 100));
+          const cls = ["chart-col", "chart-col-clickable", d.selected ? "is-selected" : ""].filter(Boolean).join(" ");
+          const lblCls = d.odd ? "chart-col-lbl is-odd" : "chart-col-lbl";
+          return `<div class="${cls}" ${d.attr} title="${esc(d.tip)}">
+            <div class="chart-col-val">${d.val}</div>
+            <div class="chart-bar-wrap">
+              <div class="chart-bar" style="height:${hDau}%"></div>
+              <div class="chart-bar chart-bar-new" style="height:${hNew}%"></div>
+            </div>
+            <div class="${lblCls}">${esc(d.label)}</div>
+          </div>`;
+        })
+        .join("");
+    }
+
+    const dayDetailForHour = mode === "day" ? state.anDayDetailCache.get(anchor) : null;
+    const hourly =
+      mode === "day" && Array.isArray(dayDetailForHour?.hourlyProfile) && dayDetailForHour.hourlyProfile.length
+        ? dayDetailForHour.hourlyProfile
+        : an.hourlyProfile || [];
+    if ($("anHourlyChartTitle")) {
+      $("anHourlyChartTitle").textContent =
+        mode === "day" && Array.isArray(dayDetailForHour?.hourlyProfile) && dayDetailForHour.hourlyProfile.length
+          ? t("an.chart.hourly_day_title", { day: anchor })
+          : t("an.chart.hourly_title");
+    }
     const maxHr = Math.max(1, ...hourly.map((h) => Math.max(h.peakOnline || 0, h.avgOnline || 0)));
     $("anPeakBadge").textContent = t("an.chart.peak_badge", { peak: k.peakOnline7d ?? 0 });
     $("anHourlyChart").innerHTML = hourly
@@ -1401,6 +2467,8 @@
         </div>`;
       })
       .join("");
+
+    renderCalendarView();
 
     const lc = an.lifecycle || {};
     const lcTotal = Math.max(1, (lc.new7 || 0) + (lc.regular || 0) + (lc.casual || 0) + (lc.atRisk || 0) + (lc.churned || 0));
@@ -1963,6 +3031,9 @@
       }
       state.initialStateLoaded = true;
       renderAll();
+      if ($("tabAnalytics") && !$("tabAnalytics").classList.contains("hidden")) {
+        fetchAnalyticsHistory(false);
+      }
     } catch {}
   }
 
@@ -2067,7 +3138,12 @@
       forceLogout("");
     });
 
-    $("refreshNowBtn").addEventListener("click", refreshState);
+    $("refreshNowBtn").addEventListener("click", () => {
+      refreshState();
+      if ($("tabAnalytics") && !$("tabAnalytics").classList.contains("hidden")) {
+        fetchAnalyticsHistory(true);
+      }
+    });
 
     $("navList").addEventListener("click", (e) => {
       const btn = e.target.closest(".nav-btn");
@@ -2077,6 +3153,134 @@
     $("anSubtabBar")?.addEventListener("click", (e) => {
       const btn = e.target.closest(".subtab-btn");
       if (btn) switchAnalyticsSub(btn.getAttribute("data-sub"));
+    });
+
+    $("anPeriodModes")?.addEventListener("click", (e) => {
+      const btn = e.target.closest(".period-mode-btn");
+      if (!btn) return;
+      state.anPeriodMode = btn.getAttribute("data-mode") || "week";
+      if (state.anPeriodMode === "day") {
+        fetchDayDetail(state.anAnchorDate);
+      }
+      renderAnalytics();
+    });
+
+    $("anPeriodPrev")?.addEventListener("click", () => {
+      state.anAnchorDate = shiftAnchor(state.anPeriodMode, state.anAnchorDate, -1);
+      state.anSelectedDay = state.anAnchorDate;
+      state.anCalMonth = state.anAnchorDate.slice(0, 7);
+      if (state.anPeriodMode === "day") fetchDayDetail(state.anAnchorDate);
+      renderAnalytics();
+    });
+
+    $("anPeriodNext")?.addEventListener("click", () => {
+      state.anAnchorDate = shiftAnchor(state.anPeriodMode, state.anAnchorDate, 1);
+      state.anSelectedDay = state.anAnchorDate;
+      state.anCalMonth = state.anAnchorDate.slice(0, 7);
+      if (state.anPeriodMode === "day") fetchDayDetail(state.anAnchorDate);
+      renderAnalytics();
+    });
+
+    $("anPeriodToday")?.addEventListener("click", () => {
+      const today = todayUtcStr();
+      state.anAnchorDate = today;
+      state.anSelectedDay = today;
+      state.anCalMonth = today.slice(0, 7);
+      if (state.anPeriodMode === "day") fetchDayDetail(today);
+      renderAnalytics();
+    });
+
+    $("anOpenCalendarBtn")?.addEventListener("click", () => {
+      state.anCalMonth = (state.anSelectedDay || state.anAnchorDate).slice(0, 7);
+      switchAnalyticsSub("anSubCalendar");
+      renderAnalytics();
+    });
+
+    $("anDailyChart")?.addEventListener("click", (e) => {
+      const col = e.target.closest(".chart-col-clickable");
+      if (!col) return;
+      const monthAttr = col.getAttribute("data-month");
+      if (monthAttr) {
+        state.anPeriodMode = "month";
+        state.anAnchorDate = `${monthAttr}-01`;
+        state.anSelectedDay = `${monthAttr}-01`;
+        state.anCalMonth = monthAttr;
+        renderAnalytics();
+        return;
+      }
+      const dayAttr = col.getAttribute("data-day");
+      if (!dayAttr) return;
+      state.anSelectedDay = dayAttr;
+      state.anCalMonth = dayAttr.slice(0, 7);
+      if (state.anPeriodMode === "day") {
+        state.anAnchorDate = dayAttr;
+        fetchDayDetail(dayAttr);
+        renderAnalytics();
+      } else {
+        switchAnalyticsSub("anSubCalendar");
+        renderAnalytics();
+      }
+    });
+
+    $("anCalPrevMonth")?.addEventListener("click", () => {
+      state.anCalMonth = addUtcMonths(state.anCalMonth, -1);
+      renderCalendarView();
+    });
+
+    $("anCalNextMonth")?.addEventListener("click", () => {
+      const nextYm = addUtcMonths(state.anCalMonth, 1);
+      if (nextYm <= todayUtcStr().slice(0, 7)) {
+        state.anCalMonth = nextYm;
+        renderCalendarView();
+      }
+    });
+
+    $("anCalTodayBtn")?.addEventListener("click", () => {
+      const today = todayUtcStr();
+      state.anSelectedDay = today;
+      state.anCalMonth = today.slice(0, 7);
+      fetchDayDetail(today);
+      renderCalendarView();
+    });
+
+    $("anCalDatePick")?.addEventListener("change", (e) => {
+      const val = String(e.target.value || "").trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(val)) return;
+      state.anSelectedDay = val;
+      state.anCalMonth = val.slice(0, 7);
+      fetchDayDetail(val);
+      renderCalendarView();
+    });
+
+    $("anCalendarGrid")?.addEventListener("click", (e) => {
+      const cell = e.target.closest(".an-cal-cell[data-day]");
+      if (!cell) return;
+      const dayKey = cell.getAttribute("data-day");
+      if (!dayKey) return;
+      state.anSelectedDay = dayKey;
+      if (dayKey.slice(0, 7) !== state.anCalMonth) {
+        state.anCalMonth = dayKey.slice(0, 7);
+      }
+      fetchDayDetail(dayKey);
+      renderCalendarView();
+    });
+
+    $("anDayToWeekBtn")?.addEventListener("click", () => {
+      state.anPeriodMode = "week";
+      state.anAnchorDate = state.anSelectedDay || todayUtcStr();
+      switchAnalyticsSub("anSubExec");
+      renderAnalytics();
+    });
+
+    $("anDayToMonthBtn")?.addEventListener("click", () => {
+      state.anPeriodMode = "month";
+      state.anAnchorDate = state.anSelectedDay || todayUtcStr();
+      switchAnalyticsSub("anSubExec");
+      renderAnalytics();
+    });
+
+    $("anDayExportBtn")?.addEventListener("click", () => {
+      exportSelectedDayJson(state.anSelectedDay || todayUtcStr());
     });
 
     document.querySelectorAll(".filter-player-btn").forEach((btn) => {

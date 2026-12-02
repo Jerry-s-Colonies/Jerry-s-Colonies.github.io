@@ -159,6 +159,26 @@
               <button type="button" class="oreui-btn oreui-btn-sm subtab-btn" data-sub="anSubJobs" data-i18n="an.sub.jobs">Metiers & Equilibrage</button>
               <button type="button" class="oreui-btn oreui-btn-sm subtab-btn" data-sub="anSubEco" data-i18n="an.sub.eco">Economie & Tebex</button>
               <button type="button" class="oreui-btn oreui-btn-sm subtab-btn" data-sub="anSubGameplay" data-i18n="an.sub.gameplay">Combat & Churn</button>
+              <button type="button" class="oreui-btn oreui-btn-sm subtab-btn" data-sub="anSubCalendar" data-i18n="an.sub.calendar">Calendrier & Jour</button>
+            </div>
+            <div id="anPeriodBar" class="an-period-bar">
+              <div id="anPeriodModes" class="period-mode-group">
+                <button type="button" class="oreui-btn oreui-btn-sm period-mode-btn" data-mode="day" data-i18n="an.period.day">Jour</button>
+                <button type="button" class="oreui-btn oreui-btn-sm period-mode-btn active" data-mode="week" data-i18n="an.period.week">Semaine</button>
+                <button type="button" class="oreui-btn oreui-btn-sm period-mode-btn" data-mode="month" data-i18n="an.period.month">Mois</button>
+                <button type="button" class="oreui-btn oreui-btn-sm period-mode-btn" data-mode="year" data-i18n="an.period.year">Annee</button>
+                <button type="button" class="oreui-btn oreui-btn-sm period-mode-btn" data-mode="global" data-i18n="an.period.global">Global</button>
+              </div>
+              <div id="anPeriodNav" class="period-nav-group">
+                <button id="anPeriodPrev" type="button" class="oreui-btn oreui-btn-sm" data-i18n-title="an.period.prev_tip" title="Periode precedente">&lt;</button>
+                <span id="anPeriodLabel" class="period-label">--</span>
+                <button id="anPeriodNext" type="button" class="oreui-btn oreui-btn-sm" data-i18n-title="an.period.next_tip" title="Periode suivante">&gt;</button>
+                <button id="anPeriodToday" type="button" class="oreui-btn oreui-btn-sm" data-i18n="an.period.today">Aujourd'hui</button>
+              </div>
+              <div class="period-meta-group">
+                <button id="anOpenCalendarBtn" type="button" class="oreui-btn oreui-btn-info oreui-btn-sm" data-i18n="an.period.open_cal">Calendrier</button>
+                <span id="anHistoryBadge" class="tag-badge tag-info">--</span>
+              </div>
             </div>
           </div>
 
@@ -167,8 +187,8 @@
             <div class="kpi-grid">
               <div class="oreui-panel kpi-card">
                 <div class="kpi-head">
-                  <span data-i18n="an.kpi.wau">Visiteurs hebdomadaires (7j)</span>
-                  <span class="kpi-tip" data-i18n-title="an.kpi.wau_tip" title="Joueurs uniques actifs sur les 7 derniers jours">i</span>
+                  <span id="anKpiTitle1" data-i18n="an.kpi.wau">Visiteurs hebdomadaires (7j)</span>
+                  <span id="anKpiTip1" class="kpi-tip" data-i18n-title="an.kpi.wau_tip" title="Joueurs uniques actifs sur les 7 derniers jours">i</span>
                 </div>
                 <div id="anKpiWau" class="kpi-value">0</div>
                 <div id="anKpiWauDelta" class="kpi-delta flat">--</div>
@@ -177,8 +197,8 @@
 
               <div class="oreui-panel kpi-card">
                 <div class="kpi-head">
-                  <span data-i18n="an.kpi.regulars">Joueurs reguliers (>= 3j/7j)</span>
-                  <span class="kpi-tip" data-i18n-title="an.kpi.regulars_tip" title="Joueurs connectes au moins 3 jours distincts sur 7 jours">i</span>
+                  <span id="anKpiTitle2" data-i18n="an.kpi.regulars">Joueurs reguliers (>= 3j/7j)</span>
+                  <span id="anKpiTip2" class="kpi-tip" data-i18n-title="an.kpi.regulars_tip" title="Joueurs connectes au moins 3 jours distincts sur 7 jours">i</span>
                 </div>
                 <div id="anKpiRegulars" class="kpi-value">0</div>
                 <div id="anKpiRegularsDelta" class="kpi-delta flat">--</div>
@@ -187,8 +207,8 @@
 
               <div class="oreui-panel kpi-card">
                 <div class="kpi-head">
-                  <span data-i18n="an.kpi.new7">Nouveaux joueurs (7j)</span>
-                  <span class="kpi-tip" data-i18n-title="an.kpi.new7_tip" title="Premieres connexions enregistrees sur les 7 derniers jours">i</span>
+                  <span id="anKpiTitle3" data-i18n="an.kpi.new7">Nouveaux joueurs (7j)</span>
+                  <span id="anKpiTip3" class="kpi-tip" data-i18n-title="an.kpi.new7_tip" title="Premieres connexions enregistrees sur les 7 derniers jours">i</span>
                 </div>
                 <div id="anKpiNew7" class="kpi-value">0</div>
                 <div id="anKpiNew7Delta" class="kpi-delta flat">--</div>
@@ -197,8 +217,8 @@
 
               <div class="oreui-panel kpi-card">
                 <div class="kpi-head">
-                  <span data-i18n="an.kpi.retention">Fidelisation nouveaux (J+7)</span>
-                  <span class="kpi-tip" data-i18n-title="an.kpi.retention_tip" title="Part des nouveaux joueurs revenus la semaine suivante">i</span>
+                  <span id="anKpiTitle4" data-i18n="an.kpi.retention">Fidelisation nouveaux (J+7)</span>
+                  <span id="anKpiTip4" class="kpi-tip" data-i18n-title="an.kpi.retention_tip" title="Part des nouveaux joueurs revenus la semaine suivante">i</span>
                 </div>
                 <div id="anKpiRet7" class="kpi-value">--</div>
                 <div id="anKpiRet7Delta" class="kpi-delta flat">--</div>
@@ -207,20 +227,22 @@
 
               <div class="oreui-panel kpi-card">
                 <div class="kpi-head">
-                  <span data-i18n="an.kpi.playtime">Temps de jeu cumule</span>
-                  <span class="kpi-tip" data-i18n-title="an.kpi.playtime_tip" title="Heures totales tracees et duree moyenne par session">i</span>
+                  <span id="anKpiTitle5" data-i18n="an.kpi.playtime">Temps de jeu cumule</span>
+                  <span id="anKpiTip5" class="kpi-tip" data-i18n-title="an.kpi.playtime_tip" title="Heures totales tracees et duree moyenne par session">i</span>
                 </div>
                 <div id="anKpiPlaytime" class="kpi-value">0h</div>
+                <div id="anKpiPlaytimeDelta" class="kpi-delta flat">--</div>
                 <div id="anKpiPlaytimeSub1" class="kpi-sub">--</div>
                 <div id="anKpiPlaytimeSub2" class="kpi-sub">--</div>
               </div>
 
               <div class="oreui-panel kpi-card">
                 <div class="kpi-head">
-                  <span data-i18n="an.kpi.monetization">Monetisation Tebex</span>
-                  <span class="kpi-tip" data-i18n-title="an.kpi.monetization_tip" title="Acheteurs uniques, taux de conversion et Jetons Tebex livres">i</span>
+                  <span id="anKpiTitle6" data-i18n="an.kpi.monetization">Monetisation Tebex</span>
+                  <span id="anKpiTip6" class="kpi-tip" data-i18n-title="an.kpi.monetization_tip" title="Acheteurs uniques, taux de conversion et Jetons Tebex livres">i</span>
                 </div>
                 <div id="anKpiConversion" class="kpi-value">0%</div>
+                <div id="anKpiMonDelta" class="kpi-delta flat">--</div>
                 <div id="anKpiMonSub1" class="kpi-sub">--</div>
                 <div id="anKpiMonSub2" class="kpi-sub">--</div>
               </div>
@@ -229,15 +251,15 @@
             <div class="grid-2">
               <div class="oreui-panel oreui-card">
                 <div class="toolbar">
-                  <h3 style="margin: 0;" data-i18n="an.chart.daily_title">Activite quotidienne (14 jours UTC)</h3>
-                  <span class="tag-badge tag-info" data-i18n="an.chart.daily_legend">DAU / Nouveaux</span>
+                  <h3 id="anDailyChartTitle" style="margin: 0;" data-i18n="an.chart.daily_title">Activite quotidienne (14 jours UTC)</h3>
+                  <span id="anDailyChartLegend" class="tag-badge tag-info" data-i18n="an.chart.daily_legend">DAU / Nouveaux</span>
                 </div>
                 <div id="anDailyChart" class="chart-cols"></div>
               </div>
 
               <div class="oreui-panel oreui-card">
                 <div class="toolbar">
-                  <h3 style="margin: 0;" data-i18n="an.chart.hourly_title">Heures de pointe (24h UTC, moy. 7j)</h3>
+                  <h3 id="anHourlyChartTitle" style="margin: 0;" data-i18n="an.chart.hourly_title">Heures de pointe (24h UTC, moy. 7j)</h3>
                   <span id="anPeakBadge" class="tag-badge tag-warn">--</span>
                 </div>
                 <div id="anHourlyChart" class="chart-cols chart-cols-24"></div>
@@ -413,6 +435,51 @@
                   </thead>
                   <tbody id="anTopPlayersBody"></tbody>
                 </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- SOUS-ONGLET 5: CALENDRIER & JOUR PRECIS -->
+          <div id="anSubCalendar" class="an-subpanel hidden">
+            <div class="an-cal-layout">
+              <div class="oreui-panel oreui-card">
+                <div class="toolbar">
+                  <div class="toolbar-group">
+                    <button id="anCalPrevMonth" type="button" class="oreui-btn oreui-btn-sm">&lt;</button>
+                    <h3 id="anCalMonthTitle" style="margin: 0;">--</h3>
+                    <button id="anCalNextMonth" type="button" class="oreui-btn oreui-btn-sm">&gt;</button>
+                  </div>
+                  <div class="toolbar-group">
+                    <input id="anCalDatePick" type="date" class="ore-input ore-input-sm" />
+                    <button id="anCalTodayBtn" type="button" class="oreui-btn oreui-btn-sm" data-i18n="an.period.today">Aujourd'hui</button>
+                  </div>
+                </div>
+                <div id="anCalWeekdays" class="an-cal-weekdays"></div>
+                <div id="anCalendarGrid" class="an-cal-grid"></div>
+                <div class="an-cal-legend">
+                  <span class="cal-leg-item"><span class="cal-swatch heat-0"></span><span data-i18n="an.cal.legend_none">Aucune donnee</span></span>
+                  <span class="cal-leg-item"><span class="cal-swatch heat-1"></span><span data-i18n="an.cal.legend_low">Faible</span></span>
+                  <span class="cal-leg-item"><span class="cal-swatch heat-2"></span><span data-i18n="an.cal.legend_mid">Moyen</span></span>
+                  <span class="cal-leg-item"><span class="cal-swatch heat-4"></span><span data-i18n="an.cal.legend_high">Fort</span></span>
+                  <span class="cal-leg-item"><span class="cal-dot-full"></span><span data-i18n="an.cal.legend_full">Archive complete</span></span>
+                  <span class="cal-leg-item"><span class="cal-dot-basic"></span><span data-i18n="an.cal.legend_basic">DAU seul</span></span>
+                </div>
+              </div>
+
+              <div id="anDayDetailPanel" class="oreui-panel oreui-card an-day-detail">
+                <div class="toolbar">
+                  <div>
+                    <h3 id="anDayDetailTitle" style="margin: 0;">--</h3>
+                  </div>
+                  <span id="anDayDetailBadge" class="tag-badge">--</span>
+                </div>
+                <div class="toolbar-group" style="margin-bottom: 10px;">
+                  <button id="anDayToWeekBtn" type="button" class="oreui-btn oreui-btn-sm" data-i18n="an.day.to_week">Voir cette semaine</button>
+                  <button id="anDayToMonthBtn" type="button" class="oreui-btn oreui-btn-sm" data-i18n="an.day.to_month">Voir ce mois</button>
+                  <button id="anDayExportBtn" type="button" class="oreui-btn oreui-btn-info oreui-btn-sm" data-i18n="an.day.export_json">Exporter ce jour JSON</button>
+                </div>
+                <div id="anDayDetailSummary" class="eco-metrics-grid"></div>
+                <div id="anDayDetailExtra" style="margin-top: 14px;"></div>
               </div>
             </div>
           </div>
