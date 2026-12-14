@@ -1,0 +1,437 @@
+{
+  "hasHeightmaps": true,
+  "seaLevel": 63,
+  "updatedAt": "2026-12-14T02:55:10.732Z",
+  "zones": [
+    {
+      "id": "spawn",
+      "name": "Spawn",
+      "centerX": 0,
+      "centerZ": 0,
+      "radius": 72,
+      "file": "spawn.f3dv.gz",
+      "quads": 100964,
+      "sizeKb": 290.3
+    },
+    {
+      "id": "nat_mwgxy4v4_kb",
+      "name": "Trimera",
+      "centerX": -9090,
+      "centerZ": -564,
+      "radius": 72,
+      "file": "nat_mwgxy4v4_kb.f3dv.gz",
+      "quads": 27369,
+      "sizeKb": 96.9
+    },
+    {
+      "id": "nat_mwgzut14_j6",
+      "name": "Wakanda",
+      "centerX": -641,
+      "centerZ": 1525,
+      "radius": 72,
+      "file": "nat_mwgzut14_j6.f3dv.gz",
+      "quads": 33309,
+      "sizeKb": 114.6
+    },
+    {
+      "id": "nat_mwgzuvvi_99",
+      "name": "German Empire",
+      "centerX": -3253,
+      "centerZ": -3218,
+      "radius": 72,
+      "file": "nat_mwgzuvvi_99.f3dv.gz",
+      "quads": 45350,
+      "sizeKb": 157.6
+    },
+    {
+      "id": "nat_mwh324ar_bi",
+      "name": "The Knights Templar",
+      "centerX": -1074,
+      "centerZ": -939,
+      "radius": 72,
+      "file": "nat_mwh324ar_bi.f3dv.gz",
+      "quads": 6497,
+      "sizeKb": 24
+    },
+    {
+      "id": "nat_mwh4evcc_g1",
+      "name": "Solaris of Argan",
+      "centerX": 4887,
+      "centerZ": -5473,
+      "radius": 72,
+      "file": "nat_mwh4evcc_g1.f3dv.gz",
+      "quads": 41490,
+      "sizeKb": 143.4
+    },
+    {
+      "id": "nat_mwh5d29p_h",
+      "name": "Yggdrasil",
+      "centerX": 5092,
+      "centerZ": -227,
+      "radius": 72,
+      "file": "nat_mwh5d29p_h.f3dv.gz",
+      "quads": 58612,
+      "sizeKb": 174.2
+    },
+    {
+      "id": "nat_mwhcpna7_2u",
+      "name": "The Aurelian Empire",
+      "centerX": -6735,
+      "centerZ": 1101,
+      "radius": 72,
+      "file": "nat_mwhcpna7_2u.f3dv.gz",
+      "quads": 43532,
+      "sizeKb": 149.9
+    },
+    {
+      "id": "nat_mwhdkbvv_1f",
+      "name": "United Isles of Caldora",
+      "centerX": 9021,
+      "centerZ": -3613,
+      "radius": 72,
+      "file": "nat_mwhdkbvv_1f.f3dv.gz",
+      "quads": 18648,
+      "sizeKb": 67.3
+    },
+    {
+      "id": "nat_mwhyomxa_ng",
+      "name": "The Empire Of Argan",
+      "centerX": 5152,
+      "centerZ": -5556,
+      "radius": 72,
+      "file": "nat_mwhyomxa_ng.f3dv.gz",
+      "quads": 28957,
+      "sizeKb": 97.5
+    },
+    {
+      "id": "nat_mwhztflu_k8",
+      "name": "Empire of Lacerta",
+      "centerX": 5950,
+      "centerZ": 5395,
+      "radius": 72,
+      "file": "nat_mwhztflu_k8.f3dv.gz",
+      "quads": 23441,
+      "sizeKb": 85.9
+    },
+    {
+      "id": "nat_mwjmv327_39",
+      "name": "Haikana",
+      "centerX": 6832,
+      "centerZ": -388,
+      "radius": 72,
+      "file": "nat_mwjmv327_39.f3dv.gz",
+      "quads": 44543,
+      "sizeKb": 157.5
+    },
+    {
+      "id": "nat_mwjul3k5_qf",
+      "name": "The Darkin Enclave",
+      "centerX": -7949,
+      "centerZ": -8999,
+      "radius": 72,
+      "file": "nat_mwjul3k5_qf.f3dv.gz",
+      "quads": 46632,
+      "sizeKb": 160.7
+    },
+    {
+      "id": "nat_mwko6fkv_bi",
+      "name": "THE GILDED PAWS",
+      "centerX": 7147,
+      "centerZ": -1734,
+      "radius": 72,
+      "file": "nat_mwko6fkv_bi.f3dv.gz",
+      "quads": 48866,
+      "sizeKb": 171.1
+    },
+    {
+      "id": "nat_mwkoqrzh_ot",
+      "name": "Valhalla",
+      "centerX": 2662,
+      "centerZ": 10196,
+      "radius": 72,
+      "file": "nat_mwkoqrzh_ot.f3dv.gz",
+      "quads": 48782,
+      "sizeKb": 171.5
+    },
+    {
+      "id": "nat_mwkxcmjc_w",
+      "name": "NORTH ARGAN REPUBLIC",
+      "centerX": 2574,
+      "centerZ": -8070,
+      "radius": 72,
+      "file": "nat_mwkxcmjc_w.f3dv.gz",
+      "quads": 45503,
+      "sizeKb": 157.1
+    },
+    {
+      "id": "nat_mwlhi3bp_rf",
+      "name": "Legion of Weeping Stone",
+      "centerX": -2287,
+      "centerZ": 1124,
+      "radius": 72,
+      "file": "nat_mwlhi3bp_rf.f3dv.gz",
+      "quads": 8115,
+      "sizeKb": 30.9
+    },
+    {
+      "id": "nat_mwlkbvzk_gh",
+      "name": "BrightWater",
+      "centerX": -1838,
+      "centerZ": 2816,
+      "radius": 72,
+      "file": "nat_mwlkbvzk_gh.f3dv.gz",
+      "quads": 54649,
+      "sizeKb": 180.6
+    },
+    {
+      "id": "nat_mwmndjgk_6s",
+      "name": "Brotherhood of Sculk TKT",
+      "centerX": -858,
+      "centerZ": -1614,
+      "radius": 72,
+      "file": "nat_mwmndjgk_6s.f3dv.gz",
+      "quads": 49992,
+      "sizeKb": 171.2
+    },
+    {
+      "id": "nat_mwo4fyip_lz",
+      "name": "Asterria",
+      "centerX": 9115,
+      "centerZ": 6540,
+      "radius": 72,
+      "file": "nat_mwo4fyip_lz.f3dv.gz",
+      "quads": 40527,
+      "sizeKb": 145.1
+    },
+    {
+      "id": "nat_mwoa3nlp_4a",
+      "name": "The Continental",
+      "centerX": -748,
+      "centerZ": 2631,
+      "radius": 72,
+      "file": "nat_mwoa3nlp_4a.f3dv.gz",
+      "quads": 12259,
+      "sizeKb": 44.7
+    },
+    {
+      "id": "nat_mwoly8ls_qb",
+      "name": "The Isle Of Morstone",
+      "centerX": 3678,
+      "centerZ": 9807,
+      "radius": 72,
+      "file": "nat_mwoly8ls_qb.f3dv.gz",
+      "quads": 39330,
+      "sizeKb": 136
+    },
+    {
+      "id": "nat_mwotzv6w_56",
+      "name": "Gran Lorozian Empire",
+      "centerX": -11757,
+      "centerZ": 1768,
+      "radius": 72,
+      "file": "nat_mwotzv6w_56.f3dv.gz",
+      "quads": 37742,
+      "sizeKb": 129.7
+    },
+    {
+      "id": "nat_mwovwh9s_6t",
+      "name": "Nueva Hispania",
+      "centerX": -2455,
+      "centerZ": 7879,
+      "radius": 72,
+      "file": "nat_mwovwh9s_6t.f3dv.gz",
+      "quads": 29638,
+      "sizeKb": 101.7
+    },
+    {
+      "id": "nat_mwovwqh3_68",
+      "name": "Felron Imperium",
+      "centerX": -5251,
+      "centerZ": 4843,
+      "radius": 72,
+      "file": "nat_mwovwqh3_68.f3dv.gz",
+      "quads": 29556,
+      "sizeKb": 101.1
+    },
+    {
+      "id": "nat_mwpacgg2_rj",
+      "name": "Garden Eden",
+      "centerX": -569,
+      "centerZ": -753,
+      "radius": 72,
+      "file": "nat_mwpacgg2_rj.f3dv.gz",
+      "quads": 34792,
+      "sizeKb": 127.9
+    },
+    {
+      "id": "nat_mwpc1nde_r1",
+      "name": "Minecratia Empire",
+      "centerX": -288,
+      "centerZ": -175,
+      "radius": 72,
+      "file": "nat_mwpc1nde_r1.f3dv.gz",
+      "quads": 83934,
+      "sizeKb": 277
+    },
+    {
+      "id": "nat_mwpel7ks_g1",
+      "name": "czech empire",
+      "centerX": 3465,
+      "centerZ": 6625,
+      "radius": 72,
+      "file": "nat_mwpel7ks_g1.f3dv.gz",
+      "quads": 61375,
+      "sizeKb": 218.4
+    },
+    {
+      "id": "nat_mwsx1eyr_gi",
+      "name": "Estados Unidos de Vulpes",
+      "centerX": -1519,
+      "centerZ": 1707,
+      "radius": 72,
+      "file": "nat_mwsx1eyr_gi.f3dv.gz",
+      "quads": 60153,
+      "sizeKb": 208.4
+    },
+    {
+      "id": "nat_mwtti443_lr",
+      "name": "Demon Slayer Corps",
+      "centerX": -9440,
+      "centerZ": -387,
+      "radius": 72,
+      "file": "nat_mwtti443_lr.f3dv.gz",
+      "quads": 38857,
+      "sizeKb": 131.6
+    },
+    {
+      "id": "nat_mwtwyqs4_ec",
+      "name": "The Phelegathon Empire",
+      "centerX": -11361,
+      "centerZ": 275,
+      "radius": 72,
+      "file": "nat_mwtwyqs4_ec.f3dv.gz",
+      "quads": 69914,
+      "sizeKb": 250.1
+    },
+    {
+      "id": "nat_mwu0i5ik_o9",
+      "name": "The Imperial Empire",
+      "centerX": 5406,
+      "centerZ": 7285,
+      "radius": 72,
+      "file": "nat_mwu0i5ik_o9.f3dv.gz",
+      "quads": 16328,
+      "sizeKb": 58.6
+    },
+    {
+      "id": "nat_mwvptk89_ae",
+      "name": "Republiek Markhett",
+      "centerX": -5921,
+      "centerZ": -89,
+      "radius": 72,
+      "file": "nat_mwvptk89_ae.f3dv.gz",
+      "quads": 20040,
+      "sizeKb": 69.1
+    },
+    {
+      "id": "nat_mww7eufw_ks",
+      "name": "Stray Empire",
+      "centerX": 2716,
+      "centerZ": -11268,
+      "radius": 72,
+      "file": "nat_mww7eufw_ks.f3dv.gz",
+      "quads": 65722,
+      "sizeKb": 229.5
+    },
+    {
+      "id": "nat_mwyrfef5_e5",
+      "name": "Othravian Empire",
+      "centerX": -9591,
+      "centerZ": 5453,
+      "radius": 72,
+      "file": "nat_mwyrfef5_e5.f3dv.gz",
+      "quads": 25846,
+      "sizeKb": 93.5
+    },
+    {
+      "id": "nat_mx106cuq_2s",
+      "name": "the Elban kingdom(argan)",
+      "centerX": 6292,
+      "centerZ": -8931,
+      "radius": 72,
+      "file": "nat_mx106cuq_2s.f3dv.gz",
+      "quads": 63051,
+      "sizeKb": 218.5
+    },
+    {
+      "id": "nat_mx925fql_jl",
+      "name": "Duchy of Landor",
+      "centerX": 4991,
+      "centerZ": 7083,
+      "radius": 72,
+      "file": "nat_mx925fql_jl.f3dv.gz",
+      "quads": 54597,
+      "sizeKb": 185
+    },
+    {
+      "id": "nat_mx9s8sp9_kq",
+      "name": "Dravarius",
+      "centerX": -5538,
+      "centerZ": 9068,
+      "radius": 72,
+      "file": "nat_mx9s8sp9_kq.f3dv.gz",
+      "quads": 6898,
+      "sizeKb": 25.4
+    },
+    {
+      "id": "nat_mxaohpfy_jh",
+      "name": "Reino Caguinho",
+      "centerX": -4773,
+      "centerZ": -4471,
+      "radius": 72,
+      "file": "nat_mxaohpfy_jh.f3dv.gz",
+      "quads": 48545,
+      "sizeKb": 176.8
+    },
+    {
+      "id": "nat_mxcf5l1z_6e",
+      "name": "Sunfall Forge",
+      "centerX": 31,
+      "centerZ": -9423,
+      "radius": 72,
+      "file": "nat_mxcf5l1z_6e.f3dv.gz",
+      "quads": 7803,
+      "sizeKb": 28.1
+    },
+    {
+      "id": "nat_mxeu0jw3_fr",
+      "name": "United Land of Armaldia",
+      "centerX": 4937,
+      "centerZ": 11390,
+      "radius": 72,
+      "file": "nat_mxeu0jw3_fr.f3dv.gz",
+      "quads": 32810,
+      "sizeKb": 113.2
+    },
+    {
+      "id": "nat_mxgxhx7f_ga",
+      "name": "Nietspe",
+      "centerX": 7474,
+      "centerZ": 1839,
+      "radius": 72,
+      "file": "nat_mxgxhx7f_ga.f3dv.gz",
+      "quads": 46716,
+      "sizeKb": 167.7
+    },
+    {
+      "id": "nat_mxkavu07_6j",
+      "name": "True Eclipse",
+      "centerX": -1625,
+      "centerZ": -88,
+      "radius": 72,
+      "file": "nat_mxkavu07_6j.f3dv.gz",
+      "quads": 13909,
+      "sizeKb": 48.6
+    }
+  ]
+}

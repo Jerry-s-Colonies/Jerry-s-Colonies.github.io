@@ -139,7 +139,7 @@
       this.orbitPitch = 0.78;
       this.orbitDist = 360;
 
-      this.reliefScale = 1.1;
+      this.reliefScale = 1.0;
       this.themeKey = "day";
       this.showClaims = true;
       this.showLabels = true;
@@ -224,8 +224,8 @@
 
             <div class="f3d-slider-row">
               <span>Relief 3D</span>
-              <input type="range" id="f3dReliefSlider" min="0" max="2.5" step="0.1" value="1.1">
-              <span id="f3dReliefVal">1.1x</span>
+              <input type="range" id="f3dReliefSlider" min="0" max="2.5" step="0.1" value="1.0">
+              <span id="f3dReliefVal">1.0x</span>
             </div>
 
             <div class="f3d-row">
@@ -281,6 +281,7 @@
         reliefVal.textContent = `${this.reliefScale.toFixed(1)}x`;
         if (this.terrainGroup) this.terrainGroup.scale.y = this.reliefScale;
         if (this.farTerrainGroup) this.farTerrainGroup.scale.y = this.reliefScale;
+        if (this.voxelGroup) this.voxelGroup.scale.y = this.reliefScale;
       });
 
       const themeBtn = overlay.querySelector("#f3dThemeBtn");
@@ -487,9 +488,11 @@
       this.terrainGroup.scale.y = this.reliefScale;
       this.scene.add(this.terrainGroup);
 
-      // Groupe pour les vrais batiments Voxels 3D (format .f3dv.json)
+      // Groupe pour les vrais batiments Voxels 3D (format .f3dv.gz)
       this.voxelGroup = new THREE.Group();
       this.voxelGroup.visible = this.showVoxels;
+      this.voxelGroup.scale.y = this.reliefScale;
+      this.voxelGroup.position.y = 0.25;
       this.scene.add(this.voxelGroup);
 
       this.claimsGroup = new THREE.Group();
@@ -812,9 +815,17 @@
       if (!id || this.voxelZonesLoaded.has(id) || this.voxelZonesPending.has(id)) return;
       this.voxelZonesPending.add(id);
       try {
-        const res = await fetch(`tiles3d/zones/${encodeURIComponent(zoneMeta.file || `${id}.f3dv.json`)}`);
+        const fileName = zoneMeta.file || `${id}.f3dv.gz`;
+        const res = await fetch(`tiles3d/zones/${encodeURIComponent(fileName)}`);
         if (!res.ok) return;
-        const data = await res.json();
+        let data;
+        if (fileName.endsWith(".gz")) {
+          const ds = new DecompressionStream("gzip");
+          const buf = await new Response(res.body.pipeThrough(ds)).arrayBuffer();
+          data = this.parseBinaryF3dv(buf);
+        } else {
+          data = await res.json();
+        }
         const mesh = this.buildVoxelZoneMesh(data);
         if (mesh) {
           this.voxelGroup.add(mesh);
@@ -825,12 +836,33 @@
       }
     }
 
+    parseBinaryF3dv(arrayBuf) {
+      const view = new DataView(arrayBuf);
+      const headerLen = view.getUint32(0, true);
+      const headerBytes = new Uint8Array(arrayBuf, 4, headerLen);
+      const header = JSON.parse(new TextDecoder().decode(headerBytes));
+      const body = new Uint8Array(arrayBuf, 4 + headerLen);
+      const qCount = header.quadCount || Math.floor(body.length / 7);
+      const quads = new Int32Array(qCount * 7);
+      for (let i = 0; i < qCount; i++) {
+        const b = i * 7;
+        quads[b] = body[b];         // dir
+        quads[b + 1] = body[b + 2]; // x
+        quads[b + 2] = body[b + 3]; // y
+        quads[b + 3] = body[b + 4]; // z
+        quads[b + 4] = body[b + 5]; // w
+        quads[b + 5] = body[b + 6]; // h
+        quads[b + 6] = body[b + 1]; // colorIdx
+      }
+      return { ...header, quads };
+    }
+
     /**
      * Reconstruit un BufferGeometry Three.js a partir d'un tableau compact de quads greedy-meshed :
      * data = { origin: [ox, oy, oz], seaLevel: 63, palette: ["#rrggbb", ...], quads: [dir, x, y, z, w, h, colorIdx, ...] }
      */
     buildVoxelZoneMesh(data) {
-      if (!data || !Array.isArray(data.quads) || !Array.isArray(data.palette)) return null;
+      if (!data || !data.quads || !data.quads.length || !Array.isArray(data.palette)) return null;
       const THREE = window.THREE;
       const q = data.quads;
       const count = Math.floor(q.length / 7);
