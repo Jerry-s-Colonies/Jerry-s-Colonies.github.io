@@ -34,6 +34,8 @@
     <script type="text/javascript" src="netherbeam.js"></script>
     <script type="text/javascript" src="claims.js"></script>
     <link rel="stylesheet" type="text/css" href="index.css?v=20261201ui">
+    <link rel="stylesheet" type="text/css" href="map3d.css?v=20261214">
+    <script type="text/javascript" src="map3d.js?v=20261214"></script>
 
 </head>
 
@@ -56,6 +58,9 @@
         const unmined = new Unmined(mapElement, UnminedMapProperties, UnminedRegions);
         new NetherbeamMarker(unmined);
         new NationClaims(unmined);
+        if (window.FrontierMap3D) {
+            new FrontierMap3D(unmined);
+        }
 
 
     </script>

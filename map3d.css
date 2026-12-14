@@ -1,0 +1,387 @@
+/* ==========================================================================
+   THE FRONTIER — Map 3D & Street View Overlay Styles
+   ========================================================================== */
+
+.f3d-mode-bar {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 12000;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(18, 21, 28, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(8px);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.f3d-mode-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #d8dee9;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 7px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.f3d-mode-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.f3d-mode-btn.active {
+  background: linear-gradient(180deg, #2d8cff 0%, #1668d6 100%);
+  color: #ffffff;
+  border-color: rgba(145, 200, 255, 0.55);
+  box-shadow: 0 2px 10px rgba(29, 126, 255, 0.45);
+}
+
+.f3d-mode-btn.sv-active {
+  background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+  color: #111827;
+  border-color: rgba(254, 240, 138, 0.7);
+  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.45);
+}
+
+/* Banniere de placement Pegman sur la carte 2D */
+.f3d-pick-banner {
+  position: fixed;
+  top: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12000;
+  background: rgba(20, 24, 32, 0.94);
+  color: #fef3c7;
+  border: 1px solid #f59e0b;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+.f3d-pick-banner.hidden {
+  display: none;
+}
+
+.f3d-pick-cancel {
+  background: rgba(255, 255, 255, 0.14);
+  border: none;
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.f3d-pick-cancel:hover {
+  background: rgba(239, 68, 68, 0.8);
+}
+
+body.f3d-picking-sv #map {
+  cursor: crosshair !important;
+}
+
+/* Conteneur WebGL 3D plein ecran */
+#f3dOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 11500;
+  background: #0d1524;
+  display: none;
+  overflow: hidden;
+  user-select: none;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+#f3dOverlay.visible {
+  display: block;
+}
+
+#f3dCanvasHost {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+#f3dCanvasHost:active {
+  cursor: grabbing;
+}
+
+/* HUD 3D superpose */
+.f3d-hud-top-left {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 310px;
+  pointer-events: none;
+}
+
+.f3d-card {
+  pointer-events: auto;
+  background: rgba(15, 19, 27, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 9px 11px;
+  color: #e5e7eb;
+  font-size: 12px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+.f3d-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.f3d-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.f3d-badge.sv {
+  background: #f59e0b;
+  color: #111827;
+}
+
+.f3d-coords {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+  color: #93c5fd;
+  font-weight: 700;
+}
+
+.f3d-nation-line {
+  font-size: 12px;
+  color: #fde68a;
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+.f3d-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.f3d-select,
+.f3d-mini-btn {
+  background: rgba(30, 36, 48, 0.95);
+  color: #f3f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+
+.f3d-select {
+  flex: 1;
+  min-width: 0;
+}
+
+.f3d-mini-btn {
+  cursor: pointer;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.f3d-mini-btn:hover {
+  background: rgba(59, 130, 246, 0.35);
+  border-color: rgba(147, 197, 253, 0.6);
+}
+
+.f3d-mini-btn.active {
+  background: #2563eb;
+  border-color: #93c5fd;
+}
+
+.f3d-slider-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: #cbd5e1;
+}
+
+.f3d-slider-row input[type="range"] {
+  flex: 1;
+  accent-color: #3b82f6;
+}
+
+/* Boussole en haut au centre */
+.f3d-compass {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  background: rgba(15, 19, 27, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 5px 14px;
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(8px);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.f3d-compass-arrow {
+  display: inline-block;
+  color: #ef4444;
+  font-size: 14px;
+  transition: transform 0.08s linear;
+}
+
+/* Barre aide & controles en bas */
+.f3d-hud-bottom {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  pointer-events: none;
+  max-width: calc(100% - 24px);
+}
+
+.f3d-hint-pill {
+  pointer-events: auto;
+  background: rgba(15, 19, 27, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  padding: 6px 14px;
+  color: #cbd5e1;
+  font-size: 11px;
+  backdrop-filter: blur(8px);
+}
+
+/* Pad directionnel Street View (pratique souris + mobile) */
+.f3d-sv-pad {
+  position: absolute;
+  right: 14px;
+  bottom: 18px;
+  z-index: 10;
+  display: none;
+  grid-template-columns: repeat(3, 38px);
+  grid-template-rows: repeat(3, 38px);
+  gap: 4px;
+}
+
+.f3d-sv-pad.visible {
+  display: grid;
+}
+
+.f3d-pad-btn {
+  background: rgba(15, 19, 27, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.f3d-pad-btn:active,
+.f3d-pad-btn:hover {
+  background: rgba(245, 158, 11, 0.85);
+  color: #111827;
+}
+
+/* Chargement Three.js */
+.f3d-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: rgba(10, 14, 22, 0.9);
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.f3d-loading.hidden {
+  display: none;
+}
+
+.f3d-spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: f3dSpin 0.8s linear infinite;
+}
+
+@keyframes f3dSpin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 720px) {
+  .f3d-mode-bar {
+    top: auto;
+    bottom: 12px;
+    right: 10px;
+  }
+  .f3d-hud-top-left {
+    max-width: 240px;
+  }
+  .f3d-hud-bottom {
+    display: none;
+  }
+  .f3d-sv-pad {
+    bottom: 62px;
+  }
+}
