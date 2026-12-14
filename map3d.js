@@ -1,6 +1,8 @@
 /* ==========================================================================
-   THE FRONTIER — 3D World Map (Google Maps 3D style) & Street View Engine
-   Loads Three.js lazily on first 3D/Street View activation (0 KB cost in 2D).
+   THE FRONTIER — 3D World Map Engine (Google Maps 3D + Real Voxel Zones)
+   - Loads Three.js lazily on first 3D activation (0 KB cost in 2D)
+   - Supports optional real heightmaps in tiles3d/h/{xd}/{yd}/h.{x}.{z}.png
+   - Supports optional real greedy-meshed voxel zones in tiles3d/zones/
    ========================================================================== */
 (function () {
   "use strict";
@@ -10,10 +12,10 @@
     "https://unpkg.com/three@0.160.0/build/three.min.js",
   ];
 
-  const TILE_SIZE_PX = 256;
-  const DETAIL_GRID_SEGMENTS = 48; // 48x48 vertices per zoom.0 tile
-  const FAR_GRID_SEGMENTS = 24;    // 24x24 vertices per zoom.-2 tile
+  const DETAIL_GRID_SEGMENTS = 48; // 48x48 vertices per zoom.0 tile (256x256 blocks)
+  const FAR_GRID_SEGMENTS = 24;    // 24x24 vertices per zoom.-2 tile (1024x1024 blocks)
   const MAX_CACHED_TILES = 96;
+  const VOXEL_ZONE_LOAD_DIST = 900;
 
   const THEMES = {
     day: {
@@ -63,6 +65,17 @@
     },
   };
 
+  // Normales et sommets pour construire un quad greedy-meshed selon l'axe (0:+Y, 1:-Y, 2:+X, 3:-X, 4:+Z, 5:-Z)
+  const FACE_NORMALS = [
+    [0, 1, 0],
+    [0, -1, 0],
+    [1, 0, 0],
+    [-1, 0, 0],
+    [0, 0, 1],
+    [0, 0, -1],
+  ];
+  const FACE_SHADE = [1.0, 0.52, 0.84, 0.78, 0.9, 0.72];
+
   function loadScriptOnce(urls) {
     if (window.THREE) return Promise.resolve(window.THREE);
     return new Promise((resolve, reject) => {
@@ -92,119 +105,81 @@
   }
 
   /**
-   * Estime une altitude 3D realiste (0..75 blocs) a partir des pixels uNmINeD.
-   * - Ocean/eau -> 0 (plat)
-   * - Plage / sable -> 3..8
-   * - Plaine / herbe -> 8..22
-   * - Foret -> 14..28
-   * - Roche / montagne -> 24..58
-   * - Neige / sommets -> 48..75
-   * + variation locale par luminance/ombrage NW-SE d'uNmINeD.
+   * Estimation de relief fallback depuis les pixels uNmINeD lorsqu'aucune heightmap reelle
+   * (tiles3d/h/...) n'est encore exportee pour cette tuile.
    */
   function estimateHeightFromPixel(r, g, b, a) {
     if (a < 32) return 0;
-    // Eau / riviere / ocean
-    if (b > r + 16 && b >= g - 4 && b > 75 && r < 145) {
-      return 0;
-    }
+    if (b > r + 16 && b >= g - 4 && b > 75 && r < 145) return 0;
     const maxC = Math.max(r, g, b);
     const minC = Math.min(r, g, b);
     const sat = maxC > 0 ? (maxC - minC) / maxC : 0;
     const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
 
-    // Neige / glaciers (tres clair, faible saturation)
-    if (lum > 0.78 && sat < 0.18) {
-      return 44 + (lum - 0.78) * 140;
-    }
-    // Sable / desert / plage (jaune clair chaud)
-    if (r > 175 && g > 155 && b < 145 && sat > 0.16 && sat < 0.45) {
-      return 4 + lum * 10;
-    }
-    // Pierre / montagnes / badlands (gris ou terre cuite)
-    if (sat < 0.14 && lum > 0.25 && lum <= 0.78) {
-      return 22 + lum * 42;
-    }
-    // Forets / jungles (vert fonce) vs plaines (vert moyen/clair)
+    if (lum > 0.78 && sat < 0.18) return 44 + (lum - 0.78) * 140;
+    if (r > 175 && g > 155 && b < 145 && sat > 0.16 && sat < 0.45) return 4 + lum * 10;
+    if (sat < 0.14 && lum > 0.25 && lum <= 0.78) return 22 + lum * 42;
     if (g >= r && g >= b) {
       const lush = (g - Math.max(r, b)) / 255;
-      if (lum < 0.34) {
-        return 14 + lum * 36 + lush * 14;
-      }
-      return 7 + lum * 28 + lush * 8;
+      return lum < 0.34 ? 14 + lum * 36 + lush * 14 : 7 + lum * 28 + lush * 8;
     }
-    // Structures / toits / terres cuites / bois
     return 10 + lum * 26;
   }
 
   class FrontierMap3D {
     constructor(unmined) {
       this.unmined = unmined;
-      this.mode = "2d"; // "2d" | "3d" | "streetview"
-      this.pickingStreetView = false;
+      this.mode = "2d"; // "2d" | "3d"
       this.threeReady = false;
       this.running = false;
 
-      // Etat monde & camera
       this.targetX = Number(window.UnminedMapProperties?.centerX) || 0;
       this.targetZ = Number(window.UnminedMapProperties?.centerZ) || 0;
-      this.orbitYaw = 0.55;      // radians (0 = regarde vers -Z / Nord)
-      this.orbitPitch = 0.78;    // radians (~45 deg)
-      this.orbitDist = 360;      // distance en blocs
+      this.orbitYaw = 0.55;
+      this.orbitPitch = 0.78;
+      this.orbitDist = 360;
 
-      // Etat Street View
-      this.svX = this.targetX;
-      this.svZ = this.targetZ;
-      this.svHeightAboveGround = 16;
-      this.svYaw = 0;
-      this.svPitch = -0.08;
-      this.activePano = null;
-
-      // Options visuelles
-      this.reliefScale = 1.25;
+      this.reliefScale = 1.1;
       this.themeKey = "day";
       this.showClaims = true;
       this.showLabels = true;
+      this.showVoxels = true;
 
-      // Donnees externes
       this.claimsData = null;
-      this.streetViewPoints = [];
+      this.tiles3dMeta = { hasHeightmaps: false, seaLevel: 63, zones: [] };
       this.tileCache = new Map();
       this.tilePending = new Set();
+      this.voxelZonesLoaded = new Map();
+      this.voxelZonesPending = new Set();
       this.lastStreamKey = "";
 
-      // Inputs
       this.keys = new Set();
-      this.padMove = { fwd: 0, strafe: 0 };
-      this.pointer = { active: false, button: 0, lastX: 0, lastY: 0, pinchDist: 0 };
+      this.pointer = { active: false, button: 0, ctrl: false, lastX: 0, lastY: 0 };
       this.clockPrev = 0;
 
-      // References Three.js
       this.scene = null;
       this.camera = null;
       this.renderer = null;
       this.terrainGroup = null;
       this.farTerrainGroup = null;
+      this.voxelGroup = null;
       this.claimsGroup = null;
       this.labelsGroup = null;
       this.cloudsGroup = null;
-      this.panoMesh = null;
       this.ambientLight = null;
       this.sunLight = null;
       this.skyMesh = null;
 
       this.buildUI();
-      this.bind2DMapEvents();
       this.loadExternalData();
     }
 
     buildUI() {
-      // 1. Barre de selection de mode (toujours visible en haut a droite)
       const bar = document.createElement("div");
       bar.className = "f3d-mode-bar";
       bar.innerHTML = `
         <button type="button" class="f3d-mode-btn active" data-mode="2d" title="Carte 2D classique">2D Map</button>
         <button type="button" class="f3d-mode-btn" data-mode="3d" title="Vue 3D interactive (style Google Maps)">3D View</button>
-        <button type="button" class="f3d-mode-btn" data-mode="streetview" title="Mode Street View au sol / 360">Street View</button>
       `;
       document.body.appendChild(bar);
       this.modeBar = bar;
@@ -213,43 +188,10 @@
         const btn = e.target.closest(".f3d-mode-btn");
         if (!btn) return;
         const nextMode = btn.getAttribute("data-mode");
-        if (nextMode === "2d") {
-          this.exitTo2D();
-        } else if (nextMode === "3d") {
-          this.cancelStreetViewPick();
-          this.enter3DMode();
-        } else if (nextMode === "streetview") {
-          if (this.mode === "2d") {
-            this.startStreetViewPick();
-          } else if (this.mode === "3d") {
-            this.enterStreetViewAt(this.targetX, this.targetZ);
-          } else {
-            this.enter3DMode();
-          }
-        }
+        if (nextMode === "2d") this.exitTo2D();
+        else if (nextMode === "3d") this.enter3DMode();
       });
 
-      // 2. Banniere Pegman quand on choisit un point Street View sur la carte 2D
-      const pickBanner = document.createElement("div");
-      pickBanner.className = "f3d-pick-banner hidden";
-      pickBanner.innerHTML = `
-        <span>Cliquez n'importe ou sur la carte pour plonger en Street View</span>
-        <button type="button" class="f3d-pick-cancel" id="f3dDropHereBtn" style="background:#f59e0b;color:#111827;">Ici</button>
-        <button type="button" class="f3d-pick-cancel" id="f3dPickCancelBtn">Annuler</button>
-      `;
-      document.body.appendChild(pickBanner);
-      this.pickBanner = pickBanner;
-
-      pickBanner.querySelector("#f3dPickCancelBtn").addEventListener("click", () => {
-        this.cancelStreetViewPick();
-      });
-      pickBanner.querySelector("#f3dDropHereBtn").addEventListener("click", () => {
-        const c = this.get2DCenterCoords();
-        this.cancelStreetViewPick();
-        this.enterStreetViewAt(c[0], c[1]);
-      });
-
-      // 3. Overlay plein ecran WebGL 3D & HUD
       const overlay = document.createElement("div");
       overlay.id = "f3dOverlay";
       overlay.innerHTML = `
@@ -271,6 +213,7 @@
               <span class="f3d-coords" id="f3dCoords">X: 0 | Z: 0</span>
             </div>
             <div class="f3d-nation-line" id="f3dNationInfo">Terres sauvages</div>
+            <div class="f3d-data-line" id="f3dDataInfo">Relief: Apercu tuiles 2D</div>
 
             <div class="f3d-row">
               <select class="f3d-select" id="f3dNationSelect">
@@ -281,40 +224,23 @@
 
             <div class="f3d-slider-row">
               <span>Relief 3D</span>
-              <input type="range" id="f3dReliefSlider" min="0" max="2.5" step="0.1" value="1.25">
-              <span id="f3dReliefVal">1.3x</span>
-            </div>
-
-            <div class="f3d-slider-row" id="f3dSvAltRow" style="display:none;">
-              <span>Altitude</span>
-              <input type="range" id="f3dSvAltSlider" min="6" max="85" step="1" value="16">
-              <span id="f3dSvAltVal">16m</span>
+              <input type="range" id="f3dReliefSlider" min="0" max="2.5" step="0.1" value="1.1">
+              <span id="f3dReliefVal">1.1x</span>
             </div>
 
             <div class="f3d-row">
               <button type="button" class="f3d-mini-btn" id="f3dThemeBtn">Ciel: Jour</button>
               <button type="button" class="f3d-mini-btn active" id="f3dClaimsBtn">Claims</button>
               <button type="button" class="f3d-mini-btn active" id="f3dLabelsBtn">Noms</button>
+              <button type="button" class="f3d-mini-btn active" id="f3dVoxelsBtn" style="display:none;">Blocs 3D</button>
             </div>
           </div>
         </div>
 
         <div class="f3d-hud-bottom">
-          <div class="f3d-hint-pill" id="f3dHintText">
-            Clic gauche: Deplacer | Clic droit / Ctrl+Glisser: Orbite 360&deg; &amp; Inclinaison | Molette: Zoom | ZQSD/WASD: Voler
+          <div class="f3d-hint-pill">
+            Clic gauche: Deplacer | Clic droit / Ctrl+Glisser: Orbite 360&deg; &amp; Inclinaison | Molette: Zoom | ZQSD/WASD: Voler | Echap: Retour 2D
           </div>
-        </div>
-
-        <div class="f3d-sv-pad" id="f3dSvPad">
-          <div></div>
-          <button type="button" class="f3d-pad-btn" data-dir="fwd" title="Avancer">&#9650;</button>
-          <div></div>
-          <button type="button" class="f3d-pad-btn" data-dir="left" title="Gauche">&#9664;</button>
-          <button type="button" class="f3d-pad-btn" data-dir="back" title="Reculer">&#9660;</button>
-          <button type="button" class="f3d-pad-btn" data-dir="right" title="Droite">&#9654;</button>
-          <div></div>
-          <div></div>
-          <div></div>
         </div>
       `;
       document.body.appendChild(overlay);
@@ -324,18 +250,15 @@
       this.loadingText = overlay.querySelector("#f3dLoadingText");
       this.coordsEl = overlay.querySelector("#f3dCoords");
       this.nationInfoEl = overlay.querySelector("#f3dNationInfo");
+      this.dataInfoEl = overlay.querySelector("#f3dDataInfo");
       this.modeBadgeEl = overlay.querySelector("#f3dModeBadge");
       this.compassArrowEl = overlay.querySelector("#f3dCompassArrow");
       this.compassTextEl = overlay.querySelector("#f3dCompassText");
-      this.hintTextEl = overlay.querySelector("#f3dHintText");
       this.nationSelectEl = overlay.querySelector("#f3dNationSelect");
-      this.svAltRowEl = overlay.querySelector("#f3dSvAltRow");
-      this.svPadEl = overlay.querySelector("#f3dSvPad");
+      this.voxelsBtnEl = overlay.querySelector("#f3dVoxelsBtn");
 
-      // Controles HUD
       overlay.querySelector("#f3dCompass").addEventListener("click", () => {
-        if (this.mode === "3d") this.orbitYaw = 0;
-        else if (this.mode === "streetview") this.svYaw = 0;
+        this.orbitYaw = 0;
       });
 
       overlay.querySelector("#f3dSpawnBtn").addEventListener("click", () => {
@@ -360,13 +283,6 @@
         if (this.farTerrainGroup) this.farTerrainGroup.scale.y = this.reliefScale;
       });
 
-      const altSlider = overlay.querySelector("#f3dSvAltSlider");
-      const altVal = overlay.querySelector("#f3dSvAltVal");
-      altSlider.addEventListener("input", () => {
-        this.svHeightAboveGround = Number(altSlider.value) || 16;
-        altVal.textContent = `${Math.round(this.svHeightAboveGround)}m`;
-      });
-
       const themeBtn = overlay.querySelector("#f3dThemeBtn");
       themeBtn.addEventListener("click", () => {
         const order = ["day", "sunset", "night"];
@@ -389,44 +305,15 @@
         if (this.labelsGroup) this.labelsGroup.visible = this.showLabels;
       });
 
-      // Pad directionnel tactile / souris pour Street View
-      const bindPad = (btn, key, val) => {
-        const down = (ev) => {
-          ev.preventDefault();
-          this.padMove[key] = val;
-        };
-        const up = () => {
-          this.padMove[key] = 0;
-        };
-        btn.addEventListener("pointerdown", down);
-        btn.addEventListener("pointerup", up);
-        btn.addEventListener("pointerleave", up);
-        btn.addEventListener("pointercancel", up);
-      };
-      bindPad(overlay.querySelector('[data-dir="fwd"]'), "fwd", 1);
-      bindPad(overlay.querySelector('[data-dir="back"]'), "fwd", -1);
-      bindPad(overlay.querySelector('[data-dir="left"]'), "strafe", -1);
-      bindPad(overlay.querySelector('[data-dir="right"]'), "strafe", 1);
-    }
-
-    bind2DMapEvents() {
-      if (!this.unmined?.olMap) return;
-      this.unmined.olMap.on("singleclick", (evt) => {
-        if (!this.pickingStreetView) return;
-        const coords = ol.proj.transform(
-          evt.coordinate,
-          this.unmined.viewProjection,
-          this.unmined.dataProjection,
-        );
-        if (coords && Number.isFinite(coords[0]) && Number.isFinite(coords[1])) {
-          this.cancelStreetViewPick();
-          this.enterStreetViewAt(Math.round(coords[0]), Math.round(coords[1]));
-        }
+      this.voxelsBtnEl.addEventListener("click", () => {
+        this.showVoxels = !this.showVoxels;
+        this.voxelsBtnEl.classList.toggle("active", this.showVoxels);
+        if (this.voxelGroup) this.voxelGroup.visible = this.showVoxels;
       });
     }
 
     async loadExternalData() {
-      // Charger claims.json
+      // 1. Charger claims.json
       try {
         const res = await fetch("claims.json?t=" + Math.floor(Date.now() / 60000));
         if (res.ok) {
@@ -439,16 +326,40 @@
         }
       } catch {}
 
-      // Charger streetview/points.json (panoramas 360 optionnels)
+      // 2. Charger tiles3d/meta.json (genere par l'outil PC frontier-3d-exporter)
       try {
-        const res = await fetch("streetview/points.json?t=" + Math.floor(Date.now() / 60000));
+        const res = await fetch("tiles3d/meta.json?t=" + Math.floor(Date.now() / 60000));
         if (res.ok) {
-          const json = await res.json();
-          if (json && Array.isArray(json.points)) {
-            this.streetViewPoints = json.points;
+          const meta = await res.json();
+          if (meta && typeof meta === "object") {
+            this.tiles3dMeta = {
+              hasHeightmaps: Boolean(meta.hasHeightmaps),
+              seaLevel: Number.isFinite(meta.seaLevel) ? meta.seaLevel : 63,
+              zones: Array.isArray(meta.zones) ? meta.zones : [],
+            };
+            this.refreshDataStatusBadge();
+            if (this.tiles3dMeta.zones.length > 0 && this.voxelsBtnEl) {
+              this.voxelsBtnEl.style.display = "inline-block";
+            }
           }
         }
       } catch {}
+    }
+
+    refreshDataStatusBadge() {
+      const zCount = this.tiles3dMeta.zones.length;
+      if (this.tiles3dMeta.hasHeightmaps || zCount > 0) {
+        this.modeBadgeEl.textContent = "3D REEL";
+        this.modeBadgeEl.classList.add("real");
+        const parts = [];
+        if (this.tiles3dMeta.hasHeightmaps) parts.push("Heightmap bloc");
+        if (zCount > 0) parts.push(`${zCount} zone(s) Voxels 3D`);
+        this.dataInfoEl.textContent = parts.join(" + ");
+      } else {
+        this.modeBadgeEl.textContent = "VUE 3D";
+        this.modeBadgeEl.classList.remove("real");
+        this.dataInfoEl.textContent = "Relief: Apercu tuiles 2D";
+      }
     }
 
     populateNationSelector() {
@@ -493,28 +404,8 @@
 
     updateModeButtons() {
       this.modeBar.querySelectorAll(".f3d-mode-btn").forEach((b) => {
-        const m = b.getAttribute("data-mode");
-        b.classList.remove("active", "sv-active");
-        if (m === this.mode) {
-          b.classList.add(m === "streetview" ? "sv-active" : "active");
-        } else if (m === "streetview" && this.pickingStreetView) {
-          b.classList.add("sv-active");
-        }
+        b.classList.toggle("active", b.getAttribute("data-mode") === this.mode);
       });
-    }
-
-    startStreetViewPick() {
-      this.pickingStreetView = true;
-      document.body.classList.add("f3d-picking-sv");
-      this.pickBanner.classList.remove("hidden");
-      this.updateModeButtons();
-    }
-
-    cancelStreetViewPick() {
-      this.pickingStreetView = false;
-      document.body.classList.remove("f3d-picking-sv");
-      this.pickBanner.classList.add("hidden");
-      this.updateModeButtons();
     }
 
     async ensureThreeInitialized() {
@@ -524,7 +415,7 @@
       this.loadingText.textContent = "Chargement du moteur 3D WebGL...";
       try {
         await loadScriptOnce(THREE_CDNS);
-      } catch (err) {
+      } catch {
         this.loadingText.textContent = "Erreur de chargement Three.js (verifiez votre connexion).";
         return false;
       }
@@ -534,7 +425,7 @@
 
       const w = this.canvasHost.clientWidth || window.innerWidth;
       const h = this.canvasHost.clientHeight || window.innerHeight;
-      this.camera = new THREE.PerspectiveCamera(60, w / h, 1, 8000);
+      this.camera = new THREE.PerspectiveCamera(55, w / h, 1, 8000);
 
       this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
       this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -543,7 +434,6 @@
       this.canvasHost.innerHTML = "";
       this.canvasHost.appendChild(this.renderer.domElement);
 
-      // Lumieres
       this.ambientLight = new THREE.AmbientLight(0xcfe2ff, 0.72);
       this.scene.add(this.ambientLight);
 
@@ -551,7 +441,6 @@
       this.sunLight.position.set(500, 720, 350);
       this.scene.add(this.sunLight);
 
-      // Ciel gradient (sphere inversee)
       const skyGeo = new THREE.SphereGeometry(5200, 24, 16);
       const skyMat = new THREE.ShaderMaterial({
         side: THREE.BackSide,
@@ -582,7 +471,6 @@
       this.skyMesh = new THREE.Mesh(skyGeo, skyMat);
       this.scene.add(this.skyMesh);
 
-      // Plan d'ocean infini de secours sous les zones non explorees
       const seaGeo = new THREE.PlaneGeometry(18000, 18000);
       seaGeo.rotateX(-Math.PI / 2);
       const seaMat = new THREE.MeshLambertMaterial({ color: 0x1b3a63 });
@@ -590,7 +478,6 @@
       this.seaMesh.position.y = -2.5;
       this.scene.add(this.seaMesh);
 
-      // Groupes de scene
       this.farTerrainGroup = new THREE.Group();
       this.farTerrainGroup.scale.y = this.reliefScale;
       this.farTerrainGroup.position.y = -1.2;
@@ -600,6 +487,11 @@
       this.terrainGroup.scale.y = this.reliefScale;
       this.scene.add(this.terrainGroup);
 
+      // Groupe pour les vrais batiments Voxels 3D (format .f3dv.json)
+      this.voxelGroup = new THREE.Group();
+      this.voxelGroup.visible = this.showVoxels;
+      this.scene.add(this.voxelGroup);
+
       this.claimsGroup = new THREE.Group();
       this.claimsGroup.visible = this.showClaims;
       this.scene.add(this.claimsGroup);
@@ -608,12 +500,12 @@
       this.labelsGroup.visible = this.showLabels;
       this.scene.add(this.labelsGroup);
 
-      // Nuages cubiques Minecraft
       this.cloudsGroup = new THREE.Group();
       this.buildMinecraftClouds();
       this.scene.add(this.cloudsGroup);
 
       this.applyTheme(this.themeKey);
+      this.refreshDataStatusBadge();
       this.rebuildClaimsAndLabels();
       this.bind3DControls();
 
@@ -671,148 +563,36 @@
         const [cx, cz] = this.get2DCenterCoords();
         this.targetX = cx;
         this.targetZ = cz;
-      } else if (this.mode === "streetview") {
-        this.targetX = this.svX;
-        this.targetZ = this.svZ;
-        this.clearPanoMesh();
       }
-
       const ok = await this.ensureThreeInitialized();
       if (!ok) return;
 
       this.mode = "3d";
-      this.camera.fov = 55;
-      this.camera.updateProjectionMatrix();
       this.overlay.classList.add("visible");
-      this.modeBadgeEl.textContent = "VUE 3D";
-      this.modeBadgeEl.classList.remove("sv");
-      this.svAltRowEl.style.display = "none";
-      this.svPadEl.classList.remove("visible");
-      this.hintTextEl.innerHTML =
-        "Clic gauche: Deplacer | Clic droit / Ctrl+Glisser: Orbite 360&deg; &amp; Inclinaison | Molette: Zoom | ZQSD/WASD: Voler";
       this.updateModeButtons();
       this.onResize();
       this.streamTilesAround(this.targetX, this.targetZ, true);
+      this.streamVoxelZonesAround(this.targetX, this.targetZ);
       this.startLoop();
-    }
-
-    async enterStreetViewAt(x, z) {
-      const ok = await this.ensureThreeInitialized();
-      if (!ok) return;
-
-      this.svX = x;
-      this.svZ = z;
-      this.targetX = x;
-      this.targetZ = z;
-      this.svPitch = -0.06;
-      this.mode = "streetview";
-      this.camera.fov = 75;
-      this.camera.updateProjectionMatrix();
-      this.overlay.classList.add("visible");
-      this.modeBadgeEl.textContent = "STREET VIEW";
-      this.modeBadgeEl.classList.add("sv");
-      this.svAltRowEl.style.display = "flex";
-      this.svPadEl.classList.add("visible");
-      this.hintTextEl.innerHTML =
-        "Glisser: Regarder a 360&deg; | ZQSD / WASD / Fleches / Pad: Marcher &amp; Explorer | Molette: Altitude | Echap: Retour";
-      this.updateModeButtons();
-      this.onResize();
-
-      // Verifier s'il existe un vrai panorama 360 proche (< 80 blocs)
-      const nearPano = this.findNearestPano(x, z, 80);
-      if (nearPano) {
-        this.openPanorama360(nearPano);
-      } else {
-        this.clearPanoMesh();
-        this.streamTilesAround(this.svX, this.svZ, true);
-      }
-      this.startLoop();
-    }
-
-    findNearestPano(x, z, maxDist) {
-      let best = null;
-      let bestD = maxDist;
-      for (const p of this.streetViewPoints) {
-        const d = Math.hypot((p.x || 0) - x, (p.z || 0) - z);
-        if (d <= bestD) {
-          bestD = d;
-          best = p;
-        }
-      }
-      return best;
-    }
-
-    clearPanoMesh() {
-      if (this.panoMesh && this.scene) {
-        this.scene.remove(this.panoMesh);
-        this.panoMesh.geometry?.dispose();
-        if (Array.isArray(this.panoMesh.material)) {
-          this.panoMesh.material.forEach((m) => {
-            m.map?.dispose();
-            m.dispose();
-          });
-        } else {
-          this.panoMesh.material?.map?.dispose();
-          this.panoMesh.material?.dispose();
-        }
-        this.panoMesh = null;
-      }
-      this.activePano = null;
-      if (this.terrainGroup) this.terrainGroup.visible = true;
-      if (this.farTerrainGroup) this.farTerrainGroup.visible = true;
-    }
-
-    openPanorama360(point) {
-      this.clearPanoMesh();
-      const THREE = window.THREE;
-      this.activePano = point;
-      this.terrainGroup.visible = false;
-      this.farTerrainGroup.visible = false;
-
-      if (point.type === "cubemap" && point.faces) {
-        const loader = new THREE.TextureLoader();
-        const order = ["px", "nx", "py", "ny", "pz", "nz"];
-        const mats = order.map((k) => {
-          const tex = loader.load(point.faces[k]);
-          tex.colorSpace = THREE.SRGBColorSpace;
-          return new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide });
-        });
-        this.panoMesh = new THREE.Mesh(new THREE.BoxGeometry(1000, 1000, 1000), mats);
-        this.scene.add(this.panoMesh);
-      } else if (point.image) {
-        const tex = new THREE.TextureLoader().load(point.image);
-        tex.colorSpace = THREE.SRGBColorSpace;
-        const geo = new THREE.SphereGeometry(500, 48, 32);
-        geo.scale(-1, 1, 1);
-        const mat = new THREE.MeshBasicMaterial({ map: tex });
-        this.panoMesh = new THREE.Mesh(geo, mat);
-        this.scene.add(this.panoMesh);
-      }
     }
 
     exitTo2D() {
-      this.cancelStreetViewPick();
-      const x = this.mode === "streetview" ? this.svX : this.targetX;
-      const z = this.mode === "streetview" ? this.svZ : this.targetZ;
       this.mode = "2d";
       this.running = false;
-      this.clearPanoMesh();
       this.overlay.classList.remove("visible");
-      this.sync2DToCoords(x, z);
+      this.sync2DToCoords(this.targetX, this.targetZ);
       this.updateModeButtons();
     }
 
     teleportTo(x, z) {
       this.targetX = x;
       this.targetZ = z;
-      this.svX = x;
-      this.svZ = z;
-      this.clearPanoMesh();
       this.streamTilesAround(x, z, true);
+      this.streamVoxelZonesAround(x, z);
     }
 
     // ------------------------------------------------------------------------
-    // Streaming des tuiles uNmINeD -> Mesh 3D avec Heightmap temps reel
+    // Streaming des tuiles uNmINeD (+ vraie heightmap tiles3d/h si disponible)
     // ------------------------------------------------------------------------
     getTileUrl(tileX, tileZ, worldZoom) {
       if (this.unmined?.regionMap && !this.unmined.regionMap.hasTile(tileX, tileZ, worldZoom)) {
@@ -822,6 +602,12 @@
       const xd = Math.floor(tileX / 10);
       const yd = Math.floor(tileZ / 10);
       return `tiles/zoom.${worldZoom}/${xd}/${yd}/tile.${tileX}.${tileZ}.${fmt}`;
+    }
+
+    getHeightmapUrl(tileX, tileZ) {
+      const xd = Math.floor(tileX / 10);
+      const yd = Math.floor(tileZ / 10);
+      return `tiles3d/h/${xd}/${yd}/h.${tileX}.${tileZ}.png`;
     }
 
     streamTilesAround(cx, cz, force = false) {
@@ -836,7 +622,6 @@
 
       const wanted = new Set();
 
-      // Couche haute resolution (zoom.0 = 256 blocs/tuile, grille 5x5 = 1280x1280 blocs)
       const detailRadius = 2;
       for (let dx = -detailRadius; dx <= detailRadius; dx++) {
         for (let dz = -detailRadius; dz <= detailRadius; dz++) {
@@ -848,7 +633,6 @@
         }
       }
 
-      // Couche horizon large (zoom.-2 = 1024 blocs/tuile, grille 5x5 = 5120x5120 blocs)
       const farRadius = 2;
       for (let dx = -farRadius; dx <= farRadius; dx++) {
         for (let dz = -farRadius; dz <= farRadius; dz++) {
@@ -860,7 +644,6 @@
         }
       }
 
-      // Masquer les tuiles hors zone et purger si cache > MAX_CACHED_TILES
       for (const [key, entry] of this.tileCache.entries()) {
         entry.mesh.visible = wanted.has(key);
         if (wanted.has(key)) entry.lastUsed = Date.now();
@@ -890,21 +673,25 @@
       const img = new Image();
       img.crossOrigin = "anonymous";
       img.onload = () => {
-        this.tilePending.delete(key);
-        if (!this.threeReady) return;
-        const mesh = this.createTerrainTileMesh(img, tx, tz, worldSize, segments, zoom);
-        parentGroup.add(mesh);
-        this.tileCache.set(key, {
-          mesh,
-          parent: parentGroup,
-          heightGrid: mesh.userData.heightGrid,
-          segments,
-          worldMinX: tx * worldSize,
-          worldMinZ: tz * worldSize,
-          worldSize,
-          zoom,
-          lastUsed: Date.now(),
-        });
+        if (zoom === 0 && this.tiles3dMeta.hasHeightmaps) {
+          const hImg = new Image();
+          hImg.crossOrigin = "anonymous";
+          hImg.onload = () => {
+            this.tilePending.delete(key);
+            if (!this.threeReady) return;
+            this.mountTileMesh(key, img, hImg, tx, tz, worldSize, segments, zoom, parentGroup);
+          };
+          hImg.onerror = () => {
+            this.tilePending.delete(key);
+            if (!this.threeReady) return;
+            this.mountTileMesh(key, img, null, tx, tz, worldSize, segments, zoom, parentGroup);
+          };
+          hImg.src = this.getHeightmapUrl(tx, tz);
+        } else {
+          this.tilePending.delete(key);
+          if (!this.threeReady) return;
+          this.mountTileMesh(key, img, null, tx, tz, worldSize, segments, zoom, parentGroup);
+        }
       };
       img.onerror = () => {
         this.tilePending.delete(key);
@@ -912,44 +699,71 @@
       img.src = url;
     }
 
-    createTerrainTileMesh(img, tx, tz, worldSize, segments, zoom) {
+    mountTileMesh(key, colorImg, heightImg, tx, tz, worldSize, segments, zoom, parentGroup) {
+      const mesh = this.createTerrainTileMesh(colorImg, heightImg, tx, tz, worldSize, segments, zoom);
+      parentGroup.add(mesh);
+      this.tileCache.set(key, {
+        mesh,
+        parent: parentGroup,
+        heightGrid: mesh.userData.heightGrid,
+        segments,
+        worldMinX: tx * worldSize,
+        worldMinZ: tz * worldSize,
+        worldSize,
+        zoom,
+        lastUsed: Date.now(),
+      });
+    }
+
+    createTerrainTileMesh(img, heightImg, tx, tz, worldSize, segments, zoom) {
       const THREE = window.THREE;
       const cols = segments + 1;
-
-      // Extraire pixels sur un canvas miniature (cols x cols) pour calculer le relief rapidement
-      const c = document.createElement("canvas");
-      c.width = cols;
-      c.height = cols;
-      const ctx = c.getContext("2d", { willReadFrequently: true });
-      ctx.drawImage(img, 0, 0, cols, cols);
-      const pixels = ctx.getImageData(0, 0, cols, cols).data;
-
-      const rawH = new Float32Array(cols * cols);
-      for (let i = 0; i < cols * cols; i++) {
-        const p = i * 4;
-        rawH[i] = estimateHeightFromPixel(pixels[p], pixels[p + 1], pixels[p + 2], pixels[p + 3]);
-      }
-
-      // Lissage 1 passe (preserve l'eau a 0 tout en adoucissant les cretes)
       const smoothH = new Float32Array(cols * cols);
-      for (let row = 0; row < cols; row++) {
-        for (let col = 0; col < cols; col++) {
-          const idx = row * cols + col;
-          if (rawH[idx] <= 0.1) {
-            smoothH[idx] = 0;
-            continue;
+
+      if (heightImg) {
+        // Vraie heightmap exportee depuis la sauvegarde Bedrock (pixel R = Y + 64)
+        const hc = document.createElement("canvas");
+        hc.width = cols;
+        hc.height = cols;
+        const hctx = hc.getContext("2d", { willReadFrequently: true });
+        hctx.drawImage(heightImg, 0, 0, cols, cols);
+        const hp = hctx.getImageData(0, 0, cols, cols).data;
+        const sea = this.tiles3dMeta.seaLevel || 63;
+        for (let i = 0; i < cols * cols; i++) {
+          const worldY = hp[i * 4] - 64;
+          smoothH[i] = Math.max(0, worldY - sea);
+        }
+      } else {
+        // Fallback estime depuis les couleurs uNmINeD
+        const c = document.createElement("canvas");
+        c.width = cols;
+        c.height = cols;
+        const ctx = c.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, cols, cols);
+        const pixels = ctx.getImageData(0, 0, cols, cols).data;
+        const rawH = new Float32Array(cols * cols);
+        for (let i = 0; i < cols * cols; i++) {
+          const p = i * 4;
+          rawH[i] = estimateHeightFromPixel(pixels[p], pixels[p + 1], pixels[p + 2], pixels[p + 3]);
+        }
+        for (let row = 0; row < cols; row++) {
+          for (let col = 0; col < cols; col++) {
+            const idx = row * cols + col;
+            if (rawH[idx] <= 0.1) {
+              smoothH[idx] = 0;
+              continue;
+            }
+            let sum = rawH[idx] * 2;
+            let w = 2;
+            if (col > 0) { sum += rawH[idx - 1]; w++; }
+            if (col < cols - 1) { sum += rawH[idx + 1]; w++; }
+            if (row > 0) { sum += rawH[idx - cols]; w++; }
+            if (row < cols - 1) { sum += rawH[idx + cols]; w++; }
+            smoothH[idx] = sum / w;
           }
-          let sum = rawH[idx] * 2;
-          let w = 2;
-          if (col > 0) { sum += rawH[idx - 1]; w++; }
-          if (col < cols - 1) { sum += rawH[idx + 1]; w++; }
-          if (row > 0) { sum += rawH[idx - cols]; w++; }
-          if (row < cols - 1) { sum += rawH[idx + cols]; w++; }
-          smoothH[idx] = sum / w;
         }
       }
 
-      // Attenuer les bords d'1px sur la couche lointaine pour limiter les coutures
       const geo = new THREE.PlaneGeometry(worldSize, worldSize, segments, segments);
       geo.rotateX(-Math.PI / 2);
       const pos = geo.attributes.position;
@@ -977,6 +791,157 @@
       mesh.position.set(tx * worldSize + worldSize * 0.5, 0, tz * worldSize + worldSize * 0.5);
       mesh.userData.heightGrid = smoothH;
       return mesh;
+    }
+
+    // ------------------------------------------------------------------------
+    // Streaming des vraies zones Voxels 3D (Greedy-Meshed .f3dv.json)
+    // Format ultra-leger genere par tools/frontier-3d-exporter
+    // ------------------------------------------------------------------------
+    streamVoxelZonesAround(cx, cz) {
+      if (!this.threeReady || !this.tiles3dMeta.zones.length) return;
+      for (const z of this.tiles3dMeta.zones) {
+        const dist = Math.hypot((z.centerX || 0) - cx, (z.centerZ || 0) - cz);
+        if (dist <= VOXEL_ZONE_LOAD_DIST) {
+          this.ensureVoxelZoneLoaded(z);
+        }
+      }
+    }
+
+    async ensureVoxelZoneLoaded(zoneMeta) {
+      const id = zoneMeta.id;
+      if (!id || this.voxelZonesLoaded.has(id) || this.voxelZonesPending.has(id)) return;
+      this.voxelZonesPending.add(id);
+      try {
+        const res = await fetch(`tiles3d/zones/${encodeURIComponent(zoneMeta.file || `${id}.f3dv.json`)}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const mesh = this.buildVoxelZoneMesh(data);
+        if (mesh) {
+          this.voxelGroup.add(mesh);
+          this.voxelZonesLoaded.set(id, mesh);
+        }
+      } catch {} finally {
+        this.voxelZonesPending.delete(id);
+      }
+    }
+
+    /**
+     * Reconstruit un BufferGeometry Three.js a partir d'un tableau compact de quads greedy-meshed :
+     * data = { origin: [ox, oy, oz], seaLevel: 63, palette: ["#rrggbb", ...], quads: [dir, x, y, z, w, h, colorIdx, ...] }
+     */
+    buildVoxelZoneMesh(data) {
+      if (!data || !Array.isArray(data.quads) || !Array.isArray(data.palette)) return null;
+      const THREE = window.THREE;
+      const q = data.quads;
+      const count = Math.floor(q.length / 7);
+      if (count === 0) return null;
+
+      const ox = data.origin?.[0] || 0;
+      const oy = (data.origin?.[1] || 0) - (data.seaLevel ?? this.tiles3dMeta.seaLevel ?? 63);
+      const oz = data.origin?.[2] || 0;
+
+      const positions = new Float32Array(count * 4 * 3);
+      const normals = new Float32Array(count * 4 * 3);
+      const colors = new Float32Array(count * 4 * 3);
+      const indices = new Uint32Array(count * 6);
+
+      const paletteColors = data.palette.map((hex) => new THREE.Color(hex));
+
+      for (let i = 0; i < count; i++) {
+        const base = i * 7;
+        const dir = q[base];
+        const x = q[base + 1] + ox;
+        const y = q[base + 2] + oy;
+        const z = q[base + 3] + oz;
+        const w = q[base + 4];
+        const h = q[base + 5];
+        const col = paletteColors[q[base + 6]] || paletteColors[0];
+        const shade = FACE_SHADE[dir] ?? 1.0;
+        const cr = col.r * shade;
+        const cg = col.g * shade;
+        const cb = col.b * shade;
+        const n = FACE_NORMALS[dir] || FACE_NORMALS[0];
+
+        let v;
+        if (dir === 0) {
+          // +Y (top) : w along X, h along Z
+          v = [
+            [x, y + 1, z],
+            [x, y + 1, z + h],
+            [x + w, y + 1, z + h],
+            [x + w, y + 1, z],
+          ];
+        } else if (dir === 1) {
+          // -Y (bottom)
+          v = [
+            [x, y, z],
+            [x + w, y, z],
+            [x + w, y, z + h],
+            [x, y, z + h],
+          ];
+        } else if (dir === 2) {
+          // +X (east) : w along Z, h along Y
+          v = [
+            [x + 1, y, z],
+            [x + 1, y + h, z],
+            [x + 1, y + h, z + w],
+            [x + 1, y, z + w],
+          ];
+        } else if (dir === 3) {
+          // -X (west)
+          v = [
+            [x, y, z + w],
+            [x, y + h, z + w],
+            [x, y + h, z],
+            [x, y, z],
+          ];
+        } else if (dir === 4) {
+          // +Z (south) : w along X, h along Y
+          v = [
+            [x, y, z + 1],
+            [x + w, y, z + 1],
+            [x + w, y + h, z + 1],
+            [x, y + h, z + 1],
+          ];
+        } else {
+          // -Z (north)
+          v = [
+            [x + w, y, z],
+            [x, y, z],
+            [x, y + h, z],
+            [x + w, y + h, z],
+          ];
+        }
+
+        const vBase = i * 4;
+        for (let k = 0; k < 4; k++) {
+          const pIdx = (vBase + k) * 3;
+          positions[pIdx] = v[k][0];
+          positions[pIdx + 1] = v[k][1];
+          positions[pIdx + 2] = v[k][2];
+          normals[pIdx] = n[0];
+          normals[pIdx + 1] = n[1];
+          normals[pIdx + 2] = n[2];
+          colors[pIdx] = cr;
+          colors[pIdx + 1] = cg;
+          colors[pIdx + 2] = cb;
+        }
+        const iBase = i * 6;
+        indices[iBase] = vBase;
+        indices[iBase + 1] = vBase + 1;
+        indices[iBase + 2] = vBase + 2;
+        indices[iBase + 3] = vBase;
+        indices[iBase + 4] = vBase + 2;
+        indices[iBase + 5] = vBase + 3;
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      geo.setAttribute("normal", new THREE.BufferAttribute(normals, 3));
+      geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+      geo.setIndex(new THREE.BufferAttribute(indices, 1));
+      const mat = new THREE.MeshLambertMaterial({ vertexColors: true });
+      return new THREE.Mesh(geo, mat);
     }
 
     sampleGroundHeight(x, z) {
@@ -1019,7 +984,6 @@
           ? nation.color
           : "#3b82f6";
         const color = new THREE.Color(colHex);
-        // Eclaircir le noir pur pour qu'il soit visible en 3D
         if (color.r + color.g + color.b < 0.15) color.setHex(0x6366f1);
 
         const fillMat = new THREE.MeshBasicMaterial({
@@ -1039,7 +1003,6 @@
           this.claimsGroup.add(quad);
         }
 
-        // Faisceau + Etiquette flottante sur la Capitale
         if (nation.capital && Number.isFinite(nation.capital.x) && Number.isFinite(nation.capital.z)) {
           const capX = nation.capital.x;
           const capZ = nation.capital.z;
@@ -1146,18 +1109,10 @@
         this.pointer.lastX = e.clientX;
         this.pointer.lastY = e.clientY;
 
-        if (this.mode === "streetview") {
-          this.svYaw -= dx * 0.0045;
-          this.svPitch = clamp(this.svPitch - dy * 0.0038, -1.25, 1.15);
-          return;
-        }
-
-        // Mode 3D : clic droit ou Ctrl+glisser = Orbite / Inclinaison
         if (this.pointer.button === 2 || this.pointer.ctrl) {
           this.orbitYaw -= dx * 0.006;
-          this.orbitPitch = clamp(this.orbitPitch + dy * 0.0055, 0.22, 1.48);
+          this.orbitPitch = clamp(this.orbitPitch + dy * 0.0055, 0.2, 1.48);
         } else {
-          // Clic gauche = Pan sur le plan horizontal adapte a l'orientation camera
           const panSpeed = this.orbitDist * 0.0022;
           const sinY = Math.sin(this.orbitYaw);
           const cosY = Math.cos(this.orbitYaw);
@@ -1176,26 +1131,14 @@
         "wheel",
         (e) => {
           e.preventDefault();
-          if (this.mode === "streetview") {
-            this.svHeightAboveGround = clamp(
-              this.svHeightAboveGround + Math.sign(e.deltaY) * 4,
-              6,
-              85,
-            );
-            const s = this.overlay.querySelector("#f3dSvAltSlider");
-            const v = this.overlay.querySelector("#f3dSvAltVal");
-            if (s) s.value = String(Math.round(this.svHeightAboveGround));
-            if (v) v.textContent = `${Math.round(this.svHeightAboveGround)}m`;
-          } else {
-            const factor = e.deltaY > 0 ? 1.14 : 0.88;
-            this.orbitDist = clamp(this.orbitDist * factor, 45, 2200);
-          }
+          const factor = e.deltaY > 0 ? 1.14 : 0.88;
+          this.orbitDist = clamp(this.orbitDist * factor, 35, 2200);
         },
         { passive: false },
       );
 
       window.addEventListener("keydown", (e) => {
-        if (this.mode === "2d") return;
+        if (this.mode !== "3d") return;
         if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement?.tagName)) return;
         if (e.key === "Escape") {
           this.exitTo2D();
@@ -1233,71 +1176,40 @@
     }
 
     updateFrame(dt) {
-      // Deplacement clavier / pad
-      let fwd = this.padMove.fwd;
-      let strafe = this.padMove.strafe;
+      let fwd = 0;
+      let strafe = 0;
       if (this.keys.has("w") || this.keys.has("z") || this.keys.has("arrowup")) fwd += 1;
       if (this.keys.has("s") || this.keys.has("arrowdown")) fwd -= 1;
       if (this.keys.has("d") || this.keys.has("arrowright")) strafe += 1;
       if (this.keys.has("a") || this.keys.has("q") || this.keys.has("arrowleft")) strafe -= 1;
 
-      if (this.mode === "streetview") {
-        if (!this.activePano && (fwd !== 0 || strafe !== 0)) {
-          const speed = (this.keys.has("shift") ? 130 : 52) * dt;
-          const forwardX = -Math.sin(this.svYaw);
-          const forwardZ = -Math.cos(this.svYaw);
-          const rightX = Math.cos(this.svYaw);
-          const rightZ = -Math.sin(this.svYaw);
-          this.svX += (forwardX * fwd + rightX * strafe) * speed;
-          this.svZ += (forwardZ * fwd + rightZ * strafe) * speed;
-        }
-
-        const groundY = this.activePano ? 0 : this.sampleGroundHeight(this.svX, this.svZ);
-        const camY = this.activePano ? 0 : groundY + this.svHeightAboveGround;
-        const camX = this.activePano ? 0 : this.svX;
-        const camZ = this.activePano ? 0 : this.svZ;
-
-        this.camera.position.set(camX, camY, camZ);
-        const lookX = camX - Math.sin(this.svYaw) * Math.cos(this.svPitch) * 100;
-        const lookY = camY + Math.sin(this.svPitch) * 100;
-        const lookZ = camZ - Math.cos(this.svYaw) * Math.cos(this.svPitch) * 100;
-        this.camera.lookAt(lookX, lookY, lookZ);
-
-        if (this.skyMesh) this.skyMesh.position.set(camX, camY, camZ);
-        if (this.seaMesh) this.seaMesh.position.set(camX, -2.5, camZ);
-        if (this.cloudsGroup) this.cloudsGroup.position.set(camX, 0, camZ);
-
-        if (!this.activePano) this.streamTilesAround(this.svX, this.svZ, false);
-        this.updateHudInfo(this.svX, this.svZ, camY, this.svYaw);
-      } else {
-        if (fwd !== 0 || strafe !== 0) {
-          const speed = Math.max(80, this.orbitDist * 0.9) * dt;
-          const forwardX = -Math.sin(this.orbitYaw);
-          const forwardZ = -Math.cos(this.orbitYaw);
-          const rightX = Math.cos(this.orbitYaw);
-          const rightZ = -Math.sin(this.orbitYaw);
-          this.targetX += (forwardX * fwd + rightX * strafe) * speed;
-          this.targetZ += (forwardZ * fwd + rightZ * strafe) * speed;
-        }
-
-        const groundY = this.sampleGroundHeight(this.targetX, this.targetZ);
-        const horiz = Math.cos(this.orbitPitch) * this.orbitDist;
-        const camX = this.targetX + Math.sin(this.orbitYaw) * horiz;
-        const camY = groundY + Math.sin(this.orbitPitch) * this.orbitDist + 12;
-        const camZ = this.targetZ + Math.cos(this.orbitYaw) * horiz;
-
-        this.camera.position.set(camX, camY, camZ);
-        this.camera.lookAt(this.targetX, groundY + 12, this.targetZ);
-
-        if (this.skyMesh) this.skyMesh.position.set(this.targetX, 0, this.targetZ);
-        if (this.seaMesh) this.seaMesh.position.set(this.targetX, -2.5, this.targetZ);
-        if (this.cloudsGroup) this.cloudsGroup.position.set(this.targetX, 0, this.targetZ);
-
-        this.streamTilesAround(this.targetX, this.targetZ, false);
-        this.updateHudInfo(this.targetX, this.targetZ, camY, this.orbitYaw);
+      if (fwd !== 0 || strafe !== 0) {
+        const speed = Math.max(80, this.orbitDist * 0.9) * dt;
+        const forwardX = -Math.sin(this.orbitYaw);
+        const forwardZ = -Math.cos(this.orbitYaw);
+        const rightX = Math.cos(this.orbitYaw);
+        const rightZ = -Math.sin(this.orbitYaw);
+        this.targetX += (forwardX * fwd + rightX * strafe) * speed;
+        this.targetZ += (forwardZ * fwd + rightZ * strafe) * speed;
       }
 
-      // Derive douce des nuages
+      const groundY = this.sampleGroundHeight(this.targetX, this.targetZ);
+      const horiz = Math.cos(this.orbitPitch) * this.orbitDist;
+      const camX = this.targetX + Math.sin(this.orbitYaw) * horiz;
+      const camY = groundY + Math.sin(this.orbitPitch) * this.orbitDist + 12;
+      const camZ = this.targetZ + Math.cos(this.orbitYaw) * horiz;
+
+      this.camera.position.set(camX, camY, camZ);
+      this.camera.lookAt(this.targetX, groundY + 12, this.targetZ);
+
+      if (this.skyMesh) this.skyMesh.position.set(this.targetX, 0, this.targetZ);
+      if (this.seaMesh) this.seaMesh.position.set(this.targetX, -2.5, this.targetZ);
+      if (this.cloudsGroup) this.cloudsGroup.position.set(this.targetX, 0, this.targetZ);
+
+      this.streamTilesAround(this.targetX, this.targetZ, false);
+      this.streamVoxelZonesAround(this.targetX, this.targetZ);
+      this.updateHudInfo(this.targetX, this.targetZ, camY, this.orbitYaw);
+
       if (this.cloudsGroup) {
         for (const cl of this.cloudsGroup.children) {
           cl.position.x += 5 * dt;
@@ -1318,7 +1230,6 @@
       this.compassTextEl.textContent = `${degToCardinal(deg)} ${deg}\u00B0`;
       this.compassArrowEl.style.transform = `rotate(${-deg}deg)`;
 
-      // Mettre a jour le nom de nation seulement toutes les ~250ms
       const now = performance.now();
       if (!this._lastNationCheck || now - this._lastNationCheck > 250) {
         this._lastNationCheck = now;

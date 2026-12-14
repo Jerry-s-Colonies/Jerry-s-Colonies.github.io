@@ -1,5 +1,5 @@
 /* ==========================================================================
-   THE FRONTIER — Map 3D & Street View Overlay Styles
+   THE FRONTIER — Map 3D Overlay Styles (2D / 3D View + Real Voxel Zones)
    ========================================================================== */
 
 .f3d-mode-bar {
@@ -48,57 +48,6 @@
   box-shadow: 0 2px 10px rgba(29, 126, 255, 0.45);
 }
 
-.f3d-mode-btn.sv-active {
-  background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
-  color: #111827;
-  border-color: rgba(254, 240, 138, 0.7);
-  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.45);
-}
-
-/* Banniere de placement Pegman sur la carte 2D */
-.f3d-pick-banner {
-  position: fixed;
-  top: 62px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 12000;
-  background: rgba(20, 24, 32, 0.94);
-  color: #fef3c7;
-  border: 1px solid #f59e0b;
-  border-radius: 999px;
-  padding: 8px 16px;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
-}
-
-.f3d-pick-banner.hidden {
-  display: none;
-}
-
-.f3d-pick-cancel {
-  background: rgba(255, 255, 255, 0.14);
-  border: none;
-  color: #ffffff;
-  border-radius: 999px;
-  padding: 3px 10px;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.f3d-pick-cancel:hover {
-  background: rgba(239, 68, 68, 0.8);
-}
-
-body.f3d-picking-sv #map {
-  cursor: crosshair !important;
-}
-
 /* Conteneur WebGL 3D plein ecran */
 #f3dOverlay {
   position: fixed;
@@ -136,7 +85,7 @@ body.f3d-picking-sv #map {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-width: 310px;
+  max-width: 315px;
   pointer-events: none;
 }
 
@@ -172,9 +121,9 @@ body.f3d-picking-sv #map {
   color: #ffffff;
 }
 
-.f3d-badge.sv {
-  background: #f59e0b;
-  color: #111827;
+.f3d-badge.real {
+  background: #10b981;
+  color: #06281c;
 }
 
 .f3d-coords {
@@ -189,6 +138,12 @@ body.f3d-picking-sv #map {
   color: #fde68a;
   margin-top: 2px;
   font-weight: 600;
+}
+
+.f3d-data-line {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 3px;
 }
 
 .f3d-row {
@@ -274,7 +229,7 @@ body.f3d-picking-sv #map {
   transition: transform 0.08s linear;
 }
 
-/* Barre aide & controles en bas */
+/* Barre aide en bas */
 .f3d-hud-bottom {
   position: absolute;
   bottom: 14px;
@@ -299,41 +254,6 @@ body.f3d-picking-sv #map {
   color: #cbd5e1;
   font-size: 11px;
   backdrop-filter: blur(8px);
-}
-
-/* Pad directionnel Street View (pratique souris + mobile) */
-.f3d-sv-pad {
-  position: absolute;
-  right: 14px;
-  bottom: 18px;
-  z-index: 10;
-  display: none;
-  grid-template-columns: repeat(3, 38px);
-  grid-template-rows: repeat(3, 38px);
-  gap: 4px;
-}
-
-.f3d-sv-pad.visible {
-  display: grid;
-}
-
-.f3d-pad-btn {
-  background: rgba(15, 19, 27, 0.86);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 6px;
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.f3d-pad-btn:active,
-.f3d-pad-btn:hover {
-  background: rgba(245, 158, 11, 0.85);
-  color: #111827;
 }
 
 /* Chargement Three.js */
@@ -380,8 +300,5 @@ body.f3d-picking-sv #map {
   }
   .f3d-hud-bottom {
     display: none;
-  }
-  .f3d-sv-pad {
-    bottom: 62px;
   }
 }

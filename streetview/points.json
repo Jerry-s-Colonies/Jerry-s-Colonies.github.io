@@ -1,5 +1,0 @@
-{
-  "version": 1,
-  "description": "Points Street View 360 pour The Frontier. Ajoutez une image equirectangulaire (type: 'equirectangular', image: 'streetview/panos/mon_lieu.webp') ou un cubemap 6 faces (type: 'cubemap', faces: { px, nx, py, ny, pz, nz }).",
-  "points": []
-}
