@@ -58,7 +58,9 @@
         const unmined = new Unmined(mapElement, UnminedMapProperties, UnminedRegions);
         new NetherbeamMarker(unmined);
         new NationClaims(unmined);
-        if (window.FrontierMap3D) {
+        const __isLocalPreview = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+        const __force3d = new URLSearchParams(location.search).get('3d') === '1';
+        if ((__isLocalPreview || __force3d) && window.FrontierMap3D) {
             new FrontierMap3D(unmined);
         }
 
