@@ -28,12 +28,12 @@
           pipeline: [
             {
               step: "1",
-              title: { en: "Vein Miner I–IV (4–16 Ores)", fr: "Vein Miner I–IV (4–16 Minerais)" },
+              title: { en: "Vein Miner I–IV (3–12 Ores)", fr: "Vein Miner I–IV (3–12 Minerais)" },
               icons: ["../assets/vanilla/diamond_pickaxe.png", "../assets/vanilla/iron_ore.png", "../assets/vanilla/raw_iron.png"],
               badge: { en: "Sneak + Break Ore (26-neighbor BFS)", fr: "Sneak + Casser Minerai (BFS 26 voisins)" },
               desc: {
-                en: "Hold a Pickaxe, sneak, and break any ore (normal + deepslate + Nether Gold/Quartz + Ancient Debris) to chain-break up to <strong>4 / 8 / 12 / 16</strong> connected blocks. Protects your pickaxe at <strong>1 durability remaining</strong> so it never breaks mid-vein!",
-                fr: "Tenez une Pioche en sneak et cassez un minerai (normal, ardoise des abimes, Nether, Debris Antiques) pour briser en chaine jusqu'a <strong>4 / 8 / 12 / 16</strong> blocs relies. Arrete a <strong>1 de durabilite</strong> pour ne jamais casser l'outil !",
+                en: "Hold a Pickaxe, sneak, and break any ore (normal + deepslate + Nether Gold/Quartz + Ancient Debris) to chain-break up to <strong>3 / 6 / 9 / 12</strong> connected blocks. Protects your pickaxe at <strong>1 durability remaining</strong> so it never breaks mid-vein!",
+                fr: "Tenez une Pioche en sneak et cassez un minerai (normal, ardoise des abimes, Nether, Debris Antiques) pour briser en chaine jusqu'a <strong>3 / 6 / 9 / 12</strong> blocs relies. Arrete a <strong>1 de durabilite</strong> pour ne jamais casser l'outil !",
               },
             },
             {
@@ -50,10 +50,10 @@
               step: "3",
               title: { en: "Tunnelier 1x2 & Excavator", fr: "Tunnelier 1x2 & Excavateur" },
               icons: ["../assets/vanilla/iron_pickaxe.png", "../assets/vanilla/iron_shovel.png"],
-              badge: { en: "1 XP Lvl = 10 min Tunnelier", fr: "1 Niv. XP = 10 min Tunnelier" },
+              badge: { en: "2 XP Lvls = 5 min Tunnelier", fr: "2 Niv. XP = 5 min Tunnelier" },
               desc: {
-                en: "Activate <strong>Tunnelier 1x2</strong> from the Skill Menu (<code>1 XP level</code> for <strong>10 minutes</strong>) so every mined block also breaks <code>y-1</code> beneath it. <strong>Excavator</strong> breaks 6 adjacent Dirt/Gravel/Sand/Clay when sneaking with a Shovel.",
-                fr: "Activez <strong>Tunnelier 1x2</strong> depuis le Menu (<code>1 niveau XP</code> pour <strong>10 minutes</strong>) pour casser automatiquement le bloc du dessous (<code>y-1</code>). <strong>Excavateur</strong> casse 6 voisins Terre/Gravier/Sable/Argile en sneak avec une Pelle.",
+                en: "Activate <strong>Tunnelier 1x2</strong> from the Skill Menu (<code>2 XP levels</code> for <strong>5 minutes</strong>) so every mined block also breaks <code>y-1</code> beneath it. <strong>Excavator</strong> breaks 6 adjacent Dirt/Gravel/Sand/Clay when sneaking with a Shovel.",
+                fr: "Activez <strong>Tunnelier 1x2</strong> depuis le Menu (<code>2 niveaux XP</code> pour <strong>5 minutes</strong>) pour casser automatiquement le bloc du dessous (<code>y-1</code>). <strong>Excavateur</strong> casse 6 voisins Terre/Gravier/Sable/Argile en sneak avec une Pelle.",
               },
             },
           ],
@@ -67,7 +67,7 @@
               fr: ["Competence", "Declencheur / Condition", "Effet Exact"],
             },
             rows: [
-              ["<strong>Double Vein I / II / III</strong>", { en: "Mining any ore (respects Silk Touch)", fr: "Minage de minerai (respecte Toucher de Soie)" }, { en: "<code>5% / 10% / 15%</code> chance to drop an extra raw ore / crystal.", fr: "<code>5% / 10% / 15%</code> de chance de loot un minerai brut / gemme en plus." }],
+              ["<strong>Double Vein I / II / III</strong>", { en: "Mining common ores (excludes Diamond, Ancient Debris & Silk Touch)", fr: "Minage de minerais communs (hors Diamant, Debris Antiques & Toucher de Soie)" }, { en: "<code>3% / 6% / 10%</code> chance to drop an extra raw ore / crystal.", fr: "<code>3% / 6% / 10%</code> de chance de loot un minerai brut en plus." }],
               ["<strong>Scavenger I / II / III</strong>", { en: "Breaking Gravel or Sand", fr: "Casser du Gravier ou du Sable" }, { en: "<code>10% / 20% / 30%</code> chance to drop Coal, Iron Nugget, Gold Nugget, Bone, Lapis, Amethyst or Gunpowder.", fr: "<code>10% / 20% / 30%</code> de loot bonus (Charbon, Pepites, Os, Lapis, Amethyste, Poudre a canon)." }],
               ["<strong>Iron Grip I / II</strong> & <strong>Economy</strong>", { en: "Holding a Pickaxe", fr: "Pioche en main" }, { en: "Haste I / Haste II continuously while holding pickaxe + <code>25%</code> durability save chance on Vein/Tunnelier.", fr: "Hate I / Hate II avec pioche en main + <code>25%</code> d'economie de durabilite." }],
               ["<strong>Deepslate & Obsidian Breaker</strong>", { en: "Aiming at Deepslate/Obsidian w/ Pickaxe", fr: "En visant Deepslate/Obsidienne a la Pioche" }, { en: "Dynamic raycast boost: extra Haste on Deepslate & Haste III on Obsidian/Crying Obsidian.", fr: "Boost raycast dynamique : Hate renforcee sur Deepslate et Hate III sur Obsidienne." }],
@@ -184,8 +184,8 @@
               icons: ["../assets/vanilla/milk_bucket.png", "../assets/vanilla/beehive.png", "../assets/vanilla/honey_bottle.png"],
               badge: { en: "Shareable Buff Consumables", fr: "Consommables Partageables" },
               desc: {
-                en: "<strong>Artisan Milk:</strong> Sneak+Click a Cow, Mooshroom or Goat with a Bucket to draw <strong>Artisan Rich Milk</strong> (gives any drinker <strong>Regeneration II 12s + Absorption I 45s</strong>).<br/><strong>Peaceful Beehive:</strong> Sneak+Click a full hive (level >= 5) with Bottles/Shears for <strong>2–3 Royal Jelly Honey</strong> (Speed II 20s + Haste I 30s) or <strong>5–6 Honeycombs</strong> without angering bees!",
-                fr: "<strong>Lait Riche :</strong> Sneak+Clic Seau sur Vache/Champimeuh/Chevre -> <strong>Regeneration II 12s + Absorption I 45s</strong> pour tout buveur.<br/><strong>Ruche Pacifique :</strong> Sneak+Clic Ruche pleine (niveau >= 5) avec Fiole/Cisailles -> <strong>2–3 Miels Royaux</strong> (Vitesse II 20s + Hate I 30s) ou <strong>5–6 Rayons</strong> sans aucune piqure !",
+                en: "<strong>Artisan Milk:</strong> Sneak+Click a Cow, Mooshroom or Goat with a Bucket to draw <strong>Artisan Rich Milk</strong> (gives any drinker <strong>Regeneration I 10s + Absorption I 30s</strong>).<br/><strong>Peaceful Beehive:</strong> Sneak+Click a full hive (level >= 5) with Bottles/Shears for <strong>2–3 Royal Jelly Honey</strong> (Speed II 20s + Haste I 30s) or <strong>5–6 Honeycombs</strong> without angering bees!",
+                fr: "<strong>Lait Riche :</strong> Sneak+Clic Seau sur Vache/Champimeuh/Chevre -> <strong>Regeneration I 10s + Absorption I 30s</strong> pour tout buveur.<br/><strong>Ruche Pacifique :</strong> Sneak+Clic Ruche pleine (niveau >= 5) avec Fiole/Cisailles -> <strong>2–3 Miels Royaux</strong> (Vitesse II 20s + Hate I 30s) ou <strong>5–6 Rayons</strong> sans aucune piqure !",
               },
             },
             {
@@ -284,9 +284,9 @@
               fr: ["Categorie", "20 Aliments Compatibles Fumoir", "Buffs de [1/5] -> [5/5]"],
             },
             rows: [
-              ["<strong>Vitality (<code>v</code>)</strong>", "<code>cooked_beef</code>, <code>cooked_porkchop</code>, <code>cooked_mutton</code>, <code>cooked_chicken</code>, <code>cooked_rabbit</code>, <code>rabbit_stew</code>", { en: "<strong>Regeneration I–II</strong> (<code>6s -> 18s</code>) + <strong>Absorption I–II</strong> (<code>20s -> 60s</code>; Absorption II at [5/5])", fr: "<strong>Regeneration I–II</strong> (<code>6s -> 18s</code>) + <strong>Absorption I–II</strong> (<code>20s -> 60s</code> ; Absorption II au [5/5])" }],
-              ["<strong>Speed / Swiftness (<code>s</code>)</strong>", "<code>bread</code>, <code>baked_potato</code>, <code>pumpkin_pie</code>, <code>apple</code>, <code>golden_carrot</code>, <code>cookie</code>, <code>sweet_berries</code>, <code>glow_berries</code>, <code>melon_slice</code>", { en: "<strong>Speed I–II</strong> (<code>12s -> 36s</code>) + <strong>Instant Saturation</strong> (<code>2s -> 6s</code>) + <strong>Jump Boost I (20s)</strong> at [5/5]", fr: "<strong>Vitesse I–II</strong> (<code>12s -> 36s</code>) + <strong>Saturation</strong> (<code>2s -> 6s</code>) + <strong>Saut Ameliore I (20s)</strong> au [5/5]" }],
-              ["<strong>Work / Haste (<code>w</code>)</strong>", "<code>cooked_salmon</code>, <code>cooked_cod</code>, <code>beetroot_soup</code>, <code>mushroom_stew</code>, <code>dried_kelp</code>", { en: "<strong>Haste I–II</strong> (<code>15s -> 45s</code>) + <strong>Night Vision</strong> (<code>30s</code> at [4/5], <code>60s</code> at [5/5])", fr: "<strong>Hate I–II</strong> (<code>15s -> 45s</code>) + <strong>Vision Nocturne</strong> (<code>30s</code> au [4/5], <code>60s</code> au [5/5])" }],
+              ["<strong>Vitality (<code>v</code>)</strong>", "<code>cooked_beef</code>, <code>cooked_porkchop</code>, <code>cooked_mutton</code>, <code>cooked_chicken</code>, <code>cooked_rabbit</code>, <code>rabbit_stew</code>", { en: "<strong>Regeneration I</strong> (<code>4s -> 12s</code>) + <strong>Absorption I</strong> (<code>15s -> 35s</code>, no refresh while active)", fr: "<strong>Regeneration I</strong> (<code>4s -> 12s</code>) + <strong>Absorption I</strong> (<code>15s -> 35s</code>, sans rafraichissement si actif)" }],
+              ["<strong>Speed / Swiftness (<code>s</code>)</strong>", "<code>bread</code>, <code>baked_potato</code>, <code>pumpkin_pie</code>, <code>apple</code>, <code>golden_carrot</code>, <code>cookie</code>, <code>sweet_berries</code>, <code>glow_berries</code>, <code>melon_slice</code>", { en: "<strong>Speed I</strong> (<code>12s -> 30s</code>; <strong>Speed II 20s</strong> at [5/5]) + <strong>Instant Saturation</strong> + <strong>Jump Boost I (15s)</strong> at [5/5]", fr: "<strong>Vitesse I</strong> (<code>12s -> 30s</code> ; <strong>Vitesse II 20s</strong> au [5/5]) + <strong>Saturation</strong> + <strong>Saut Ameliore I (15s)</strong> au [5/5]" }],
+              ["<strong>Work / Haste (<code>w</code>)</strong>", "<code>cooked_salmon</code>, <code>cooked_cod</code>, <code>beetroot_soup</code>, <code>mushroom_stew</code>, <code>dried_kelp</code>", { en: "<strong>Haste I</strong> (<code>15s -> 33s</code>; <strong>Haste II 39s</strong> at [5/5]) + <strong>Night Vision</strong> (<code>30s</code> at [4/5], <code>60s</code> at [5/5])", fr: "<strong>Hate I</strong> (<code>15s -> 33s</code> ; <strong>Hate II 39s</strong> au [5/5]) + <strong>Vision Nocturne</strong> (<code>30s</code> au [4/5], <code>60s</code> au [5/5])" }],
             ],
           },
           callouts: [
@@ -336,10 +336,10 @@
               step: "1",
               title: { en: "Double Catch I–III + Treasures", fr: "Double Prise I–III & Chasse aux Tresors" },
               icons: ["../assets/vanilla/fishing_rod.png", "../assets/vanilla/heart_of_the_sea.png"],
-              badge: { en: "20 / 40 / 65% + 15 / 35% Treasure", fr: "20 / 40 / 65% + 15 / 35% Tresors" },
+              badge: { en: "20 / 40 / 65% + 20 / 40% Treasure", fr: "20 / 40 / 65% + 20 / 40% Tresors" },
               desc: {
-                en: "Fishing catches roll <strong>20% / 40% / 65%</strong> Double Catch (plus <strong>20% Triple raw fish</strong> at Tier III), <strong>Rod Saver</strong> (45% durability save), <strong>Angler XP</strong> (+12 XP/catch), and <strong>15% / 35%</strong> weighted ocean treasure rolls (up to Nautilus Shells, Conduit items & Heart of the Sea).",
-                fr: "Chaque prise declenche <strong>20% / 40% / 65%</strong> de Double Prise (+<strong>20% Triple poisson</strong> au Tier III), <strong>45%</strong> d'economie de canne, <strong>+12 XP</strong> et <strong>15% / 35%</strong> de tirage dans 12 tresors marins (Coquilles de Nautile, Coeur de la Mer...).",
+                en: "Fishing catches roll <strong>20% / 40% / 65%</strong> Double Catch (plus <strong>20% Triple raw fish</strong> at Tier III), <strong>Rod Saver</strong> (45% durability save), <strong>Angler XP</strong> (+18 XP/catch), and <strong>20% / 40%</strong> weighted ocean treasure rolls (up to Nautilus Shells, Conduit items & Heart of the Sea).",
+                fr: "Chaque prise declenche <strong>20% / 40% / 65%</strong> de Double Prise (+<strong>20% Triple poisson</strong> au Tier III), <strong>45%</strong> d'economie de canne, <strong>+18 XP</strong> et <strong>20% / 40%</strong> de tirage dans 12 tresors marins (Coquilles de Nautile, Coeur de la Mer...).",
               },
             },
             {
@@ -374,7 +374,7 @@
             },
             rows: [
               ["<strong>Deep-Diver Ration</strong> (<code>cod / cooked_cod -> cooked_cod</code>)", "<code>c</code> (Depth)", { en: "Water Breathing & Night Vision: <code>60s -> 240s (4m)</code>", fr: "Respiration Aquatique & Vision Nocturne : <code>60s -> 240s (4 min)</code>" }],
-              ["<strong>Tidal Surge Fillet</strong> (<code>salmon / cooked_salmon -> cooked_salmon</code>)", "<code>s</code> (Surge)", { en: "Speed I–II (<code>30s -> 110s</code>), Regeneration I–II (<code>8s -> 24s</code>, Regen II at [5/5]) + Saturation", fr: "Vitesse I–II (<code>30s -> 110s</code>), Regeneration I–II (<code>8s -> 24s</code>, Regen II au [5/5]) + Saturation" }],
+              ["<strong>Tidal Surge Fillet</strong> (<code>salmon / cooked_salmon -> cooked_salmon</code>)", "<code>s</code> (Surge)", { en: "Speed I (<code>20s -> 50s</code>; <strong>Speed II 30s</strong> at [5/5]), Regeneration I (<code>6s -> 14s</code>) + Saturation", fr: "Vitesse I (<code>20s -> 50s</code> ; <strong>Vitesse II 30s</strong> au [5/5]), Regeneration I (<code>6s -> 14s</code>) + Saturation" }],
               ["<strong>Ocean Guard Delicacy</strong> (<code>tropical_fish / pufferfish / kelp -> dried_kelp</code>)", "<code>t</code> (Guard)", { en: "Conduit Power (<code>30s -> 150s</code>) & Resistance I (<code>30s -> 110s</code>)", fr: "Pouvoir du Conduit (<code>30s -> 150s</code>) & Resistance I (<code>30s -> 110s</code>)" }],
               ["<strong>Trident Mastery I / II</strong> & <strong>Guardian Slayer</strong>", "Combat", { en: "<code>+15% / +30%</code> Trident damage + <code>20% / 40%</code> Trident save; <code>+25%</code> damage & <code>45%</code> bonus Prismarine/XP on Drowned & Guardians.", fr: "<code>+15% / +30%</code> degats Trident + <code>20% / 40%</code> eco durabilite ; <code>+25%</code> degats & <code>45%</code> loots sur Noyes et Gardiens." }],
               ["<strong>Deep Breath, Swift Swim I/II & Sea Ward</strong>", "Aquatic Passives", { en: "Infinite underwater breathing, Speed I/II + Conduit Power in water, clears Mining Fatigue, and halves drowning/magic damage.", fr: "Respiration infinie, Vitesse I/II + Conduit dans l'eau, purge Mining Fatigue et reduit de 50% les degats de noyade/magie." }],
@@ -458,9 +458,9 @@
               fr: ["Systeme / Talisman", "Equipement / Entree", "Valeurs & Plafonds Exacts"],
             },
             rows: [
-              ["<strong>Tracker's Agility Talisman</strong> (<code>v</code>)", "<code>minecraft:rabbit_foot</code> (Right-Click)", { en: "Speed I–II + Jump Boost I for <code>40s -> 120s</code>", fr: "Vitesse I–II + Saut Ameliore I pendant <code>40s -> 120s</code>" }],
-              ["<strong>Fury Hunting Balm</strong> (<code>f</code>)", "<code>blaze_powder</code> / <code>blaze_rod</code> (Right-Click)", { en: "Strength I–II (Str II at [5/5], <code>30s -> 110s</code>) + Fire Res (<code>30s -> 90s</code>)", fr: "Force I–II (Force II au [5/5], <code>30s -> 110s</code>) + Res. Feu (<code>30s -> 90s</code>)" }],
-              ["<strong>Lynx-Eye Ward Elixir</strong> (<code>s</code>)", "<code>minecraft:phantom_membrane</code> (Right-Click)", { en: "Night Vision & Resistance I (<code>45s -> 145s</code>) + Regeneration I (<code>8s -> 24s</code>)", fr: "Vision Nocturne & Resistance I (<code>45s -> 145s</code>) + Regeneration I (<code>8s -> 24s</code>)" }],
+              ["<strong>Tracker's Agility Talisman</strong> (<code>v</code>)", "<code>minecraft:rabbit_foot</code> (Right-Click, 30s CD)", { en: "Speed I–II + Jump Boost I for <code>40s -> 120s</code> (30s global cooldown)", fr: "Vitesse I–II + Saut Ameliore I pendant <code>40s -> 120s</code> (CD global 30s)" }],
+              ["<strong>Fury Hunting Balm</strong> (<code>f</code>)", "<code>blaze_powder</code> / <code>blaze_rod</code> (Right-Click, 30s CD)", { en: "Strength I–II (Str II at [5/5], <code>30s -> 110s</code>) + Fire Res (<code>30s -> 90s</code>)", fr: "Force I–II (Force II au [5/5], <code>30s -> 110s</code>) + Res. Feu (<code>30s -> 90s</code>)" }],
+              ["<strong>Lynx-Eye Ward Elixir</strong> (<code>s</code>)", "<code>minecraft:phantom_membrane</code> (Right-Click, 30s CD)", { en: "Night Vision & Resistance I (<code>45s -> 145s</code>) + Regeneration I (<code>8s -> 24s</code>)", fr: "Vision Nocturne & Resistance I (<code>45s -> 145s</code>) + Regeneration I (<code>8s -> 24s</code>)" }],
               ["<strong>Keen Bow I / II / III</strong>", { en: "Bow, Crossbow, <code>knights:long_bow</code>, <code>saracen_bow</code>, <code>yumi_bow</code>", fr: "Arc, Arbalete, <code>knights:long_bow</code>, <code>saracen_bow</code>, <code>yumi_bow</code>" }, { en: "<code>+15% / +30% / +45%</code> projectile dmg + <strong>20% chance for +35% crit</strong> at Tier III!", fr: "<code>+15% / +30% / +45%</code> degats distance + <strong>20% chance critique +35%</strong> au Tier III !" }],
               ["<strong>Crippling Shot</strong> & <strong>Quiver Saver</strong>", "Bow / Crossbow Shots", { en: "Slowness II + Weakness I (3s, 6s CD) on hit; <code>35%</code> arrow refund + <code>30%</code> bow durability save.", fr: "Lenteur II + Faiblesse I (3s, CD 6s) ; <code>35%</code> remboursement de fleche + <code>30%</code> eco arc." }],
               ["<strong>Monster Slayer I/II</strong> & <strong>Apex Predator</strong>", "All Hostiles / Players", { en: "<code>+15% / +30%</code> vs Hostiles, <code>+8% / +15%</code> PvP; Apex Predator adds <code>+25%</code> vs 15 Elites/Bosses (Warden, Wither, Ravager, Dragon...).", fr: "<code>+15% / +30%</code> vs Monstres, <code>+8% / +15%</code> PvP ; Predateur Alpha ajoute <code>+25%</code> sur 15 Elites/Boss." }],
@@ -493,11 +493,11 @@
             {
               step: "1",
               title: { en: "3D Grindstone War Seals", fr: "Sceaux de Guerre 3D (Meule)" },
-              icons: ["../assets/vanilla/grindstone.png", "../assets/vanilla/gold_ingot.png", "../assets/vanilla/iron_nugget.png"],
-              badge: { en: "Batch: 4 (6 w/ Grand Champion) + Catalyst", fr: "Lot : 4 (6 avec Grand Champion) + Catalyseur" },
+              icons: ["../assets/vanilla/grindstone.png", "../assets/vanilla/gold_ingot.png", "../assets/vanilla/iron_ingot.png"],
+              badge: { en: "Batch: 2 (3 w/ Grand Champion) • 45s CD", fr: "Lot : 2 (3 avec Grand Champion) • CD 45s" },
               desc: {
-                en: "<strong>Sneak + Click</strong> a Grindstone holding <code>gold_ingot</code> (Assault), <code>iron_nugget</code> (Bulwark), or <code>sugar</code> (Charge) +1 Catalyst (<code>iron_ingot</code>, <code>coal</code>, or <code>flint</code>). Validate the <strong>3D Timing Bar (Mode 1)</strong> to create shareable <strong>[1/5]–[5/5] War Seals</strong>!",
-                fr: "<strong>Sneak + Clic</strong> sur une Meule avec <code>lingot d'or</code> (Assaut), <code>pepite de fer</code> (Rempart) ou <code>sucre</code> (Charge) +1 Catalyseur (<code>fer</code>, <code>charbon</code> ou <code>silex</code>). Validez la <strong>Barre 3D</strong> pour creer des <strong>Sceaux [1/5]–[5/5] partageables</strong> !",
+                en: "<strong>Sneak + Click</strong> a Grindstone holding <code>gold_ingot</code> (Assault), <code>iron_ingot</code> (Bulwark), or <code>sugar</code> (Charge) +1 Catalyst (<code>iron_ingot</code>, <code>coal</code>, or <code>flint</code>). Validate the <strong>3D Timing Bar (Mode 1)</strong> to create shareable <strong>[1/5]–[5/5] War Seals</strong> (45s global use cooldown)!",
+                fr: "<strong>Sneak + Clic</strong> sur une Meule avec <code>lingot d'or</code> (Assaut), <code>lingot de fer</code> (Rempart) ou <code>sucre</code> (Charge) +1 Catalyseur (<code>fer</code>, <code>charbon</code> ou <code>silex</code>). Validez la <strong>Barre 3D</strong> pour creer des <strong>Sceaux [1/5]–[5/5] partageables</strong> (CD global 45s) !",
               },
             },
             {
@@ -514,10 +514,10 @@
               step: "3",
               title: { en: "Royal Banner (Team Rally)", fr: "Etendard Royal (Ralliement d'Allies)" },
               icons: ["assets/ui/icon_shield.png", "../assets/vanilla/iron_chestplate.png"],
-              badge: { en: "12-Block Radius • 1 XP Lvl • 5m CD", fr: "Rayon 12 Blocs • 1 Niv. XP • CD 5 min" },
+              badge: { en: "12-Block Radius • 1 XP Lvl • 8m CD", fr: "Rayon 12 Blocs • 1 Niv. XP • CD 8 min" },
               desc: {
-                en: "Trigger from the Skill Menu to buff yourself and nearby allies within 12 blocks with <strong>Strength I (35s)</strong>, <strong>Resistance II (25s)</strong>, <strong>Absorption II (35s)</strong> & <strong>Regeneration I (15s)</strong>!",
-                fr: "Declenchez depuis le Menu pour buffer tous les allies sous 12 blocs : <strong>Force I (35s)</strong>, <strong>Resistance II (25s)</strong>, <strong>Absorption II (35s)</strong> et <strong>Regeneration I (15s)</strong> !",
+                en: "Trigger from the Skill Menu to buff yourself and nearby allies within 12 blocks with <strong>Strength I (20s)</strong>, <strong>Resistance I (15s)</strong>, <strong>Absorption I (20s)</strong> & <strong>Regeneration I (8s)</strong>!",
+                fr: "Declenchez depuis le Menu pour buffer tous les allies sous 12 blocs : <strong>Force I (20s)</strong>, <strong>Resistance I (15s)</strong>, <strong>Absorption I (20s)</strong> et <strong>Regeneration I (8s)</strong> !",
               },
             },
           ],
@@ -527,13 +527,13 @@
               title: { en: "Balanced PvP Cap & Anti-One-Tap Protection (Code-Verified)", fr: "Plafond PvP & Protection Anti-One-Tap (Verifies dans le Code)" },
               items: {
                 en: [
-                  "All offensive Knight multipliers split cleanly between <strong>PvE</strong> and <strong>PvP</strong> (example: Blade Mastery +10/+20% PvE vs +5/+10% PvP; Cavalry +15% PvE vs +6% PvP; Charge +20% PvE vs +8% PvP; Executioner +20% PvE vs +8% PvP; Duelist Crit 18% chance for +30% PvE vs +12% PvP).",
-                  "<strong>Hard PvP Caps:</strong> Total Knight PvP offensive bonus is strictly capped at <strong>+25%</strong> AND <strong>+2.5 bonus damage max per hit</strong>.",
+                  "All offensive Knight multipliers split cleanly between <strong>PvE</strong> and <strong>PvP / Colony Soldiers</strong> (Blade Mastery +6/+12% PvE vs +3/+6% PvP/NPC; Cavalry +10% vs +4%; Charge +12% vs +5%; Executioner <=30% HP +12% vs +5%; Duelist Crit 12% chance for +18% PvE vs +8% PvP/NPC).",
+                  "<strong>Hard PvP / Soldier Caps:</strong> Total Knight offensive bonus vs players & colony NPCs is strictly capped at <strong>+15%</strong> AND <strong>+1.5 bonus damage max per hit</strong>. Global physical damage reduction cap is <strong>35%</strong> (50% on Hunter Shadow Evade proc).",
                   "<strong>Anti-One-Tap Guard:</strong> Knight bonus damage cannot drop a defending player from above <code>50% max HP</code> to lethal in a single strike.",
                 ],
                 fr: [
-                  "Tous les multiplicateurs offensifs separent <strong>PvE</strong> et <strong>PvP</strong> (Escrime +10/+20% PvE vs +5/+10% PvP ; Cavalerie +15% vs +6% ; Charge +20% vs +8% ; Sentence +20% vs +8% ; Botte Duelliste 18% chance de +30% PvE vs +12% PvP).",
-                  "<strong>Plafonds PvP Stricts :</strong> Le bonus PvP total du Chevalier est verrouille a <strong>+25% max</strong> ET <strong>+2,5 degats bonus max par coup</strong>.",
+                  "Tous les multiplicateurs offensifs separent <strong>PvE</strong> et <strong>PvP / Soldats de Colonie</strong> (Escrime +6/+12% PvE vs +3/+6% PvP/PNJ ; Cavalerie +10% vs +4% ; Charge +12% vs +5% ; Sentence <=30% PV +12% vs +5% ; Botte Duelliste 12% chance de +18% PvE vs +8% PvP/PNJ).",
+                  "<strong>Plafonds PvP / PNJ Stricts :</strong> Le bonus offensif total du Chevalier contre joueurs et soldats PNJ est verrouille a <strong>+15% max</strong> ET <strong>+1,5 degats bonus max par coup</strong>. Plafond global de reduction physique : <strong>35%</strong> (50% sur Esquive Furtive).",
                   "<strong>Securite Anti-One-Tap :</strong> Les bonus Chevalier ne peuvent pas tuer d'un seul coup un joueur adverse ayant plus de <code>50% de ses PV max</code>.",
                 ],
               },
@@ -549,12 +549,12 @@
               fr: ["Competence / Sceau", "Condition", "Valeurs Exactes"],
             },
             rows: [
-              ["<strong>Assault War Seal</strong> (<code>a</code>)", "<code>minecraft:gold_ingot</code> (Right-Click)", { en: "Strength I–II (Str II at [5/5]) + Haste I for <code>35s -> 95s</code>", fr: "Force I–II (Force II au [5/5]) + Hate I pendant <code>35s -> 95s</code>" }],
-              ["<strong>Bulwark Defense Seal</strong> (<code>d</code>)", "<code>minecraft:iron_nugget</code> (Right-Click)", { en: "Resistance I–II (Res II at [5/5]) + Absorption I–II for <code>35s -> 95s</code>", fr: "Resistance I–II (Res II au [5/5]) + Absorption I–II pendant <code>35s -> 95s</code>" }],
-              ["<strong>Vanguard Charge Seal</strong> (<code>c</code>)", "<code>minecraft:sugar</code> (Right-Click)", { en: "Speed I–II (<code>40s -> 100s</code>) + Regeneration I (<code>8s -> 24s</code>)", fr: "Vitesse I–II (<code>40s -> 100s</code>) + Regeneration I (<code>8s -> 24s</code>)" }],
-              ["<strong>Shield Wall I / II</strong> & <strong>Juggernaut</strong>", { en: "Wearing <strong>>= 3 Metal Armor pieces</strong> (Iron / Steel / Diamond / Netherite / Epic Knights)", fr: "Porter <strong>>= 3 pieces d'armure metallique</strong> (Fer / Acier / Diamant / Netherite / Epic Knights)" }, { en: "<code>-10% / -18%</code> physical damage taken; Juggernaut adds <strong>Health Boost</strong> + <code>-20%</code> projectile/explosion damage.", fr: "<code>-10% / -18%</code> degats physiques subis ; Mastodonte ajoute <strong>Bonus de Vie</strong> + <code>-20%</code> degats projectiles/explosions." }],
-              ["<strong>Iron Will</strong>, <strong>Riposte</strong> & <strong>Second Wind</strong>", "Melee Tank Passives", { en: "Clears Slowness/Weakness + 25% KB resist; <code>25%</code> chance to reflect 25% dmg + Res I 3s (7s CD); at <code>&lt;=35% HP</code> triggers Regen II 5s + Absorption I 15s (45s CD).", fr: "Purge Lenteur/Faiblesse + 25% anti-recul ; <code>25%</code> de renvoyer 25% des degats + Res I 3s (CD 7s) ; sous <code>35% PV</code> active Regen II 5s + Absorption I 15s (CD 45s)." }],
-              ["<strong>Weapon Care</strong> & <strong>Battle Sight</strong>", "Utility", { en: "<code>30%</code> durability save on melee weapons & metal armor + <code>+10 XP</code> per kill & Tactical Target ActionBar HUD.", fr: "<code>30%</code> eco durabilite sur armes & armure metallique + <code>+10 XP</code> par kill & HUD ActionBar Cible Tactique." }],
+              ["<strong>Assault War Seal</strong> (<code>a</code>)", "<code>minecraft:gold_ingot</code> (Right-Click, 45s CD)", { en: "Strength I (<code>20s -> 40s</code>) + Haste I at [4/5]–[5/5]", fr: "Force I (<code>20s -> 40s</code>) + Hate I aux rangs [4/5]–[5/5]" }],
+              ["<strong>Bulwark Defense Seal</strong> (<code>d</code>)", "<code>minecraft:iron_ingot</code> (Right-Click, 45s CD)", { en: "Resistance I (<code>15s -> 35s</code>) + Absorption I (<code>15s</code> at [3/5]+, no refresh while active)", fr: "Resistance I (<code>15s -> 35s</code>) + Absorption I (<code>15s</code> des [3/5], sans rafraichissement si actif)" }],
+              ["<strong>Vanguard Charge Seal</strong> (<code>c</code>)", "<code>minecraft:sugar</code> (Right-Click, 45s CD)", { en: "Speed I (<code>20s -> 40s</code>; Speed II at [5/5]) + Regeneration I (<code>4s -> 12s</code>)", fr: "Vitesse I (<code>20s -> 40s</code> ; Vitesse II au [5/5]) + Regeneration I (<code>4s -> 12s</code>)" }],
+              ["<strong>Shield Wall I / II</strong> & <strong>Juggernaut</strong>", { en: "Wearing <strong>>= 3 Metal Armor pieces</strong> (4 pieces for Juggernaut)", fr: "Porter <strong>>= 3 pieces d'armure metallique</strong> (4 pieces pour Mastodonte)" }, { en: "<code>-5% / -10%</code> physical damage taken (35% global cap); Juggernaut adds <strong>Health Boost (+4 HP)</strong> + <code>-10%</code> projectile/explosion damage.", fr: "<code>-5% / -10%</code> degats physiques subis (cap global 35%) ; Mastodonte ajoute <strong>Bonus de Vie (+4 PV)</strong> + <code>-10%</code> degats projectiles/explosions." }],
+              ["<strong>Iron Will</strong>, <strong>Riposte</strong> & <strong>Second Wind</strong>", "Melee Tank Passives", { en: "Clears Slowness/Weakness + 15% KB resist; <code>15%</code> chance to reflect 15% dmg (max 3 HP) + Res I 2s (15s CD); at <code>&lt;=25% HP</code> triggers Regen I 4s + Absorption I 10s (90s CD).", fr: "Purge Lenteur/Faiblesse + 15% anti-recul ; <code>15%</code> de renvoyer 15% des degats (max 3 PV) + Res I 2s (CD 15s) ; sous <code>25% PV</code> active Regen I 4s + Absorption I 10s (CD 90s)." }],
+              ["<strong>Weapon Care</strong> & <strong>Battle Sight</strong>", "Utility", { en: "<code>20%</code> durability save on melee weapons & metal armor + <code>+10 XP</code> per kill & Tactical Target ActionBar HUD.", fr: "<code>20%</code> eco durabilite sur armes & armure metallique + <code>+10 XP</code> par kill & HUD ActionBar Cible Tactique." }],
             ],
           },
         },
@@ -603,7 +603,7 @@
               step: "3",
               title: { en: "Emergency Overhaul (Active)", fr: "Revision d'Urgence (Pouvoir Actif)" },
               icons: ["assets/items/engineer_wrench.png", "../assets/vanilla/redstone.png"],
-              badge: { en: "1 XP Lvl • 6m CD • +50% AoE Heal", fr: "1 Niv. XP • CD 6m • +50% Integrite" },
+              badge: { en: "1 XP Lvl • 8m CD • +50% AoE Heal", fr: "1 Niv. XP • CD 8m • +50% Integrite" },
               desc: {
                 en: "Trigger from the Skill Menu to emit <code>ia:engineer_overhaul</code>, instantly restoring <strong>+50% integrity</strong> to nearby aircraft around you.",
                 fr: "Activez depuis le Menu pour restaurer instantanement <strong>+50% d'integrite</strong> sur les aeronefs proches. Voir aussi le <a href=\"../immersive-aircraft/index.html\">Portail Immersive Aircraft</a>.",

@@ -41,13 +41,13 @@ window.JS_GUIDE_MODULES = [
             items: {
               en: [
                 "<strong>1 Active Profession:</strong> Each player commits to one profession at a time (saved compactly in Dynamic Property <code>jobskills_data</code>).",
-                "<strong>Fixed Skill Cost — 10 Vanilla XP Levels:</strong> There is no separate custom job XP bar. Every node costs a flat <code>10 player XP levels</code> (free in Creative).",
+                "<strong>Progressive Tier Cost — 2 / 4 / 6 / 10 / 15 XP Levels + Objective:</strong> Each tree row costs <code>2 / 4 / 6 / 10 / 15 player XP levels</code> (from root to capstone) plus a profession activity objective (free in Creative).",
                 "<strong>2 Personal Toggles (Settings Menu):</strong> <strong>Magnet</strong> (pulls matching profession drops within <code>6.5 blocks</code> every 10 ticks) and <strong>Sneak Skills</strong> (disables Sneak+Use workstation/vein/treecap triggers when building).",
                 "<strong>Reset / Switch Profession:</strong> Available inside Settings. Resets the active profession and all unlocked nodes — <strong>spent XP levels are not refunded</strong>.",
               ],
               fr: [
                 "<strong>1 Metier Actif :</strong> Chaque joueur choisit un seul metier a la fois (sauvegarde compacte dans <code>jobskills_data</code>).",
-                "<strong>Cout Fixe — 10 Niveaux d'XP Vanilla :</strong> Aucune jauge d'XP metier separee. Chaque competence coute exactement <code>10 niveaux d'XP joueur</code> (gratuit en Creatif).",
+                "<strong>Cout Progressif par Palier — 2 / 4 / 6 / 10 / 15 Niveaux XP + Objectif :</strong> Chaque palier coute <code>2 / 4 / 6 / 10 / 15 niveaux d'XP joueur</code> (de la racine au sommet) plus un objectif d'activite metier (gratuit en Creatif).",
                 "<strong>2 Options Personnelles (Parametres) :</strong> <strong>Aimant (Magnet)</strong> (attire les drops du metier sous <code>6.5 blocs</code> toutes les 10 ticks) et <strong>Competences Sneak</strong> (desactive les triggers Sneak+Clic pour construire tranquille).",
                 "<strong>Reinitialisation / Changement :</strong> Disponible dans les Parametres. Efface le metier actif et les talents — <strong>l'XP depensee n'est pas remboursee</strong>.",
               ],
@@ -101,13 +101,14 @@ window.JS_GUIDE_MODULES = [
             fr: ["Metier", "Pouvoir Actif", "Cout / Delai", "Effet Exact"],
           },
           rows: [
-            [{ en: "Miner", fr: "Mineur" }, "<strong>Tunnelier 1x2</strong>", { en: "1 XP lvl / 10 min duration", fr: "1 niv. XP / Duree 10 min" }, { en: "Every mined pickaxe block also breaks the block directly beneath it (y-1).", fr: "Chaque bloc mine a la pioche casse aussi le bloc situe juste en dessous (y-1)." }],
-            [{ en: "Blacksmith", fr: "Forgeron" }, "<strong>Emergency Weld</strong>", { en: "1 XP lvl / 5 min CD", fr: "1 niv. XP / CD 5 min" }, { en: "Repairs +30% max durability across all 4 armor slots + mainhand item.", fr: "Restaure +30% de durabilite max sur les 4 pieces d'armure portees + objet en main." }],
+            [{ en: "Miner", fr: "Mineur" }, "<strong>Tunnelier 1x2</strong>", { en: "2 XP lvls / 5 min duration", fr: "2 niv. XP / Duree 5 min" }, { en: "Every mined pickaxe block also breaks the block directly beneath it (y-1).", fr: "Chaque bloc mine a la pioche casse aussi le bloc situe juste en dessous (y-1)." }],
+            [{ en: "Blacksmith", fr: "Forgeron" }, "<strong>Emergency Weld</strong>", { en: "1 XP lvl / 8 min CD", fr: "1 niv. XP / CD 8 min" }, { en: "Repairs +20% max durability across all 4 armor slots + mainhand item.", fr: "Restaure +20% de durabilite max sur les 4 pieces d'armure portees + objet en main." }],
             [{ en: "Rancher", fr: "Eleveur" }, "<strong>Herd Blessing</strong>", { en: "1 XP lvl / 5 min CD", fr: "1 niv. XP / CD 5 min" }, { en: "16-block radius: heals animals to 100%, grows babies instantly, applies Resistance II & Regen II (2m).", fr: "Rayon 16 blocs : soigne a 100%, fait grandir les bebes, Resistance II et Regen II (2 min)." }],
             [{ en: "Farmer", fr: "Fermier" }, "<strong>Harvest Surge</strong>", { en: "1 XP lvl / 5 min CD", fr: "1 niv. XP / CD 5 min" }, { en: "17x6x17 zone around you: sets all farmland moisture to 7 and advances crops +3 to +5 stages.", fr: "Zone 17x6x17 : hydrate la terre au max (7) et pousse toutes les cultures de +3 a +5 stades." }],
             [{ en: "Fisher", fr: "Pecheur" }, "<strong>Sea Bounty</strong>", { en: "1 XP lvl / 5 min CD", fr: "1 niv. XP / CD 5 min" }, { en: "Conduit Power & Water Breathing (3m), Speed II (2m), plus 3-5 fish & 1-2 treasures (10% Heart of the Sea).", fr: "Conduit & Respiration (3m), Vitesse II (2m), 3-5 poissons et 1-2 tresors (10% Coeur de la Mer)." }],
             [{ en: "Hunter", fr: "Chasseur" }, "<strong>Blood Hunt</strong>", { en: "1 XP lvl / 5 min CD", fr: "1 niv. XP / CD 5 min" }, { en: "Strength II, Speed II, Resistance I (45s), Night Vision (60s) & slows hostiles within 24 blocks.", fr: "Force II, Vitesse II, Resistance I (45s), Vision Nocturne (60s) & ralentit les hostiles sous 24 blocs." }],
-            [{ en: "Knight", fr: "Chevalier" }, "<strong>Royal Banner</strong>", { en: "1 XP lvl / 5 min CD", fr: "1 niv. XP / CD 5 min" }, { en: "Allies within 12 blocks gain Strength I (35s), Resistance II (25s), Absorption II (35s), Regen I (15s).", fr: "Allies sous 12 blocs : Force I (35s), Resistance II (25s), Absorption II (35s), Regen I (15s)." }],
+            [{ en: "Knight", fr: "Chevalier" }, "<strong>Royal Banner</strong>", { en: "1 XP lvl / 8 min CD", fr: "1 niv. XP / CD 8 min" }, { en: "Allies within 12 blocks gain Strength I (20s), Resistance I (15s), Absorption I (20s), Regen I (8s).", fr: "Allies sous 12 blocs : Force I (20s), Resistance I (15s), Absorption I (20s), Regen I (8s)." }],
+            [{ en: "Engineer", fr: "Ingenieur" }, "<strong>Emergency Overhaul</strong>", { en: "1 XP lvl / 8 min CD", fr: "1 niv. XP / CD 8 min" }, { en: "Instantly restores +50% hull integrity to nearby Immersive Aircraft vehicles.", fr: "Restaure instantanement +50% d'integrite aux aeronefs Immersive Aircraft proches." }],
           ],
         },
         callouts: [
@@ -204,8 +205,8 @@ window.JS_GUIDE_MODULES = [
             icons: ["../assets/vanilla/cauldron.png", "../assets/vanilla/netherite_sword.png"],
             badge: { en: "Final Roll • -1 Water Level", fr: "Tirage Final • -1 Niveau d'Eau" },
             desc: {
-              en: "<strong>Sneak + Click</strong> a Water Cauldron (<code>fill_level &gt; 0</code>). Consumes 1 water level and computes <code>Total = round(0.35 * Heat + 0.65 * Strike)</code>. Applies final rating <code>[1/5]–[5/5]</code>, permanent stats & forged tooltip! <code>Artisan Salvage</code> gives <strong>25% chance of +1 rating</strong> (up to cap).",
-              fr: "<strong>Sneak + Clic</strong> sur un Chaudron rempli d'eau (<code>fill_level &gt; 0</code>). Consomme 1 niveau d'eau et calcule <code>Total = round(0.35 * Chauffe + 0.65 * Frappe)</code>. Applique le rang <code>[1/5]–[5/5]</code> et les stats permanentes ! <code>Artisan Salvage</code> offre <strong>25% de chance de +1 rang</strong>.",
+              en: "<strong>Sneak + Click</strong> a Water Cauldron (<code>fill_level &gt; 0</code>). Consumes 1 water level and computes <code>Total = round(0.35 * Heat + 0.65 * Strike)</code>. Applies final rating <code>[1/5]–[5/5]</code>, permanent stats & forged tooltip! <code>Artisan Salvage</code> gives <strong>15% chance of +1 rating</strong> (up to cap).",
+              fr: "<strong>Sneak + Clic</strong> sur un Chaudron rempli d'eau (<code>fill_level &gt; 0</code>). Consomme 1 niveau d'eau et calcule <code>Total = round(0.35 * Chauffe + 0.65 * Frappe)</code>. Applique le rang <code>[1/5]–[5/5]</code> et les stats permanentes ! <code>Artisan Salvage</code> offre <strong>15% de chance de +1 rang</strong>.",
             },
           },
         ],
@@ -219,7 +220,7 @@ window.JS_GUIDE_MODULES = [
             ["<strong style='color:#ffffff'>[2/5] Common / Commun</strong>", "<code>45 – 63</code>", "1 primary stat", { en: "Unlocked with Stage 1 Forging (<code>smith_quench_temper</code>)", fr: "Debloque des Trempe & Forge (<code>smith_quench_temper</code>)" }],
             ["<strong style='color:#7be356'>[3/5] Refined / Raffine</strong>", "<code>64 – 79</code>", "2 stats (Primary + 1)", { en: "Unlockable secondary combat/utility buffs become eligible", fr: "Debloque les bonus secondaires (Force, Agilite, Vitalite...)" }],
             ["<strong style='color:#57c5d8'>[4/5] Superior / Superieur</strong>", "<code>80 – 93</code>", "2 stats (Primary + 1)", { en: "Maximum rating without <code>smith_master_seal</code>", fr: "Rang maximum tant que <code>smith_master_seal</code> n'est pas debloque" }],
-            ["<strong style='color:#ffd978'>[5/5] Masterwork / Chef-d'Oeuvre</strong>", "<code>94 – 100</code>", "<strong>3 stats</strong> (Primary + 2)", { en: "Requires <code>smith_master_seal</code>. Unlocks maximum values & Lifesteal +2 / Fire Res", fr: "Exige <code>smith_master_seal</code>. Valeurs max + Vol de Vie +2 / Res. Feu" }],
+            ["<strong style='color:#ffd978'>[5/5] Masterwork / Chef-d'Oeuvre</strong>", "<code>94 – 100</code>", "<strong>3 stats</strong> (Primary + 2)", { en: "Requires <code>smith_master_seal</code>. Unlocks maximum values, Strength I / Resistance I & Fire Res", fr: "Exige <code>smith_master_seal</code>. Valeurs max, Force I / Resistance I & Res. Feu" }],
           ],
         },
         widget: "forge-simulator",
@@ -237,18 +238,18 @@ window.JS_GUIDE_MODULES = [
             fr: ["Categorie", "Statistique (Palier min)", "[1/5]", "[2/5]", "[3/5]", "[4/5]", "[5/5] Maitre"],
           },
           rows: [
-            [{ en: "<strong>Weapon</strong> (Sword/Mace/Spear/Halberd)", fr: "<strong>Arme</strong> (Epee/Masse/Lance)" }, { en: "<code>Might</code> (Primary, [1/5])", fr: "<code>Puissance</code> (Primaire, [1/5])" }, "+6% Dmg", "+10%", "+14%", "+18%", "<strong>+24% Dmg</strong>"],
-            [{ en: "Weapon", fr: "Arme" }, { en: "<code>Durability Save</code> ([1/5])", fr: "<code>Economie Durabilite</code> ([1/5])" }, "10% save", "18%", "25%", "32%", "<strong>42% save</strong>"],
+            [{ en: "<strong>Weapon</strong> (Sword/Mace/Spear/Halberd)", fr: "<strong>Arme</strong> (Epee/Masse/Lance)" }, { en: "<code>Might</code> (Primary, [1/5])", fr: "<code>Puissance</code> (Primaire, [1/5])" }, "+3% Dmg", "+5%", "+8%", "+11%", "<strong>+14% Dmg</strong>"],
+            [{ en: "Weapon", fr: "Arme" }, { en: "<code>Durability Save</code> ([1/5])", fr: "<code>Economie Durabilite</code> ([1/5])" }, "8% save", "14%", "20%", "26%", "<strong>32% save</strong>"],
             [{ en: "Weapon", fr: "Arme" }, { en: "<code>Quick Blade</code> ([2/5])", fr: "<code>Lame Agile</code> ([2/5])" }, "—", "Speed I", "Speed I", "Speed I", "Speed I"],
-            [{ en: "Weapon", fr: "Arme" }, { en: "<code>Battle Fury</code> ([3/5])", fr: "<code>Fureur au Combat</code> ([3/5])" }, "—", "—", "Strength I", "Strength I", "<strong>Strength II</strong>"],
-            [{ en: "Weapon", fr: "Arme" }, { en: "<code>Vampiric Lifesteal</code> ([4/5])", fr: "<code>Vol de Vie</code> ([4/5])" }, "—", "—", "—", "+1 HP/kill", "<strong>+2 HP/kill</strong>"],
-            [{ en: "<strong>Axe / Poleaxe / Battleaxe</strong>", fr: "<strong>Hache / Bardiche / Poleaxe</strong>" }, { en: "<code>Might</code> (Primary [1/5]) / <code>Haste</code> ([1/5])", fr: "<code>Puissance</code> ([1/5]) / <code>Hate</code> ([1/5])" }, "+6% / Haste I", "+10% / Haste I", "+14% / Haste I", "+18% / <strong>Haste II</strong>", "<strong>+24% / Haste II</strong>"],
-            [{ en: "<strong>Heavy Armor</strong> (Helmet / Chest)", fr: "<strong>Armure Lourde</strong> (Casque / Plastron)" }, { en: "<code>Armor Defense</code> (Primary, [1/5])", fr: "<code>Blindage</code> (Primaire, [1/5])" }, "-3% Dmg", "-5%", "-7%", "-9%", "<strong>-12% Dmg</strong>"],
-            [{ en: "Heavy Armor", fr: "Armure Lourde" }, { en: "<code>Resilience</code> ([1/5]) / <code>Vitality</code> ([3/5])", fr: "<code>Resilience</code> ([1/5]) / <code>Vitalite</code> ([3/5])" }, "15% save", "20% save", "25% / HB I", "30% / HB I", "<strong>40% / HB II</strong>"],
-            [{ en: "Heavy Armor", fr: "Armure Lourde" }, { en: "<code>Resistance</code> ([4/5]) / <code>Fireproof</code> ([2/5])", fr: "<code>Resistance</code> ([4/5]) / <code>Ignifuge</code> ([2/5])" }, "—", "-15% Fire", "-20% Fire", "Res I / -25%", "<strong>Res I / Fire Res</strong>"],
-            [{ en: "<strong>Agile Armor</strong> (Leggings / Boots)", fr: "<strong>Armure Agile</strong> (Jambieres / Bottes)" }, { en: "<code>Agility</code> (Primary, [2/5])", fr: "<code>Agilite</code> (Primaire, [2/5])" }, "—", "Speed I", "Speed I", "Speed I", "<strong>Speed II</strong>"],
+            [{ en: "Weapon", fr: "Arme" }, { en: "<code>Battle Fury</code> ([5/5])", fr: "<code>Fureur au Combat</code> ([5/5])" }, "—", "—", "—", "—", "<strong>Strength I</strong>"],
+            [{ en: "Weapon", fr: "Arme" }, { en: "<code>Vampiric Lifesteal</code> ([4/5])", fr: "<code>Vol de Vie</code> ([4/5])" }, "—", "—", "—", "+1 HP/kill", "<strong>+1 HP/kill</strong>"],
+            [{ en: "<strong>Axe / Poleaxe / Battleaxe</strong>", fr: "<strong>Hache / Bardiche / Poleaxe</strong>" }, { en: "<code>Might</code> (Primary [1/5]) / <code>Haste</code> ([1/5])", fr: "<code>Puissance</code> ([1/5]) / <code>Hate</code> ([1/5])" }, "+3% / Haste I", "+5% / Haste I", "+8% / Haste I", "+11% / <strong>Haste II</strong>", "<strong>+14% / Haste II</strong>"],
+            [{ en: "<strong>Heavy Armor</strong> (Helmet / Chest)", fr: "<strong>Armure Lourde</strong> (Casque / Plastron)" }, { en: "<code>Armor Defense</code> (Primary, [1/5])", fr: "<code>Blindage</code> (Primaire, [1/5])" }, "-2% Dmg", "-3%", "-4%", "-5%", "<strong>-6% Dmg</strong>"],
+            [{ en: "Heavy Armor", fr: "Armure Lourde" }, { en: "<code>Resilience</code> ([1/5]) / <code>Vitality</code> ([4/5])", fr: "<code>Resilience</code> ([1/5]) / <code>Vitalite</code> ([4/5])" }, "10% save", "15% save", "20% save", "25% / HB I", "<strong>30% / HB I</strong>"],
+            [{ en: "Heavy Armor", fr: "Armure Lourde" }, { en: "<code>Resistance</code> ([5/5]) / <code>Fireproof</code> ([2/5])", fr: "<code>Resistance</code> ([5/5]) / <code>Ignifuge</code> ([2/5])" }, "—", "-15% Fire", "-20% Fire", "-25% Fire", "<strong>Res I / Fire Res</strong>"],
+            [{ en: "<strong>Agile Armor</strong> (Leggings / Boots)", fr: "<strong>Armure Agile</strong> (Jambieres / Bottes)" }, { en: "<code>Defense</code> ([1/5]) / <code>Agility</code> ([3/5])", fr: "<code>Blindage</code> ([1/5]) / <code>Agilite</code> ([3/5])" }, "-1% Dmg", "-2% Dmg", "-3% / Speed I", "-4% / Speed I", "<strong>-5% / Speed I</strong>"],
             [{ en: "Agile Armor", fr: "Armure Agile" }, { en: "<code>Feather Fall</code> ([1/5]) / <code>Leap</code> ([3/5])", fr: "<code>Chute Amortie</code> ([1/5]) / <code>Bond</code> ([3/5])" }, "-15% Fall", "-25%", "-35% / Jump I", "-45% / Jump I", "<strong>-60% / Jump II</strong>"],
-            [{ en: "<strong>Tools</strong> (Pick / Shovel / Hoe / Shears)", fr: "<strong>Outils</strong> (Pioche / Pelle / Houe)" }, { en: "<code>Efficiency</code> ([1/5]) / <code>Durability</code> ([1/5])", fr: "<code>Efficacite</code> ([1/5]) / <code>Durabilite</code> ([1/5])" }, "Haste I / 10%", "Haste I / 18%", "Haste I / 25%", "Haste II / 32%", "<strong>Haste II / 42%</strong>"],
+            [{ en: "<strong>Tools</strong> (Pick / Shovel / Hoe / Shears)", fr: "<strong>Outils</strong> (Pioche / Pelle / Houe)" }, { en: "<code>Efficiency</code> ([1/5]) / <code>Durability</code> ([1/5])", fr: "<code>Efficacite</code> ([1/5]) / <code>Durabilite</code> ([1/5])" }, "Haste I / 8%", "Haste I / 14%", "Haste I / 20%", "Haste II / 26%", "<strong>Haste II / 32%</strong>"],
             [{ en: "Tools", fr: "Outils" }, { en: "<code>Tool Agility</code> ([3/5]) / <code>Night Eye</code> ([4/5])", fr: "<code>Celerite</code> ([3/5]) / <code>Vision Noct.</code> ([4/5])" }, "—", "—", "Speed I", "Spd I / Night Vis", "Spd I / Night Vis"],
           ],
         },
@@ -302,7 +303,7 @@ window.JS_GUIDE_MODULES = [
                 <div class="zb-red"></div>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;margin-top:6px;">
-                <span><strong style="color:#7be356">GREEN (Perfect):</strong> 100% conversion + <strong>10% / 20% bonus steel</strong> per unit + full XP (2 XP/steel, x1.25 w/ Heat Economy).</span>
+                <span><strong style="color:#7be356">GREEN (Perfect):</strong> 100% conversion + <strong>6% / 12% bonus steel</strong> per unit + full XP (2 XP/steel, x1.25 w/ Heat Economy).</span>
                 <span><strong style="color:#ffd978">YELLOW (Good):</strong> ~55% yield (50% coinflip if batch=1), half XP, remainder lost.</span>
                 <span><strong style="color:#ff7a86">RED / OVERHEAT:</strong> Total failure! All Iron Ingots and Fuel in the batch are consumed.</span>
               </div>
@@ -319,7 +320,7 @@ window.JS_GUIDE_MODULES = [
                 <div class="zb-red"></div>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;margin-top:6px;">
-                <span><strong style="color:#7be356">VERT (Parfait) :</strong> 100% de conversion + <strong>10% / 20% d'acier bonus</strong> + XP complet (2 XP/acier, x1.25 avec Economie Thermique).</span>
+                <span><strong style="color:#7be356">VERT (Parfait) :</strong> 100% de conversion + <strong>6% / 12% d'acier bonus</strong> + XP complet (2 XP/acier, x1.25 avec Economie Thermique).</span>
                 <span><strong style="color:#ffd978">JAUNE (Correct) :</strong> ~55% de rendement (50% pile ou face si lot=1), moitie d'XP, pertes partielles.</span>
                 <span><strong style="color:#ff7a86">ROUGE / SURCHAUFFE :</strong> Echec critique ! Tout le Fer et le Combustible du lot sont perdus.</span>
               </div>
@@ -358,10 +359,10 @@ window.JS_GUIDE_MODULES = [
             fr: ["Competence / Systeme", "Etabli & Entree", "Mecanique Exacte & Rendement"],
           },
           rows: [
-            ["<strong>Fast Smelt I / II</strong> (<code>smith_fast_smelt_1/2</code>)", { en: "Sneak+Click Furnace / Blast Furnace with Ores or Raw Metals", fr: "Sneak+Clic Fourneau / Haut Fourneau avec Minerais ou Metaux Bruts" }, { en: "Instant smelt up to <strong>16</strong> (Tier I) or <strong>64</strong> (Tier II) items per click. Adds <strong>+10% / +20%</strong> extra ingots when Pure Alloy I/II is unlocked.", fr: "Fonte instantanee jusqu'a <strong>16</strong> (Tier I) ou <strong>64</strong> (Tier II) items. Ajoute <strong>+10% / +20%</strong> lingots bonus avec Alliage Pur I/II." }],
+            ["<strong>Fast Smelt I / II</strong> (<code>smith_fast_smelt_1/2</code>)", { en: "Sneak+Click Furnace / Blast Furnace with Ores or Raw Metals", fr: "Sneak+Clic Fourneau / Haut Fourneau avec Minerais ou Metaux Bruts" }, { en: "Instant smelt up to <strong>12</strong> (Tier I) or <strong>32</strong> (Tier II) items per click. Adds <strong>+6% / +12%</strong> extra ingots when Pure Alloy I/II is unlocked.", fr: "Fonte instantanee jusqu'a <strong>12</strong> (Tier I) ou <strong>32</strong> (Tier II) items. Ajoute <strong>+6% / +12%</strong> lingots bonus avec Alliage Pur I/II." }],
             ["<strong>Anvil Repair I / II</strong> (<code>smith_anvil_repair_1/2</code>)", { en: "Sneak+Click Anvil holding damaged armor/weapon/tool (+matching ingot)", fr: "Sneak+Clic Enclume avec equipement abime (+lingot/materiau assorti)" }, { en: "3-hit Forge Hammer minigame. Restores <strong>+25%</strong> (I) or <strong>+50%</strong> (II) max durability (+10% on Perfect). Tier II has <strong>25% chance to not consume the material</strong>.", fr: "Mini-jeu 3 frappes au Marteau. Restaure <strong>+25%</strong> (I) ou <strong>+50%</strong> (II) de durabilite (+10% si Parfait). Le Tier II offre <strong>25% de chance d'economiser le materiau</strong>." }],
-            ["<strong>Grindstone Salvage I / II</strong> (<code>smith_salvage</code> / <code>smith_artisan_salvage</code>)", { en: "Sneak+Click Grindstone holding unwanted gear (supports FrontierEK)", fr: "Sneak+Clic Meule avec equipement (compatible FrontierEK)" }, { en: "2-hit Forge Hammer minigame. Recovers <strong>65%</strong> (Tier I) or <strong>85%</strong> (Tier II) base ingots/materials scaled by remaining durability, plus XP bonus per enchantment level.", fr: "Mini-jeu 2 frappes au Marteau. Recupere <strong>65%</strong> (Tier I) ou <strong>85%</strong> (Tier II) des lingots proportionnellement a la durabilite, plus de l'XP selon les enchantements." }],
-            ["<strong>Steel Temper I / II</strong> & <strong>Fire Skin / Ember Heart</strong>", { en: "Passive equipment & Nether/Lava survival", fr: "Passifs d'equipement & Survie Lave/Feu" }, { en: "<code>20% / 40%</code> chance to negate durability loss on anvil/sword/tool use. <code>Fire Skin</code> reduces fire/lava damage by 50%; <code>Ember Heart</code> grants full Fire Resistance near Fire/Lava or in the Nether.", fr: "<code>20% / 40%</code> d'economie de durabilite sur les outils/armes. <code>Peau de Feu</code> reduit les degats de feu/lave de 50% ; <code>Coeur de Braise</code> donne Resistance au Feu permanente dans le Nether ou pres de la lave." }],
+            ["<strong>Grindstone Salvage I / II</strong> (<code>smith_salvage</code> / <code>smith_artisan_salvage</code>)", { en: "Sneak+Click Grindstone holding unwanted gear (supports FrontierEK)", fr: "Sneak+Clic Meule avec equipement (compatible FrontierEK)" }, { en: "2-hit Forge Hammer minigame. Recovers <strong>55%</strong> (Tier I) or <strong>70%</strong> (Tier II) base ingots/materials scaled by remaining durability, plus XP bonus per enchantment level.", fr: "Mini-jeu 2 frappes au Marteau. Recupere <strong>55%</strong> (Tier I) ou <strong>70%</strong> (Tier II) des lingots proportionnellement a la durabilite, plus de l'XP selon les enchantements." }],
+            ["<strong>Steel Temper I / II</strong> & <strong>Fire Skin / Ember Heart</strong>", { en: "Passive equipment & Nether/Lava survival", fr: "Passifs d'equipement & Survie Lave/Feu" }, { en: "<code>15% / 25%</code> chance to negate durability loss on weapons/armor in combat. <code>Fire Skin</code> reduces fire/lava damage by 50%; <code>Ember Heart</code> grants 10s Fire Resistance on fire/lava hit (30s CD).", fr: "<code>15% / 25%</code> d'economie de durabilite sur armes/armures en combat. <code>Peau de Feu</code> reduit les degats de feu/lave de 50% ; <code>Coeur de Braise</code> donne 10s de Resistance au Feu si touche par le feu/lave (CD 30s)." }],
           ],
         },
       },
