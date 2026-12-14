@@ -701,29 +701,143 @@ table.ore-table tr:hover td {
 
 .feed-time { color: var(--text-muted); font-size: 11px; margin-right: 6px; }
 
-/* ---------- Inventory Grid ---------- */
+/* ---------- Minecraft Inventory Grid ---------- */
+.mc-inv-panel {
+  background: #c6c6c6;
+  border: 3px solid #373737;
+  box-shadow: inset 3px 3px 0 #ffffff, inset -3px -3px 0 #555555;
+  border-radius: 4px;
+  padding: 10px;
+  color: #2b2b2b;
+}
+
+.mc-armor-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #8b8b8b;
+}
+
+.mc-armor-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.mc-armor-lbl {
+  font-size: 10px;
+  font-weight: 700;
+  color: #3f3f3f;
+  text-transform: uppercase;
+}
+
 .inv-grid {
   display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
-  gap: 5px;
+  grid-template-columns: repeat(9, 48px);
+  gap: 4px;
+  justify-content: start;
+}
+
+.mc-hotbar-sep {
+  grid-column: 1 / -1;
+  height: 8px;
+  border-top: 2px dashed #7a7a7a;
+  margin: 4px 0 2px 0;
 }
 
 .inv-slot {
-  min-height: 54px;
-  background: var(--bg-input);
-  border: 2px solid var(--border-dark);
-  border-radius: 3px;
-  padding: 4px;
-  font-size: 10px;
+  position: relative;
+  width: 48px;
+  height: 48px;
+  background: #8b8b8b;
+  border-top: 2px solid #373737;
+  border-left: 2px solid #373737;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  border-radius: 0;
+  padding: 2px;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  user-select: none;
+  box-sizing: border-box;
 }
 
-.inv-slot:hover { border-color: var(--crimson-bright); }
+.inv-slot:hover {
+  background: #a5a5a5;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.75);
+}
+
+.inv-slot.inv-slot-empty {
+  cursor: default;
+  background: #8b8b8b;
+}
+
+.inv-slot.inv-slot-empty:hover {
+  background: #8b8b8b;
+  box-shadow: none;
+}
+
+.mc-slot-num {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  font-size: 8px;
+  color: rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+}
+
+.mc-slot-img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  pointer-events: none;
+}
+
+.mc-slot-fallback {
+  display: none;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 8px;
+  line-height: 1.05;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #000000;
+  word-break: break-word;
+  overflow: hidden;
+  padding: 2px;
+}
+
+.inv-slot-qty {
+  position: absolute;
+  right: 3px;
+  bottom: 1px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #1f1f1f, -1px 0 0 #1f1f1f, 0 1px 0 #1f1f1f;
+  line-height: 1;
+  pointer-events: none;
+}
+
 .inv-slot-id { font-weight: 600; word-break: break-word; }
-.inv-slot-qty { align-self: flex-end; color: var(--gold); font-weight: 700; }
+
+.mc-snap-note {
+  font-size: 11px;
+  color: #3f3f3f;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
 
 /* ---------- Modal ---------- */
 .modal-backdrop {

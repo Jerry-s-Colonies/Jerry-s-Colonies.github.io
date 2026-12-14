@@ -437,7 +437,7 @@
       "quick.clear": "Meteo Claire",
       "quick.rain": "Pluie",
       "quick.clearlag": "ClearLag",
-      "console.cmd_label": "Console Serveur Libre (Owner uniquement)",
+      "console.cmd_label": "Console Serveur (Admin+ | commandes critiques reservees Owner)",
       "console.cmd_ph": "Ex: say Maintenance dans 5 minutes",
       "console.execute": "Executer",
       "audit.heading": "Journal d'Audit Complet",
@@ -890,7 +890,7 @@
       "quick.clear": "Clear Weather",
       "quick.rain": "Rain",
       "quick.clearlag": "ClearLag",
-      "console.cmd_label": "Raw Server Console (Owner only)",
+      "console.cmd_label": "Server Console (Admin+ | critical commands Owner only)",
       "console.cmd_ph": "e.g. say Maintenance in 5 minutes",
       "console.execute": "Execute",
       "audit.heading": "Full Audit Log",
@@ -952,6 +952,20 @@
     anHistoryLoadedAt: 0,
     anHistoryLoading: false,
     anDayDetailCache: new Map(),
+    refreshInFlight: false,
+    autoRefresh: true,
+    activeTab: "tabOverview",
+    consoleOutputs: [],
+    renderCache: {
+      playersSig: "",
+      chatSig: "",
+      modalPlayerId: "",
+      modalModSig: "",
+      modalInvSig: "",
+      acCfgSig: "",
+      staffSig: "",
+      auditSig: "",
+    },
   };
 
   // Expose pour controle automatise si besoin sans secret
@@ -1179,7 +1193,7 @@
         body: JSON.stringify({ action, payload }),
       });
       showToast(t("toast.action_sent", { action }), true);
-      setTimeout(refreshState, 900);
+      setTimeout(() => refreshState(true), 900);
       return data;
     } catch (err) {
       showToast(t("toast.error", { msg: err.message }), false);
@@ -1197,6 +1211,7 @@
   }
 
   function switchTab(tabId) {
+    state.activeTab = tabId || "tabOverview";
     document.querySelectorAll(".tab-section").forEach((s) => s.classList.add("hidden"));
     const target = $(tabId);
     if (target) target.classList.remove("hidden");
@@ -1206,6 +1221,9 @@
         $("pageTitle").textContent = b.textContent;
       }
     });
+    if (state.user && state.snapshot) {
+      renderActiveTab(true);
+    }
     if (tabId === "tabAnalytics") {
       fetchAnalyticsHistory(false);
     }
@@ -2704,7 +2722,46 @@
     }
   }
 
-  function renderPlayerModal(playerId) {
+  function buildMcSlotHtml(item, slotIndex, extraClass = "", dataSlotAttr = true) {
+    if (!item || !item.typeId) {
+      return `<div class="inv-slot inv-slot-empty ${extraClass}">${slotIndex !== null && slotIndex !== undefined ? `<span class="mc-slot-num">${esc(slotIndex)}</span>` : ""}</div>`;
+    }
+    const icons = window.FRONTIER_ITEM_ICONS;
+    const candidates = icons ? icons.getCandidates(item.typeId) : [];
+    const displayName = icons ? icons.formatName(item.typeId, item.nameTag) : String(item.typeId).replace(/^[^:]+:/, "");
+    const amount = Number(item.amount) || 1;
+    const titleLines = [displayName];
+    if (item.nameTag && String(item.nameTag).trim()) titleLines.push(`(${item.typeId})`);
+    else titleLines.push(item.typeId);
+    titleLines.push(`x${amount}`);
+    if (dataSlotAttr && slotIndex !== null && slotIndex !== undefined) {
+      titleLines.push(t("modal.slot_title", { item: item.typeId }));
+    }
+    const titleStr = titleLines.join(" - ");
+    const shortFallback = displayName.slice(0, 14);
+    const imgHtml = candidates.length
+      ? `<img class="mc-slot-img" src="${esc(candidates[0])}" data-fallbacks="${esc(candidates.join("|"))}" data-fb-idx="0" alt="${esc(displayName)}" loading="lazy" onerror="window.FRONTIER_ITEM_ICONS && window.FRONTIER_ITEM_ICONS.onError(this)"><span class="mc-slot-fallback">${esc(shortFallback)}</span>`
+      : `<span class="mc-slot-fallback" style="display:flex">${esc(shortFallback)}</span>`;
+    const slotAttr = dataSlotAttr && slotIndex !== null && slotIndex !== undefined ? ` data-slot="${esc(slotIndex)}"` : "";
+    return `<div class="inv-slot ${extraClass}"${slotAttr} title="${esc(titleStr)}">
+      ${slotIndex !== null && slotIndex !== undefined ? `<span class="mc-slot-num">${esc(slotIndex)}</span>` : ""}
+      ${imgHtml}
+      ${amount > 1 ? `<span class="inv-slot-qty">${esc(amount)}</span>` : ""}
+    </div>`;
+  }
+
+  function parseSnapshotItem(it) {
+    if (!it) return null;
+    if (it.typeId) return it;
+    const txt = String(it.text || "").trim();
+    if (!txt) return null;
+    const m = txt.match(/^([a-z0-9_]+:[a-z0-9_]+|[a-z0-9_]+)\s*(?:x(\d+))?/i);
+    if (!m) return { typeId: txt, amount: 1, nameTag: txt };
+    const rawId = m[1].includes(":") ? m[1] : `minecraft:${m[1]}`;
+    return { typeId: rawId, amount: Number(m[2]) || 1, nameTag: "" };
+  }
+
+  function renderPlayerModal(playerId, forceRebuild = false) {
     const roster = state.snapshot?.roster || [];
     const entry = roster.find((r) => r.playerId === playerId);
     if (!entry) {
@@ -2726,107 +2783,139 @@
     `;
 
     const modWrap = $("modalModActions");
-    if (!canMod) {
-      modWrap.innerHTML = `<div class="alert-box alert-info">${esc(isSelf ? t("modal.self_notice") : t("modal.hierarchy_notice"))}</div>`;
-    } else {
-      const parts = [];
-      parts.push(`<div class="toolbar-group">
-        ${entry.frozen
-          ? `<button class="oreui-btn oreui-btn-primary oreui-btn-sm modal-act" data-act="unfreeze">${esc(t("modal.btn.unfreeze"))}</button>`
-          : `<button class="oreui-btn oreui-btn-info oreui-btn-sm modal-act" data-act="freeze">${esc(t("modal.btn.freeze"))}</button>`}
-        ${entry.mute
-          ? `<button class="oreui-btn oreui-btn-primary oreui-btn-sm modal-act" data-act="unmute">${esc(t("modal.btn.unmute"))}</button>`
-          : `<select id="mMuteDur" class="select-ore" style="width:auto"><option value="300000">${esc(t("modal.mute.5m"))}</option><option value="900000">${esc(t("modal.mute.15m"))}</option><option value="3600000">${esc(t("modal.mute.1h"))}</option><option value="86400000">${esc(t("modal.mute.24h"))}</option><option value="0">${esc(t("modal.permanent"))}</option></select>
-             <input id="mMuteReason" class="input-ore" style="width:150px" placeholder="${esc(t("modal.mute_ph"))}">
-             <button class="oreui-btn oreui-btn-gold oreui-btn-sm modal-act" data-act="mute">${esc(t("modal.btn.mute"))}</button>`}
-        ${online ? `<input id="mKickReason" class="input-ore" style="width:150px" placeholder="${esc(t("modal.kick_ph"))}"><button class="oreui-btn oreui-btn-sm modal-act" data-act="kick">${esc(t("modal.btn.kick"))}</button>` : ""}
-      </div>`);
-
-      parts.push(`<div class="toolbar-group">
-        <select id="mStatusVal" class="select-ore" style="width:auto">
-          <option value="Good Standing">Good Standing</option>
-          <option value="Warned">Warned</option>
-          <option value="Repeatedly Warned">Repeatedly Warned</option>
-          <option value="Problematic">Problematic</option>
-        </select>
-        <button class="oreui-btn oreui-btn-sm modal-act" data-act="set_status">${esc(t("modal.btn.set_status"))}</button>
-      </div>`);
-
-      if (actorLvl >= 2) {
+    const modSig = `${playerId}|${canMod}|${actorLvl}|${Boolean(online)}|${Boolean(entry.frozen)}|${Boolean(entry.mute)}|${entry.status}|${state.lang}`;
+    const userEditingMod = modWrap.contains(document.activeElement) && ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement?.tagName);
+    if (forceRebuild || (modSig !== state.renderCache.modalModSig && !userEditingMod)) {
+      state.renderCache.modalModSig = modSig;
+      if (!canMod) {
+        modWrap.innerHTML = `<div class="alert-box alert-info">${esc(isSelf ? t("modal.self_notice") : t("modal.hierarchy_notice"))}</div>`;
+      } else {
+        const parts = [];
         parts.push(`<div class="toolbar-group">
-          ${entry.status === "Banned"
-            ? `<button class="oreui-btn oreui-btn-primary oreui-btn-sm modal-act" data-act="unban">${esc(t("modal.btn.unban"))}</button>`
-            : `<select id="mBanDur" class="select-ore" style="width:auto">
-                 <option value="0">${esc(t("modal.ban.perm"))}</option>
-                 <option value="3600">${esc(t("modal.ban.1h"))}</option>
-                 <option value="21600">${esc(t("modal.ban.6h"))}</option>
-                 <option value="86400">${esc(t("modal.ban.24h"))}</option>
-                 <option value="604800">${esc(t("modal.ban.7d"))}</option>
-                 <option value="2592000">${esc(t("modal.ban.30d"))}</option>
-               </select>
-               <input id="mBanReason" class="input-ore" style="width:180px" placeholder="${esc(t("modal.ban_ph"))}">
-               <button class="oreui-btn oreui-btn-danger oreui-btn-sm modal-act" data-act="ban_apply">${esc(t("modal.btn.ban"))}</button>`}
-          <button class="oreui-btn oreui-btn-sm modal-act" data-act="ac_reset_vl">${esc(t("modal.btn.reset_vl"))}</button>
+          ${entry.frozen
+            ? `<button class="oreui-btn oreui-btn-primary oreui-btn-sm modal-act" data-act="unfreeze">${esc(t("modal.btn.unfreeze"))}</button>`
+            : `<button class="oreui-btn oreui-btn-info oreui-btn-sm modal-act" data-act="freeze">${esc(t("modal.btn.freeze"))}</button>`}
+          ${entry.mute
+            ? `<button class="oreui-btn oreui-btn-primary oreui-btn-sm modal-act" data-act="unmute">${esc(t("modal.btn.unmute"))}</button>`
+            : `<select id="mMuteDur" class="select-ore" style="width:auto"><option value="300000">${esc(t("modal.mute.5m"))}</option><option value="900000">${esc(t("modal.mute.15m"))}</option><option value="3600000">${esc(t("modal.mute.1h"))}</option><option value="86400000">${esc(t("modal.mute.24h"))}</option><option value="0">${esc(t("modal.permanent"))}</option></select>
+               <input id="mMuteReason" class="input-ore" style="width:150px" placeholder="${esc(t("modal.mute_ph"))}">
+               <button class="oreui-btn oreui-btn-gold oreui-btn-sm modal-act" data-act="mute">${esc(t("modal.btn.mute"))}</button>`}
+          ${online ? `<input id="mKickReason" class="input-ore" style="width:150px" placeholder="${esc(t("modal.kick_ph"))}"><button class="oreui-btn oreui-btn-sm modal-act" data-act="kick">${esc(t("modal.btn.kick"))}</button>` : ""}
         </div>`);
 
-        if (online) {
+        parts.push(`<div class="toolbar-group">
+          <select id="mStatusVal" class="select-ore" style="width:auto">
+            <option value="Good Standing">Good Standing</option>
+            <option value="Warned">Warned</option>
+            <option value="Repeatedly Warned">Repeatedly Warned</option>
+            <option value="Problematic">Problematic</option>
+          </select>
+          <button class="oreui-btn oreui-btn-sm modal-act" data-act="set_status">${esc(t("modal.btn.set_status"))}</button>
+        </div>`);
+
+        if (actorLvl >= 2) {
           parts.push(`<div class="toolbar-group">
-            <input id="mTpX" class="input-ore" style="width:70px" type="number" value="${Math.round(online.x)}" placeholder="X">
-            <input id="mTpY" class="input-ore" style="width:70px" type="number" value="${Math.round(online.y)}" placeholder="Y">
-            <input id="mTpZ" class="input-ore" style="width:70px" type="number" value="${Math.round(online.z)}" placeholder="Z">
-            <select id="mTpDim" class="select-ore" style="width:auto">
-              <option value="minecraft:overworld">Overworld</option>
-              <option value="minecraft:nether">Nether</option>
-              <option value="minecraft:the_end">The End</option>
-            </select>
-            <button class="oreui-btn oreui-btn-info oreui-btn-sm modal-act" data-act="tp_coords">${esc(t("modal.btn.tp"))}</button>
+            ${entry.status === "Banned"
+              ? `<button class="oreui-btn oreui-btn-primary oreui-btn-sm modal-act" data-act="unban">${esc(t("modal.btn.unban"))}</button>`
+              : `<select id="mBanDur" class="select-ore" style="width:auto">
+                   <option value="0">${esc(t("modal.ban.perm"))}</option>
+                   <option value="3600">${esc(t("modal.ban.1h"))}</option>
+                   <option value="21600">${esc(t("modal.ban.6h"))}</option>
+                   <option value="86400">${esc(t("modal.ban.24h"))}</option>
+                   <option value="604800">${esc(t("modal.ban.7d"))}</option>
+                   <option value="2592000">${esc(t("modal.ban.30d"))}</option>
+                 </select>
+                 <input id="mBanReason" class="input-ore" style="width:180px" placeholder="${esc(t("modal.ban_ph"))}">
+                 <button class="oreui-btn oreui-btn-danger oreui-btn-sm modal-act" data-act="ban_apply">${esc(t("modal.btn.ban"))}</button>`}
+            <button class="oreui-btn oreui-btn-sm modal-act" data-act="ac_reset_vl">${esc(t("modal.btn.reset_vl"))}</button>
           </div>`);
+
+          if (online) {
+            parts.push(`<div class="toolbar-group">
+              <input id="mTpX" class="input-ore" style="width:70px" type="number" value="${Math.round(online.x)}" placeholder="X">
+              <input id="mTpY" class="input-ore" style="width:70px" type="number" value="${Math.round(online.y)}" placeholder="Y">
+              <input id="mTpZ" class="input-ore" style="width:70px" type="number" value="${Math.round(online.z)}" placeholder="Z">
+              <select id="mTpDim" class="select-ore" style="width:auto">
+                <option value="minecraft:overworld">Overworld</option>
+                <option value="minecraft:nether">Nether</option>
+                <option value="minecraft:the_end">The End</option>
+              </select>
+              <button class="oreui-btn oreui-btn-info oreui-btn-sm modal-act" data-act="tp_coords">${esc(t("modal.btn.tp"))}</button>
+            </div>`);
+          }
         }
+        modWrap.innerHTML = parts.join("");
       }
-      modWrap.innerHTML = parts.join("");
     }
 
     const canEditInv = Boolean(online) && actorLvl >= 2 && canMod;
     $("modalInvControls").classList.toggle("hidden", !canEditInv);
 
+    const invSig = JSON.stringify({
+      playerId,
+      live: Boolean(online && online.inventory),
+      inv: online?.inventory || null,
+      snapAt: entry.inventorySnapshotAt || 0,
+      snapLen: (entry.inventorySnapshot || []).length,
+      lang: state.lang,
+    });
+    if (!forceRebuild && invSig === state.renderCache.modalInvSig) {
+      return;
+    }
+    state.renderCache.modalInvSig = invSig;
+
+    const invSec = $("modalInventorySection");
+    if (invSec) invSec.classList.add("mc-inv-panel");
+
     if (online && online.inventory) {
       const armor = online.inventory.armor || {};
-      const fmtEq = (lbl, obj) => `${esc(lbl)}: <strong>${obj ? `${esc(obj.typeId.replace("minecraft:", ""))} x${obj.amount}` : "-"}</strong>`;
-      $("modalArmorBar").innerHTML = [
-        fmtEq(t("modal.eq.head"), armor.head),
-        fmtEq(t("modal.eq.chest"), armor.chest),
-        fmtEq(t("modal.eq.legs"), armor.legs),
-        fmtEq(t("modal.eq.feet"), armor.feet),
-        fmtEq(t("modal.eq.offhand"), online.inventory.offhand),
-      ].join(" | ");
+      const eqSlots = [
+        [t("modal.eq.head"), armor.head],
+        [t("modal.eq.chest"), armor.chest],
+        [t("modal.eq.legs"), armor.legs],
+        [t("modal.eq.feet"), armor.feet],
+        [t("modal.eq.offhand"), online.inventory.offhand],
+      ];
+      $("modalArmorBar").className = "mc-armor-row";
+      $("modalArmorBar").innerHTML = eqSlots
+        .map(([lbl, obj]) => `<div class="mc-armor-item"><span class="mc-armor-lbl">${esc(lbl)}</span>${buildMcSlotHtml(obj, null, "", false)}</div>`)
+        .join("");
 
       const bySlot = new Map((online.inventory.main || []).map((it) => [it.slot, it]));
       const cells = [];
-      for (let i = 0; i < 36; i++) {
-        const it = bySlot.get(i);
-        if (it) {
-          cells.push(`<div class="inv-slot" data-slot="${i}" title="${esc(t("modal.slot_title", { item: it.typeId }))}">
-            <span class="inv-slot-id">${esc(it.typeId.replace("minecraft:", ""))}</span>
-            <span class="inv-slot-qty">x${it.amount}</span>
-          </div>`);
-        } else {
-          cells.push(`<div class="inv-slot" style="opacity:0.35"><span>#${i}</span></div>`);
-        }
+      // Inventaire principal (slots 9..35) en haut comme dans Minecraft
+      for (let i = 9; i < 36; i++) {
+        cells.push(buildMcSlotHtml(bySlot.get(i), i, "", true));
+      }
+      // Separateur visuel Hotbar
+      cells.push(`<div class="mc-hotbar-sep"></div>`);
+      // Hotbar (slots 0..8) en bas comme dans Minecraft
+      for (let i = 0; i < 9; i++) {
+        cells.push(buildMcSlotHtml(bySlot.get(i), i, "", true));
       }
       $("modalInvGrid").innerHTML = cells.join("");
     } else {
+      $("modalArmorBar").className = "mc-snap-note";
       $("modalArmorBar").textContent = entry.inventorySnapshotAt
         ? t("modal.last_snap", { date: fmtDate(entry.inventorySnapshotAt) })
         : t("modal.no_snap");
-      $("modalInvGrid").innerHTML = (entry.inventorySnapshot || [])
-        .map((it) => `<div class="inv-slot"><span class="inv-slot-id">${esc(it.slot)}</span><span>${esc(it.text)}</span></div>`)
-        .join("");
+      const snapItems = entry.inventorySnapshot || [];
+      $("modalInvGrid").innerHTML = snapItems.length
+        ? snapItems
+            .map((it, idx) => buildMcSlotHtml(parseSnapshotItem(it), it.slot ?? idx, "", false))
+            .join("")
+        : "";
     }
   }
 
-  function renderChat() {
+  function renderChat(force = false) {
     const msgs = state.snapshot?.chat || [];
-    $("chatFeed").innerHTML = msgs.length
+    const sig = `${state.lang}|${msgs.length}|${msgs.map((m) => m.id || `${m.timestamp}:${m.senderName}:${m.message}`).join(",")}`;
+    if (!force && sig === state.renderCache.chatSig) return;
+    state.renderCache.chatSig = sig;
+    const feed = $("chatFeed");
+    const wasNearBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 48;
+    feed.innerHTML = msgs.length
       ? msgs
           .map(
             (m) =>
@@ -2834,6 +2923,9 @@
           )
           .join("")
       : `<div class="feed-item">${esc(t("chat.empty"))}</div>`;
+    if (wasNearBottom || msgs.length <= 20) {
+      feed.scrollTop = feed.scrollHeight;
+    }
   }
 
   function renderAntiCheat() {
@@ -2859,7 +2951,10 @@
       : `<div class="feed-item">${esc(t("ac.empty_logs"))}</div>`;
 
     const cfg = ac.config;
-    if (cfg && (state.user?.staffLevel || 0) >= 3) {
+    const acEditing = ($("acSettingsPanel")?.contains(document.activeElement) || $("acModulesPanel")?.contains(document.activeElement)) && ["INPUT", "SELECT"].includes(document.activeElement?.tagName);
+    const acCfgSig = JSON.stringify({ cfg, lang: state.lang });
+    if (cfg && (state.user?.staffLevel || 0) >= 3 && !acEditing && acCfgSig !== state.renderCache.acCfgSig) {
+      state.renderCache.acCfgSig = acCfgSig;
       $("acCfgEnabled").checked = Boolean(cfg.enabled);
       $("acCfgAlerts").checked = Boolean(cfg.staffAlerts);
       $("acCfgExempt").checked = Boolean(cfg.exemptStaff);
@@ -2982,8 +3077,27 @@
     $("protRestrictions").checked = Boolean(prot.restrictions);
   }
 
-  function renderConsoleAndAudit() {
+  function renderConsoleOutputs() {
+    const box = $("consoleOutputFeed");
+    if (!box) return;
+    if (!state.consoleOutputs.length) {
+      box.innerHTML = "";
+      return;
+    }
+    box.innerHTML = state.consoleOutputs
+      .map(
+        (o) =>
+          `<div class="feed-item"><span class="feed-time">[${fmtTime(o.timestamp)}]</span><span class="tag-badge ${o.ok ? "tag-ok" : "tag-danger"}">${o.ok ? "OK" : "ERR"}</span> ${esc(o.message)}</div>`,
+      )
+      .join("");
+  }
+
+  function renderConsoleAndAudit(force = false) {
+    renderConsoleOutputs();
     const audits = state.snapshot?.audits || [];
+    const sig = `${state.lang}|${audits.length}|${audits[0]?.occurredAt || 0}`;
+    if (!force && sig === state.renderCache.auditSig) return;
+    state.renderCache.auditSig = sig;
     $("auditFullFeed").innerHTML = audits.length
       ? audits
           .map(
@@ -2994,21 +3108,37 @@
       : `<div class="feed-item">${esc(t("audit.empty"))}</div>`;
   }
 
-  function renderAll() {
+  function renderActiveTab(force = false) {
     applyRoleVisibility();
     renderHeaderAndSidebar();
-    renderOverview();
-    renderAnalytics();
-    renderPlayersTable();
-    renderChat();
-    renderAntiCheat();
-    renderProgressionAndCodes();
-    renderStaffAndProtections();
-    renderConsoleAndAudit();
+    const tab = state.activeTab || "tabOverview";
+    if (tab === "tabOverview") renderOverview();
+    else if (tab === "tabAnalytics") renderAnalytics();
+    else if (tab === "tabPlayers") renderPlayersTable();
+    else if (tab === "tabChat") renderChat(force);
+    else if (tab === "tabAntiCheat") renderAntiCheat();
+    else if (tab === "tabProgression") renderProgressionAndCodes();
+    else if (tab === "tabStaff") renderStaffAndProtections();
+    else if (tab === "tabConsole") renderConsoleAndAudit(force);
+    if (state.modalPlayerId && !$("playerModal").classList.contains("hidden")) {
+      renderPlayerModal(state.modalPlayerId, force);
+    }
   }
 
-  async function refreshState() {
+  function renderAll() {
+    state.renderCache.chatSig = "";
+    state.renderCache.modalModSig = "";
+    state.renderCache.modalInvSig = "";
+    state.renderCache.acCfgSig = "";
+    state.renderCache.auditSig = "";
+    renderActiveTab(true);
+  }
+
+  async function refreshState(force = false) {
     if (!state.token) return;
+    if (!force && (state.refreshInFlight || document.hidden || !state.autoRefresh)) return;
+    if (state.refreshInFlight) return;
+    state.refreshInFlight = true;
     try {
       const res = await apiFetch("/api/panel/state");
       if (res.user) state.user = res.user;
@@ -3026,15 +3156,23 @@
           const isOld = r.timestamp && state.sessionStartedAt && r.timestamp < state.sessionStartedAt - 10000;
           if (!isInitial && !isOld) {
             showToast(t("toast.server_msg", { msg: r.message }), Boolean(r.ok));
+            state.consoleOutputs.unshift({
+              timestamp: r.timestamp || Date.now(),
+              ok: Boolean(r.ok),
+              message: r.message || "",
+            });
+            if (state.consoleOutputs.length > 25) state.consoleOutputs.pop();
           }
         }
       }
       state.initialStateLoaded = true;
-      renderAll();
-      if ($("tabAnalytics") && !$("tabAnalytics").classList.contains("hidden")) {
+      renderActiveTab(false);
+      if (state.activeTab === "tabAnalytics") {
         fetchAnalyticsHistory(false);
       }
-    } catch {}
+    } catch {} finally {
+      state.refreshInFlight = false;
+    }
   }
 
   function startSession(token, user) {
@@ -3043,14 +3181,15 @@
     state.initialStateLoaded = false;
     state.sessionStartedAt = Date.now();
     state.seenResultIds.clear();
+    state.consoleOutputs = [];
     localStorage.setItem(STORAGE_TOKEN, token);
     $("loginView").classList.add("hidden");
     $("appView").classList.remove("hidden");
     $("loginError").classList.add("hidden");
-    refreshState();
+    refreshState(true);
     if (state.pollTimer) clearInterval(state.pollTimer);
-    const interval = Number(window.FRONTIER_WEB_CONFIG?.pollIntervalMs) || 2500;
-    state.pollTimer = setInterval(refreshState, interval);
+    const interval = Math.max(3000, Number(window.FRONTIER_WEB_CONFIG?.pollIntervalMs) || 5000);
+    state.pollTimer = setInterval(() => refreshState(false), interval);
   }
 
   async function downloadAuditExport(format) {
@@ -3139,9 +3278,26 @@
     });
 
     $("refreshNowBtn").addEventListener("click", () => {
-      refreshState();
-      if ($("tabAnalytics") && !$("tabAnalytics").classList.contains("hidden")) {
+      refreshState(true);
+      if (state.activeTab === "tabAnalytics") {
         fetchAnalyticsHistory(true);
+      }
+    });
+
+    $("autoSyncToggleBtn")?.addEventListener("click", () => {
+      state.autoRefresh = !state.autoRefresh;
+      const btn = $("autoSyncToggleBtn");
+      if (btn) {
+        btn.textContent = state.autoRefresh ? "Auto-Sync: ON" : "Auto-Sync: PAUSE";
+        btn.classList.toggle("oreui-btn-primary", state.autoRefresh);
+        btn.classList.toggle("oreui-btn-gold", !state.autoRefresh);
+      }
+      if (state.autoRefresh) refreshState(true);
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && state.token && state.autoRefresh) {
+        refreshState(true);
       }
     });
 

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Frontier - Web Admin Panel</title>
   <link rel="icon" type="image/png" href="../assets/icons/logo.png">
-  <link rel="stylesheet" href="admin.css?v=20261201square">
+  <link rel="stylesheet" href="admin.css?v=20261214">
 </head>
 <body>
 
@@ -113,6 +113,7 @@
         </div>
         <div class="topbar-meta">
           <span id="localLauncherBadge" class="tag-badge tag-info hidden" data-i18n="topbar.local_badge">Lanceur Local PC</span>
+          <button id="autoSyncToggleBtn" class="oreui-btn oreui-btn-primary oreui-btn-sm" type="button" title="Activer/Mettre en pause la synchronisation auto">Auto-Sync: ON</button>
           <button id="refreshNowBtn" class="oreui-btn oreui-btn-sm" type="button" data-i18n="ui.refresh">Actualiser</button>
         </div>
       </header>
@@ -705,22 +706,23 @@
           <div class="grid-2">
             <div class="oreui-panel oreui-card">
               <h3 style="margin-top: 0;" data-i18n="console.heading">Commandes Rapides & Console</h3>
-              <div id="quickCmdBox" class="toolbar-group" style="margin-bottom: 12px;" data-min="3">
+              <div id="quickCmdBox" class="toolbar-group" style="margin-bottom: 12px;" data-min="2">
                 <button class="oreui-btn oreui-btn-info oreui-btn-sm quick-cmd-btn" data-preset="time_day" type="button" data-i18n="quick.day">Jour</button>
                 <button class="oreui-btn oreui-btn-info oreui-btn-sm quick-cmd-btn" data-preset="time_night" type="button" data-i18n="quick.night">Nuit</button>
                 <button class="oreui-btn oreui-btn-sm quick-cmd-btn" data-preset="weather_clear" type="button" data-i18n="quick.clear">Meteo Claire</button>
                 <button class="oreui-btn oreui-btn-sm quick-cmd-btn" data-preset="weather_rain" type="button" data-i18n="quick.rain">Pluie</button>
                 <button class="oreui-btn oreui-btn-gold oreui-btn-sm quick-cmd-btn" data-preset="clearlag" type="button" data-i18n="quick.clearlag">ClearLag</button>
               </div>
-              <form id="consoleCmdForm" class="hidden" data-min="4">
+              <form id="consoleCmdForm" class="hidden" data-min="2">
                 <div class="field-group">
-                  <label for="consoleCmdInput" data-i18n="console.cmd_label">Console Serveur Libre (Owner uniquement)</label>
+                  <label for="consoleCmdInput" data-i18n="console.cmd_label">Console Serveur (Admin+)</label>
                   <div class="toolbar-group">
                     <input id="consoleCmdInput" class="input-ore" style="flex: 1;" type="text" data-i18n-placeholder="console.cmd_ph" placeholder="Ex: say Maintenance dans 5 minutes">
                     <button class="oreui-btn oreui-btn-danger" type="submit" data-i18n="console.execute">Executer</button>
                   </div>
                 </div>
               </form>
+              <div id="consoleOutputFeed" class="feed-list" style="max-height: 200px; margin-top: 10px;"></div>
             </div>
             <div class="oreui-panel oreui-card">
               <div class="toolbar">
@@ -765,7 +767,8 @@
 
   <div id="toastStack" class="toast-stack"></div>
 
-  <script src="config.js?v=20261130lang"></script>
-  <script src="admin.js?v=20261130lang"></script>
+  <script src="config.js?v=20261214"></script>
+  <script src="item-icons.js?v=20261214"></script>
+  <script src="admin.js?v=20261214"></script>
 </body>
 </html>

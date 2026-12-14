@@ -4,5 +4,5 @@ window.FRONTIER_WEB_CONFIG = {
   defaultRelayUrl: "https://frontier-webpanel-relay.frontiermc.workers.dev",
   // Langue par defaut: "fr" ou "en" (changeable a tout moment dans l'interface)
   defaultLang: "en",
-  pollIntervalMs: 2500,
+  pollIntervalMs: 5000,
 };
