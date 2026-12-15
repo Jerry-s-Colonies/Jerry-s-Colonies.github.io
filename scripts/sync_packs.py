@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Synchronize a read-only SFTP resource-pack directory to GitHub Releases."""
 
+import argparse
 import hashlib
 import html
 import json
@@ -8,6 +9,7 @@ import logging
 import os
 import posixpath
 import re
+import shutil
 import stat
 import tempfile
 from datetime import datetime, timezone
@@ -65,7 +67,7 @@ def remote_tree(sftp, root):
     return result
 
 
-def download_packs(sftp, root, destination):
+def list_pack_names(sftp, root):
     logging.info("Listing resource pack directory")
     entries = sftp.listdir_attr(root)
     pack_names = []
@@ -80,8 +82,21 @@ def download_packs(sftp, root, destination):
             pack_names.append(entry.filename)
         else:
             logging.info("Ignoring non-directory in pack root: %s", entry.filename)
+    return sorted(pack_names)
+
+
+def download_packs(sftp, root, destination, selected=None):
+    pack_names = list_pack_names(sftp, root)
+    if selected is not None:
+        if selected not in pack_names:
+            raise ValueError(f"Pack no longer exists: {selected!r}")
+        pack_names = [selected]
     logging.info("Scanning remote resource packs before download")
-    before = remote_tree(sftp, root)
+    if selected is None:
+        before = remote_tree(sftp, root)
+    else:
+        before = {posixpath.join(selected, path): metadata
+                  for path, metadata in remote_tree(sftp, posixpath.join(root, selected)).items()}
     logging.info("Found %d pack folders and %d files (%d bytes)",
                  len(pack_names), len(before), sum(size for size, _ in before.values()))
     for name in sorted(pack_names):
@@ -103,9 +118,13 @@ def download_packs(sftp, root, destination):
         if local_hash != remote_hash:
             raise ValueError(f"Remote file changed during download: {relative}")
     logging.info("Scanning remote resource packs after download")
-    after = remote_tree(sftp, root)
-    after_dirs = sorted(e.filename for e in sftp.listdir_attr(root)
-                        if included(e.filename) and stat.S_ISDIR(e.st_mode))
+    if selected is None:
+        after = remote_tree(sftp, root)
+        after_dirs = list_pack_names(sftp, root)
+    else:
+        after = {posixpath.join(selected, path): metadata
+                 for path, metadata in remote_tree(sftp, posixpath.join(root, selected)).items()}
+        after_dirs = [selected] if selected in list_pack_names(sftp, root) else []
     if before != after or sorted(pack_names) != after_dirs:
         raise ValueError("Remote resource packs changed during download; retry the sync")
     logging.info("Download and verification complete")
@@ -222,19 +241,35 @@ def parse_catalog(body):
     return catalog
 
 
-def sync(github, source, names):
+def previous_release(github):
     logging.info("Fetching previous releases")
     releases = list(github.releases())
     published = [r for r in releases if r["tag_name"].startswith(TAG_PREFIX)
                  and not r["draft"] and not r["prerelease"]]
     previous = max(published, key=lambda r: (r["published_at"], r["id"]), default=None)
     old = parse_catalog(previous["body"])["packs"] if previous else {}
+    return releases, previous, old
+
+
+def sync(github, source, names):
+    releases, previous, old = previous_release(github)
     current = {}
     for name in names:
         logging.info("Validating and hashing pack: %r", name)
         folder = source / name
         current[name] = {"sha256": pack_hash(folder),
                          "version": validate_manifest(folder / "manifest.json")}
+    with tempfile.TemporaryDirectory() as output:
+        output = Path(output)
+        for name in names:
+            if name not in old or old[name]["sha256"] != current[name]["sha256"]:
+                logging.info("Packaging pack: %r", name)
+                package(source / name, output / asset_name(name))
+        publish(github, releases, previous, old, current, output)
+
+
+def publish(github, releases, previous, old, current, output):
+    names = sorted(current)
     changed = [name for name in names if name not in old
                or old[name]["sha256"] != current[name]["sha256"]]
     deleted = sorted(set(old) - set(names))
@@ -250,47 +285,68 @@ def sync(github, source, names):
             logging.warning("Removing incomplete draft from an earlier attempt: %s", release["tag_name"])
             github.json("DELETE", f"/releases/{release['id']}")
     tag = TAG_PREFIX + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + suffix
-    with tempfile.TemporaryDirectory() as output:
-        output = Path(output)
-        for name in changed:
-            logging.info("Packaging pack: %r", name)
-            package(source / name, output / asset_name(name))
-        logging.info("Creating release draft")
-        draft = github.json("POST", "/releases", {
-            "tag_name": tag, "name": "Development resource packs",
-            "body": "Upload in progress.", "draft": True, "prerelease": False})
-        upload_url = draft["upload_url"].split("{", 1)[0]
-        for name in names:
-            if name not in changed:
-                current[name]["url"] = old[name]["url"]
-                continue
-            asset = output / asset_name(name)
-            logging.info("Uploading pack: %r (%d bytes)", name, asset.stat().st_size)
-            with asset.open("rb") as file:
-                uploaded = github.request("POST", upload_url + "?" + urllib.parse.urlencode({"name": asset.name}),
-                                          file.read(), "application/octet-stream")
-            if uploaded["state"] != "uploaded" or uploaded["size"] != asset.stat().st_size:
-                raise ValueError(f"Upload verification failed: {name}")
-            current[name]["url"] = uploaded["browser_download_url"]
-        def display_name(name):
-            return html.escape(name).replace("\n", " ").replace("\r", " ")
+    for name in changed:
+        if not (output / asset_name(name)).is_file():
+            raise ValueError(f"Missing packaged asset: {name!r}")
+    logging.info("Creating release draft")
+    draft = github.json("POST", "/releases", {
+        "tag_name": tag, "name": "Development resource packs",
+        "body": "Upload in progress.", "draft": True, "prerelease": False})
+    upload_url = draft["upload_url"].split("{", 1)[0]
+    for name in names:
+        if name not in changed:
+            current[name]["url"] = old[name]["url"]
+            continue
+        asset = output / asset_name(name)
+        logging.info("Uploading pack: %r (%d bytes)", name, asset.stat().st_size)
+        with asset.open("rb") as file:
+            uploaded = github.request("POST", upload_url + "?" + urllib.parse.urlencode({"name": asset.name}),
+                                      file.read(), "application/octet-stream")
+        if uploaded["state"] != "uploaded" or uploaded["size"] != asset.stat().st_size:
+            raise ValueError(f"Upload verification failed: {name}")
+        current[name]["url"] = uploaded["browser_download_url"]
 
-        notes = ["Updated packs:"] + ([f"- {display_name(name)} ({current[name]['version']})" for name in changed] or ["- None"])
-        if deleted:
-            notes += ["", "Removed from current downloads:"] + [f"- {display_name(name)}" for name in deleted]
-        catalog = json.dumps({"schema": 1, "packs": current}, ensure_ascii=True, separators=(",", ":"))
-        catalog = catalog.replace("-->", "\\u002d\\u002d\\u003e")
-        body = "\n".join(notes) + "\n\n" + MARKER + catalog + END_MARKER
-        if len(body) > 125000:
-            raise ValueError("Release catalog exceeds GitHub's release body limit")
-        logging.info("Publishing release")
-        github.json("PATCH", f"/releases/{draft['id']}", {"body": body, "draft": False})
-        logging.info("Published %s: %d updated, %d removed", tag, len(changed), len(deleted))
+    def display_name(name):
+        return html.escape(name).replace("\n", " ").replace("\r", " ")
+
+    notes = ["Updated packs:"] + ([f"- {display_name(name)} ({current[name]['version']})" for name in changed] or ["- None"])
+    if deleted:
+        notes += ["", "Removed from current downloads:"] + [f"- {display_name(name)}" for name in deleted]
+    catalog = json.dumps({"schema": 1, "packs": current}, ensure_ascii=True, separators=(",", ":"))
+    catalog = catalog.replace("-->", "\\u002d\\u002d\\u003e")
+    body = "\n".join(notes) + "\n\n" + MARKER + catalog + END_MARKER
+    if len(body) > 125000:
+        raise ValueError("Release catalog exceeds GitHub's release body limit")
+    logging.info("Publishing release")
+    github.json("PATCH", f"/releases/{draft['id']}", {"body": body, "draft": False})
+    logging.info("Published %s: %d updated, %d removed", tag, len(changed), len(deleted))
+
+
+def connect_sftp(tmp):
+    import paramiko
+    known_hosts = tmp / "known_hosts"
+    known_hosts.write_text(os.environ["SFTP_KNOWN_HOSTS"] + "\n", encoding="utf-8")
+    client = paramiko.SSHClient()
+    client.load_host_keys(str(known_hosts))
+    client.set_missing_host_key_policy(paramiko.RejectPolicy())
+    try:
+        client.connect(os.environ["SFTP_HOST"], port=int(os.environ["SFTP_PORT"]),
+                       username=os.environ["SFTP_USERNAME"], password=os.environ["SFTP_PASSWORD"],
+                       look_for_keys=False, allow_agent=False, timeout=30, auth_timeout=30)
+    except Exception:
+        client.close()
+        raise
+    return client
+
+
+def pack_id(name):
+    return hashlib.sha256(name.encode("utf-8")).hexdigest()
 
 
 def main():
-    import paramiko
-
+    parser = argparse.ArgumentParser()
+    parser.add_argument("stage", choices=("discover", "pack", "publish"), nargs="?", default="discover")
+    args = parser.parse_args()
     required = ("SFTP_HOST", "SFTP_PORT", "SFTP_USERNAME", "SFTP_PASSWORD",
                 "SFTP_KNOWN_HOSTS", "SFTP_PACK_DIR", "GH_TOKEN", "GH_REPOSITORY")
     missing = [key for key in required if not os.environ.get(key)]
@@ -299,24 +355,77 @@ def main():
     root = os.environ["SFTP_PACK_DIR"]
     if not root.startswith("/"):
         raise ValueError("SFTP_PACK_DIR must be an absolute SFTP path")
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp = Path(tmp)
-        known_hosts = tmp / "known_hosts"
-        known_hosts.write_text(os.environ["SFTP_KNOWN_HOSTS"] + "\n", encoding="utf-8")
-        client = paramiko.SSHClient()
-        client.load_host_keys(str(known_hosts))
-        client.set_missing_host_key_policy(paramiko.RejectPolicy())
+    github = GitHub(os.environ["GH_REPOSITORY"], os.environ["GH_TOKEN"])
+    with tempfile.TemporaryDirectory() as temporary:
+        tmp = Path(temporary)
+        client = connect_sftp(tmp)
         try:
-            client.connect(os.environ["SFTP_HOST"], port=int(os.environ["SFTP_PORT"]),
-                           username=os.environ["SFTP_USERNAME"], password=os.environ["SFTP_PASSWORD"],
-                           look_for_keys=False, allow_agent=False, timeout=30, auth_timeout=30)
             with client.open_sftp() as sftp:
-                source = tmp / "packs"
-                source.mkdir()
-                names = download_packs(sftp, root, source)
+                if args.stage == "discover":
+                    names = list_pack_names(sftp, root)
+                    matrix = [{"name": name, "id": pack_id(name)} for name in names]
+                    if len(matrix) > 256:
+                        raise ValueError("More than 256 packs exceed the GitHub Actions matrix limit")
+                    with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as file:
+                        file.write("matrix=" + json.dumps(matrix or [{"name": "", "id": "empty"}], ensure_ascii=True) + "\n")
+                    logging.info("Discovered %d resource packs", len(names))
+                elif args.stage == "pack":
+                    name = os.environ["PACK_NAME"]
+                    output = Path(os.environ["PACK_OUTPUT"])
+                    output.mkdir(parents=True, exist_ok=True)
+                    if not name:
+                        (output / "empty.json").write_text("{}", encoding="utf-8")
+                        return
+                    source = tmp / "packs"
+                    source.mkdir()
+                    download_packs(sftp, root, source, name)
+                    folder = source / name
+                    version = validate_manifest(folder / "manifest.json")
+                    digest = pack_hash(folder)
+                    _, previous, old = previous_release(github)
+                    changed = name not in old or old[name]["sha256"] != digest
+                    if changed:
+                        logging.info("Packaging pack: %r", name)
+                        package(folder, output / asset_name(name))
+                    record = {"name": name, "sha256": digest, "version": version,
+                              "previous_id": previous["id"] if previous else None, "changed": changed}
+                    (output / "record.json").write_text(json.dumps(record, ensure_ascii=True), encoding="utf-8")
+                else:
+                    names = list_pack_names(sftp, root)
+                    matrix = json.loads(os.environ["PACK_MATRIX"])
+                    expected = sorted(item["name"] for item in matrix if item["name"])
+                    if names != expected:
+                        raise ValueError("Remote pack list changed during sync; retry")
+                    publish_results(github, names, Path(os.environ["PACK_RESULTS"]), tmp)
         finally:
             client.close()
-        sync(GitHub(os.environ["GH_REPOSITORY"], os.environ["GH_TOKEN"]), source, names)
+
+
+def publish_results(github, names, results, tmp):
+    releases, previous, old = previous_release(github)
+    previous_id = previous["id"] if previous else None
+    current = {}
+    output = tmp / "archives"
+    output.mkdir()
+    for name in names:
+        folder = results / ("pack-" + pack_id(name))
+        record = json.loads((folder / "record.json").read_text(encoding="utf-8"))
+        if record["name"] != name or record["previous_id"] != previous_id:
+            raise ValueError(f"Stale or incorrect pack result: {name!r}")
+        digest, version = record["sha256"], record["version"]
+        if not re.fullmatch(r"[a-f0-9]{64}", digest) or not isinstance(version, str):
+            raise ValueError(f"Invalid pack result: {name!r}")
+        changed = name not in old or old[name]["sha256"] != digest
+        if record["changed"] is not changed:
+            raise ValueError(f"Inconsistent pack result: {name!r}")
+        if changed:
+            asset = folder / asset_name(name)
+            with zipfile.ZipFile(asset) as archive:
+                if "manifest.json" not in archive.namelist() or archive.testzip() is not None:
+                    raise ValueError(f"Archive verification failed: {name!r}")
+            shutil.copyfile(asset, output / asset.name)
+        current[name] = {"sha256": digest, "version": version}
+    publish(github, releases, previous, old, current, output)
 
 
 if __name__ == "__main__":

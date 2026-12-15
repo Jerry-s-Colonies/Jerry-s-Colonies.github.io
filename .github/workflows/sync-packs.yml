@@ -6,31 +6,90 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: resource-pack-sync
   cancel-in-progress: false
 
+env:
+  SFTP_HOST: ${{ secrets.SFTP_HOST }}
+  SFTP_PORT: ${{ secrets.SFTP_PORT }}
+  SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+  SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+  SFTP_KNOWN_HOSTS: ${{ secrets.SFTP_KNOWN_HOSTS }}
+  SFTP_PACK_DIR: ${{ vars.SFTP_PACK_DIR }}
+  GH_TOKEN: ${{ github.token }}
+  GH_REPOSITORY: ${{ github.repository }}
+
 jobs:
-  sync:
+  discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.packs.outputs.matrix }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          sparse-checkout: scripts
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Install SFTP dependency
-        run: python -m pip install -r scripts/requirements-packs.txt
-      - name: Download, validate, and publish packs
+      - run: python -m pip install -r scripts/requirements-packs.txt
+      - id: packs
+        name: Discover resource packs
+        run: python scripts/sync_packs.py discover
+
+  pack:
+    needs: discover
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        pack: ${{ fromJSON(needs.discover.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r scripts/requirements-packs.txt
+      - name: Download, verify and package one pack
         env:
-          SFTP_HOST: ${{ secrets.SFTP_HOST }}
-          SFTP_PORT: ${{ secrets.SFTP_PORT }}
-          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
-          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
-          SFTP_KNOWN_HOSTS: ${{ secrets.SFTP_KNOWN_HOSTS }}
-          SFTP_PACK_DIR: ${{ vars.SFTP_PACK_DIR }}
-          GH_TOKEN: ${{ github.token }}
-          GH_REPOSITORY: ${{ github.repository }}
-        run: python scripts/sync_packs.py
+          PACK_NAME: ${{ matrix.pack.name }}
+          PACK_OUTPUT: ${{ runner.temp }}/pack-output
+        run: python scripts/sync_packs.py pack
+      - uses: actions/upload-artifact@v6
+        with:
+          name: pack-${{ matrix.pack.id }}
+          path: ${{ runner.temp }}/pack-output/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
+  publish:
+    needs: [discover, pack]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r scripts/requirements-packs.txt
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: pack-*
+          path: ${{ runner.temp }}/pack-results
+      - name: Verify results and publish release
+        env:
+          PACK_MATRIX: ${{ needs.discover.outputs.matrix }}
+          PACK_RESULTS: ${{ runner.temp }}/pack-results
+        run: python scripts/sync_packs.py publish

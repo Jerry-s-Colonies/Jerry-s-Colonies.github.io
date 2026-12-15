@@ -47,7 +47,9 @@ trust its fingerprint without independent verification. Never commit secrets.
 
 ### How it works
 
-The workflow downloads the immediate pack folders into a temporary directory.
+The workflow discovers immediate pack folders, then processes each in a
+separate job (up to four at once). Each job has a 120-minute timeout and
+downloads its pack into a temporary directory.
 It ignores `.git`, `node_modules`, `__MACOSX`, `.DS_Store`, `Thumbs.db`,
 `desktop.ini`, Apple `._` files, and files ending in `.tmp`, `.temp`, `.bak`,
 `.swp`, or `~`. Symbolic links and unsupported file types are rejected.
@@ -64,7 +66,12 @@ formats 1, 2, and 3 are supported. Versions may be SemVer strings (such as
 strings for header and module versions. Manifests are packaged unchanged.
 New and modified packs become separate compressed `.mcpack` archives, with the
 contents directly at the archive root; each archive is checked for ZIP errors.
-This validation cannot prove that every texture or other game asset is
+Changed archives and small result records are passed between jobs as Actions
+artifacts, retained for one day; Actions artifact storage limits apply. An
+unchanged pack does not create an archive artifact. Publication waits for
+every pack job and checks that the folder list and previous release have not
+changed. If a job fails, no new catalog is published. This validation cannot
+prove that every texture or other game asset is
 semantically correct in Minecraft.
 
 The latest published resource-pack release contains the complete hash and

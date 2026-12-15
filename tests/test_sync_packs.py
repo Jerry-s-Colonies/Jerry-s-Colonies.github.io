@@ -128,6 +128,72 @@ class SyncTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "changed during download"):
             sync_packs.download_packs(SFTP(), "/packs", self.root)
 
+    def test_selected_pack_download_does_not_scan_other_packs(self):
+        class SFTP:
+            def listdir_attr(self, path):
+                if path == "/packs":
+                    return [SimpleNamespace(filename=name, st_mode=stat.S_IFDIR)
+                            for name in ("Alpha", "Beta")]
+                if path == "/packs/Alpha":
+                    return [SimpleNamespace(filename="manifest.json", st_mode=stat.S_IFREG,
+                                            st_size=3, st_mtime=1)]
+                raise AssertionError(f"Unexpected scan: {path}")
+
+            def get(self, remote, local):
+                Path(local).write_bytes(b"abc")
+
+            def open(self, path, mode):
+                return io.BytesIO(b"abc")
+
+        self.assertEqual(sync_packs.download_packs(SFTP(), "/packs", self.root, "Alpha"), ["Alpha"])
+        self.assertEqual((self.root / "Alpha" / "manifest.json").read_bytes(), b"abc")
+        self.assertFalse((self.root / "Beta").exists())
+
+    def test_matrix_results_require_all_valid_results_before_publishing(self):
+        results = self.root / "results"
+        results.mkdir()
+        folder = self.make_pack("Alpha")
+        record_dir = results / ("pack-" + sync_packs.pack_id("Alpha"))
+        record_dir.mkdir()
+        record = {"name": "Alpha", "sha256": sync_packs.pack_hash(folder),
+                  "version": "1.2.3", "previous_id": None, "changed": True}
+        (record_dir / "record.json").write_text(json.dumps(record), encoding="utf-8")
+        sync_packs.package(folder, record_dir / sync_packs.asset_name("Alpha"))
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(FileNotFoundError):
+                sync_packs.publish_results(self.github, ["Alpha", "Beta"], results, Path(tmp))
+        self.assertFalse(self.github.items)
+        record["previous_id"] = 123
+        (record_dir / "record.json").write_text(json.dumps(record), encoding="utf-8")
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError, "Stale"):
+                sync_packs.publish_results(self.github, ["Alpha"], results, Path(tmp))
+        self.assertFalse(self.github.items)
+        record["previous_id"] = None
+        (record_dir / "record.json").write_text(json.dumps(record), encoding="utf-8")
+        with tempfile.TemporaryDirectory() as tmp:
+            sync_packs.publish_results(self.github, ["Alpha"], results, Path(tmp))
+        self.assertFalse(self.github.items[0]["draft"])
+        self.assertEqual(sync_packs.parse_catalog(self.github.items[0]["body"])["packs"]["Alpha"]["version"], "1.2.3")
+
+    def test_matrix_results_preserve_unchanged_packs_and_remove_deleted(self):
+        self.make_pack("Alpha")
+        self.make_pack("Beta")
+        sync_packs.sync(self.github, self.root, ["Alpha", "Beta"])
+        previous = self.github.items[0]
+        old = sync_packs.parse_catalog(previous["body"])["packs"]["Alpha"]
+        results = self.root / "results"
+        folder = results / ("pack-" + sync_packs.pack_id("Alpha"))
+        folder.mkdir(parents=True)
+        record = {"name": "Alpha", "sha256": old["sha256"], "version": old["version"],
+                  "previous_id": previous["id"], "changed": False}
+        (folder / "record.json").write_text(json.dumps(record), encoding="utf-8")
+        with tempfile.TemporaryDirectory() as tmp:
+            sync_packs.publish_results(self.github, ["Alpha"], results, Path(tmp))
+        current = sync_packs.parse_catalog(self.github.items[0]["body"])["packs"]
+        self.assertEqual(current, {"Alpha": old})
+        self.assertEqual(self.github.uploads, 2)
+
     def test_format_three_versions_publish_and_manifest_is_preserved(self):
         folder = self.make_pack("ImmersiveAircraftRP")
         for version in ("1.5.1", "1.5.1-preview.2+build.03"):
