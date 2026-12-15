@@ -8,10 +8,12 @@ import json
 import logging
 import os
 import posixpath
+import random
 import re
 import shutil
 import stat
 import tempfile
+import time
 from datetime import datetime, timezone
 import urllib.parse
 import urllib.request
@@ -177,6 +179,128 @@ def pack_hash(folder):
     return digest.hexdigest()
 
 
+def available_asset(releases, url):
+    return any(asset.get("browser_download_url") == url and asset.get("state") == "uploaded"
+               for release in releases if not release["draft"] and not release["prerelease"]
+               for asset in release.get("assets", []))
+
+
+def hash_remote_pack(sftp, root, files):
+    pack_digest = hashlib.sha256()
+    file_hashes = {}
+    ordered = sorted(files.items(), key=lambda item: tuple(item[0].split("/")))
+    for index, (relative, (size, _)) in enumerate(ordered, 1):
+        logging.info("Hashing remote file %d/%d: %r (%d bytes)", index, len(files), relative, size)
+        encoded = relative.encode("utf-8")
+        pack_digest.update(len(encoded).to_bytes(8, "big"))
+        pack_digest.update(encoded)
+        pack_digest.update(size.to_bytes(8, "big"))
+        file_digest = hashlib.sha256()
+        read_size = 0
+        with sftp.open(posixpath.join(root, relative), "rb") as file:
+            file.prefetch(size, max_concurrent_requests=64)
+            for block in iter(lambda: file.read(1024 * 1024), b""):
+                pack_digest.update(block)
+                file_digest.update(block)
+                read_size += len(block)
+        if read_size != size:
+            raise ValueError(f"Incomplete remote read: {relative}")
+        file_hashes[relative] = file_digest.digest()
+    return pack_digest.hexdigest(), file_hashes
+
+
+def download_release_asset(url, repository, output):
+    parsed = urllib.parse.urlsplit(url)
+    prefix = f"/{repository}/releases/download/"
+    if (parsed.scheme != "https" or parsed.netloc.lower() != "github.com"
+            or not parsed.path.lower().startswith(prefix.lower())
+            or parsed.query or parsed.fragment):
+        raise ValueError("Invalid previous release asset URL")
+    request = urllib.request.Request(url, headers={"User-Agent": "frontier-resource-pack-sync"})
+    with urllib.request.urlopen(request, timeout=120) as response, output.open("wb") as file:
+        shutil.copyfileobj(response, file, length=1024 * 1024)
+
+
+def verified_archive_hashes(archive, expected_hash):
+    pack_digest = hashlib.sha256()
+    hashes = {}
+    entries = [entry for entry in archive.infolist() if not entry.is_dir()]
+    for entry in sorted(entries, key=lambda item: tuple(item.filename.split("/"))):
+        relative = entry.filename
+        if (relative in hashes or relative.startswith("/") or "\\" in relative
+                or any(part in ("", ".", "..") for part in relative.split("/"))):
+            raise ValueError(f"Unsafe or duplicate path in previous archive: {relative!r}")
+        encoded = relative.encode("utf-8")
+        pack_digest.update(len(encoded).to_bytes(8, "big"))
+        pack_digest.update(encoded)
+        pack_digest.update(entry.file_size.to_bytes(8, "big"))
+        digest = hashlib.sha256()
+        with archive.open(entry) as file:
+            for block in iter(lambda: file.read(1024 * 1024), b""):
+                digest.update(block)
+                pack_digest.update(block)
+        hashes[relative] = digest.digest()
+    if pack_digest.hexdigest() != expected_hash:
+        raise ValueError("Previous release archive does not match the published pack hash")
+    return hashes
+
+
+def prepare_pack(sftp, root, name, source, output, github, releases, old):
+    if name not in list_pack_names(sftp, root):
+        raise ValueError(f"Pack no longer exists: {name!r}")
+    remote_root = posixpath.join(root, name)
+    before = remote_tree(sftp, remote_root)
+    digest, remote_hashes = hash_remote_pack(sftp, remote_root, before)
+    previous = old.get(name)
+    asset_exists = bool(previous and available_asset(releases, previous["url"]))
+    archive_path = source.parent / "previous.mcpack"
+    archive = None
+    try:
+        old_hashes = {}
+        legacy = bool(previous and previous.get("_legacy_url"))
+        changed = not previous or previous["sha256"] != digest or not asset_exists
+        if asset_exists and (changed or legacy):
+            logging.info("Downloading previous release archive to reuse unchanged files: %r", name)
+            download_release_asset(previous["url"], github.repository, archive_path)
+            archive = zipfile.ZipFile(archive_path)
+            old_hashes = verified_archive_hashes(archive, previous["sha256"])
+        elif previous:
+            if not asset_exists:
+                logging.warning("Previous asset is missing for %r; rebuilding from SFTP", name)
+        if not changed:
+            if before != remote_tree(sftp, remote_root) or name not in list_pack_names(sftp, root):
+                raise ValueError(f"Remote pack changed during hash check: {name!r}")
+            logging.info("Pack is unchanged and its release asset exists: %r", name)
+            return digest, previous["version"], False, False, legacy
+        folder = source / name
+        folder.mkdir()
+        for relative, (size, _) in sorted(before.items()):
+            local = folder.joinpath(*relative.split("/"))
+            local.parent.mkdir(parents=True, exist_ok=True)
+            if archive is not None and old_hashes.get(relative) == remote_hashes[relative]:
+                logging.info("Reusing unchanged file: %r", relative)
+                with archive.open(relative) as reader, local.open("wb") as writer:
+                    shutil.copyfileobj(reader, writer, length=1024 * 1024)
+            else:
+                logging.info("Downloading new or changed file: %r (%d bytes)", relative, size)
+                sftp.get(posixpath.join(remote_root, relative), str(local))
+                with local.open("rb") as file:
+                    if local.stat().st_size != size or stream_hash(file) != remote_hashes[relative]:
+                        raise ValueError(f"Remote file changed during download: {relative}")
+    finally:
+        if archive is not None:
+            archive.close()
+    if before != remote_tree(sftp, remote_root) or name not in list_pack_names(sftp, root):
+        raise ValueError(f"Remote pack changed during download: {name!r}")
+    if pack_hash(folder) != digest:
+        raise ValueError(f"Reconstructed pack failed verification: {name!r}")
+    version = validate_manifest(folder / "manifest.json")
+    logging.info("Packaging pack: %r", name)
+    package(folder, output / asset_name(name))
+    repair = bool(previous and previous["sha256"] == digest and not asset_exists)
+    return digest, version, True, repair, legacy
+
+
 def asset_name(name):
     slug = re.sub(r"[^a-zA-Z0-9._-]+", "-", name).strip(".-")[:70] or "pack"
     return f"{slug}-{hashlib.sha256(name.encode('utf-8')).hexdigest()[:12]}.mcpack"
@@ -248,6 +372,15 @@ def previous_release(github):
                  and not r["draft"] and not r["prerelease"]]
     previous = max(published, key=lambda r: (r["published_at"], r["id"]), default=None)
     old = parse_catalog(previous["body"])["packs"] if previous else {}
+    for name, pack in old.items():
+        if available_asset(releases, pack["url"]) or "/untagged-" not in urllib.parse.urlsplit(pack["url"]).path:
+            continue
+        candidates = [asset["browser_download_url"] for release in published
+                      for asset in release.get("assets", [])
+                      if asset.get("name") == asset_name(name) and asset.get("state") == "uploaded"]
+        if len(candidates) == 1:
+            pack["_legacy_url"] = pack["url"]
+            pack["url"] = candidates[0]
     return releases, previous, old
 
 
@@ -268,17 +401,18 @@ def sync(github, source, names):
         publish(github, releases, previous, old, current, output)
 
 
-def publish(github, releases, previous, old, current, output):
+def publish(github, releases, previous, old, current, output, force_names=(), refresh_catalog=False):
     names = sorted(current)
     changed = [name for name in names if name not in old
-               or old[name]["sha256"] != current[name]["sha256"]]
+               or old[name]["sha256"] != current[name]["sha256"] or name in force_names]
     deleted = sorted(set(old) - set(names))
     logging.info("Detected %d updated and %d removed packs", len(changed), len(deleted))
-    if not changed and not deleted:
+    if not changed and not deleted and not refresh_catalog:
         logging.info("No resource pack changes")
         return
     identity = json.dumps({"previous": previous["id"] if previous else None,
-                           "packs": current}, sort_keys=True, ensure_ascii=True)
+                           "packs": current, "refresh_catalog": refresh_catalog},
+                          sort_keys=True, ensure_ascii=True)
     suffix = "-" + hashlib.sha256(identity.encode()).hexdigest()[:24]
     for release in releases:
         if release["draft"] and release["tag_name"].startswith(TAG_PREFIX) and release["tag_name"].endswith(suffix):
@@ -304,7 +438,8 @@ def publish(github, releases, previous, old, current, output):
                                       file.read(), "application/octet-stream")
         if uploaded["state"] != "uploaded" or uploaded["size"] != asset.stat().st_size:
             raise ValueError(f"Upload verification failed: {name}")
-        current[name]["url"] = uploaded["browser_download_url"]
+        current[name]["url"] = (f"https://github.com/{github.repository}/releases/download/"
+                                f"{urllib.parse.quote(tag, safe='')}/{urllib.parse.quote(asset.name, safe='')}")
 
     def display_name(name):
         return html.escape(name).replace("\n", " ").replace("\r", " ")
@@ -326,17 +461,29 @@ def connect_sftp(tmp):
     import paramiko
     known_hosts = tmp / "known_hosts"
     known_hosts.write_text(os.environ["SFTP_KNOWN_HOSTS"] + "\n", encoding="utf-8")
-    client = paramiko.SSHClient()
-    client.load_host_keys(str(known_hosts))
-    client.set_missing_host_key_policy(paramiko.RejectPolicy())
-    try:
-        client.connect(os.environ["SFTP_HOST"], port=int(os.environ["SFTP_PORT"]),
-                       username=os.environ["SFTP_USERNAME"], password=os.environ["SFTP_PASSWORD"],
-                       look_for_keys=False, allow_agent=False, timeout=30, auth_timeout=30)
-    except Exception:
-        client.close()
-        raise
-    return client
+    for attempt in range(1, 7):
+        client = paramiko.SSHClient()
+        try:
+            client.load_host_keys(str(known_hosts))
+            client.set_missing_host_key_policy(paramiko.RejectPolicy())
+            client.connect(os.environ["SFTP_HOST"], port=int(os.environ["SFTP_PORT"]),
+                           username=os.environ["SFTP_USERNAME"], password=os.environ["SFTP_PASSWORD"],
+                           look_for_keys=False, allow_agent=False, timeout=30, auth_timeout=30,
+                           banner_timeout=30)
+            return client
+        except paramiko.SSHException as error:
+            client.close()
+            if (type(error) is not paramiko.SSHException
+                    or not str(error).startswith("Error reading SSH protocol banner")
+                    or attempt == 6):
+                raise
+            delay = min(5 * 2 ** (attempt - 1), 60) + random.uniform(0, 5)
+            logging.warning("SSH banner unavailable (attempt %d/6); retrying in %.1f seconds",
+                            attempt, delay)
+            time.sleep(delay)
+        except Exception:
+            client.close()
+            raise
 
 
 def pack_id(name):
@@ -378,17 +525,12 @@ def main():
                         return
                     source = tmp / "packs"
                     source.mkdir()
-                    download_packs(sftp, root, source, name)
-                    folder = source / name
-                    version = validate_manifest(folder / "manifest.json")
-                    digest = pack_hash(folder)
-                    _, previous, old = previous_release(github)
-                    changed = name not in old or old[name]["sha256"] != digest
-                    if changed:
-                        logging.info("Packaging pack: %r", name)
-                        package(folder, output / asset_name(name))
+                    releases, previous, old = previous_release(github)
+                    digest, version, changed, repair, corrected = prepare_pack(
+                        sftp, root, name, source, output, github, releases, old)
                     record = {"name": name, "sha256": digest, "version": version,
-                              "previous_id": previous["id"] if previous else None, "changed": changed}
+                              "previous_id": previous["id"] if previous else None,
+                              "changed": changed, "repair": repair, "corrected": corrected}
                     (output / "record.json").write_text(json.dumps(record, ensure_ascii=True), encoding="utf-8")
                 else:
                     names = list_pack_names(sftp, root)
@@ -405,6 +547,8 @@ def publish_results(github, names, results, tmp):
     releases, previous, old = previous_release(github)
     previous_id = previous["id"] if previous else None
     current = {}
+    repairs = set()
+    refresh_catalog = False
     output = tmp / "archives"
     output.mkdir()
     for name in names:
@@ -415,7 +559,18 @@ def publish_results(github, names, results, tmp):
         digest, version = record["sha256"], record["version"]
         if not re.fullmatch(r"[a-f0-9]{64}", digest) or not isinstance(version, str):
             raise ValueError(f"Invalid pack result: {name!r}")
-        changed = name not in old or old[name]["sha256"] != digest
+        same = name in old and old[name]["sha256"] == digest
+        missing_asset = same and not available_asset(releases, old[name]["url"])
+        repair = record.get("repair", False)
+        corrected = record.get("corrected", False)
+        if type(corrected) is not bool or corrected != bool(old.get(name, {}).get("_legacy_url")):
+            raise ValueError(f"Release URL resolution changed for {name!r}; retry")
+        refresh_catalog = refresh_catalog or corrected
+        if type(repair) is not bool or repair != bool(missing_asset):
+            raise ValueError(f"Release asset availability changed for {name!r}; retry")
+        if repair:
+            repairs.add(name)
+        changed = not same or repair
         if record["changed"] is not changed:
             raise ValueError(f"Inconsistent pack result: {name!r}")
         if changed:
@@ -425,7 +580,7 @@ def publish_results(github, names, results, tmp):
                     raise ValueError(f"Archive verification failed: {name!r}")
             shutil.copyfile(asset, output / asset.name)
         current[name] = {"sha256": digest, "version": version}
-    publish(github, releases, previous, old, current, output)
+    publish(github, releases, previous, old, current, output, repairs, refresh_catalog)
 
 
 if __name__ == "__main__":

@@ -48,13 +48,18 @@ trust its fingerprint without independent verification. Never commit secrets.
 ### How it works
 
 The workflow discovers immediate pack folders, then processes each in a
-separate job (up to four at once). Each job has a 120-minute timeout and
-downloads its pack into a temporary directory.
+separate job (up to two at once). Each job has a 120-minute timeout.
 It ignores `.git`, `node_modules`, `__MACOSX`, `.DS_Store`, `Thumbs.db`,
 `desktop.ini`, Apple `._` files, and files ending in `.tmp`, `.temp`, `.bak`,
 `.swp`, or `~`. Symbolic links and unsupported file types are rejected.
-It compares remote listings before and after transfer and re-reads each file to
-check its content; changes or transfer errors fail the run. This is not an
+It streams every remote file to calculate SHA-256, even when the version is
+unchanged. This still transfers file contents over SFTP, but unchanged packs
+are not saved or repackaged. For a changed pack, it downloads and verifies the
+previous release archive, reuses matching files, and downloads only new or
+changed files from SFTP. Downloaded files are checked against the first read.
+If the previous release asset is missing, the pack is rebuilt and republished.
+Remote listings are compared before and after processing; changes or transfer
+errors fail the run. This is not an
 atomic server snapshot: to avoid publishing a stable but incomplete pack,
 finish uploads before the hourly sync, ideally by uploading outside this
 directory and moving the finished folder into place.
@@ -75,8 +80,11 @@ prove that every texture or other game asset is
 semantically correct in Minecraft.
 
 The latest published resource-pack release contains the complete hash and
-download catalog in its release notes. If nothing changed, no release is
-created. Otherwise a timestamped draft is created, changed packs are uploaded,
+download catalog in its release notes. If nothing changed and the download
+links are valid, no release is created. The sync also repairs older catalog
+links that referenced temporary draft tags, after verifying the matching
+release archive against the published hash. Otherwise a timestamped draft is
+created, changed packs are uploaded,
 and only after all uploads succeed is the complete catalog published. Unchanged
 packs keep links to their earlier release assets. Deleted packs are removed
 from the current catalog, but historical releases and downloads are retained.
@@ -100,9 +108,14 @@ none is provided by this workflow.
   permissions, and the absolute SFTP path in the PebbleHost panel. A host-key
   mismatch must be resolved by independently verifying the new key, not by
   disabling host verification.
-- Expand the download step for live scan, file transfer, verification,
+- An SSH banner error can indicate a temporary connection problem or a host
+  connection limit. The workflow retries that specific error with backoff and
+  limits parallel jobs to two. If it persists, check PebbleHost connectivity
+  and ask support about SFTP connection limits.
+- Expand the download step for live scan, file hashing, transfer, verification,
   packaging, and upload progress. A large file or a slow SFTP directory may
-  take time between messages. Each file is read twice to check its content.
+  take time between messages. Strict hash checking reads every file over SFTP;
+  new and changed files are read again when downloaded.
 - If a pack is invalid, check its root `manifest.json`, resource module, UUIDs,
   and version values (SemVer strings for format 3, or three-number arrays for
   older formats). Ensure uploads are complete and retry.
