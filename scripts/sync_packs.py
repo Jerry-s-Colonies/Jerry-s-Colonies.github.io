@@ -43,6 +43,7 @@ def remote_tree(sftp, root):
     result = {}
 
     def walk(directory, relative=""):
+        logging.info("Scanning remote directory: %r", relative or ".")
         for entry in sorted(sftp.listdir_attr(directory), key=lambda item: item.filename):
             name = entry.filename
             if name in (".", "..") or "/" in name or "\\" in name:
@@ -65,6 +66,7 @@ def remote_tree(sftp, root):
 
 
 def download_packs(sftp, root, destination):
+    logging.info("Listing resource pack directory")
     entries = sftp.listdir_attr(root)
     pack_names = []
     for entry in entries:
@@ -78,12 +80,16 @@ def download_packs(sftp, root, destination):
             pack_names.append(entry.filename)
         else:
             logging.info("Ignoring non-directory in pack root: %s", entry.filename)
+    logging.info("Scanning remote resource packs before download")
     before = remote_tree(sftp, root)
+    logging.info("Found %d pack folders and %d files (%d bytes)",
+                 len(pack_names), len(before), sum(size for size, _ in before.values()))
     for name in sorted(pack_names):
         (destination / name).mkdir()
-    for relative, metadata in before.items():
+    for index, (relative, metadata) in enumerate(before.items(), 1):
         if relative.split("/")[0] not in pack_names:
             continue
+        logging.info("Downloading file %d/%d: %r (%d bytes)", index, len(before), relative, metadata[0])
         local = destination.joinpath(*relative.split("/"))
         local.parent.mkdir(parents=True, exist_ok=True)
         sftp.get(posixpath.join(root, relative), str(local))
@@ -91,15 +97,18 @@ def download_packs(sftp, root, destination):
             raise ValueError(f"Incomplete download: {relative}")
         with local.open("rb") as file:
             local_hash = stream_hash(file)
+        logging.info("Verifying remote file %d/%d: %r", index, len(before), relative)
         with sftp.open(posixpath.join(root, relative), "rb") as file:
             remote_hash = stream_hash(file)
         if local_hash != remote_hash:
             raise ValueError(f"Remote file changed during download: {relative}")
+    logging.info("Scanning remote resource packs after download")
     after = remote_tree(sftp, root)
     after_dirs = sorted(e.filename for e in sftp.listdir_attr(root)
                         if included(e.filename) and stat.S_ISDIR(e.st_mode))
     if before != after or sorted(pack_names) != after_dirs:
         raise ValueError("Remote resource packs changed during download; retry the sync")
+    logging.info("Download and verification complete")
     return sorted(pack_names)
 
 
@@ -207,6 +216,7 @@ def parse_catalog(body):
 
 
 def sync(github, source, names):
+    logging.info("Fetching previous releases")
     releases = list(github.releases())
     published = [r for r in releases if r["tag_name"].startswith(TAG_PREFIX)
                  and not r["draft"] and not r["prerelease"]]
@@ -214,12 +224,14 @@ def sync(github, source, names):
     old = parse_catalog(previous["body"])["packs"] if previous else {}
     current = {}
     for name in names:
+        logging.info("Validating and hashing pack: %r", name)
         folder = source / name
         current[name] = {"sha256": pack_hash(folder),
                          "version": validate_manifest(folder / "manifest.json")}
     changed = [name for name in names if name not in old
                or old[name]["sha256"] != current[name]["sha256"]]
     deleted = sorted(set(old) - set(names))
+    logging.info("Detected %d updated and %d removed packs", len(changed), len(deleted))
     if not changed and not deleted:
         logging.info("No resource pack changes")
         return
@@ -234,7 +246,9 @@ def sync(github, source, names):
     with tempfile.TemporaryDirectory() as output:
         output = Path(output)
         for name in changed:
+            logging.info("Packaging pack: %r", name)
             package(source / name, output / asset_name(name))
+        logging.info("Creating release draft")
         draft = github.json("POST", "/releases", {
             "tag_name": tag, "name": "Development resource packs",
             "body": "Upload in progress.", "draft": True, "prerelease": False})
@@ -244,6 +258,7 @@ def sync(github, source, names):
                 current[name]["url"] = old[name]["url"]
                 continue
             asset = output / asset_name(name)
+            logging.info("Uploading pack: %r (%d bytes)", name, asset.stat().st_size)
             with asset.open("rb") as file:
                 uploaded = github.request("POST", upload_url + "?" + urllib.parse.urlencode({"name": asset.name}),
                                           file.read(), "application/octet-stream")
@@ -261,6 +276,7 @@ def sync(github, source, names):
         body = "\n".join(notes) + "\n\n" + MARKER + catalog + END_MARKER
         if len(body) > 125000:
             raise ValueError("Release catalog exceeds GitHub's release body limit")
+        logging.info("Publishing release")
         github.json("PATCH", f"/releases/{draft['id']}", {"body": body, "draft": False})
         logging.info("Published %s: %d updated, %d removed", tag, len(changed), len(deleted))
 

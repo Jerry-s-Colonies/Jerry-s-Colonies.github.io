@@ -90,6 +90,9 @@ none is provided by this workflow.
   permissions, and the absolute SFTP path in the PebbleHost panel. A host-key
   mismatch must be resolved by independently verifying the new key, not by
   disabling host verification.
+- Expand the download step for live scan, file transfer, verification,
+  packaging, and upload progress. A large file or a slow SFTP directory may
+  take time between messages. Each file is read twice to check its content.
 - If a pack is invalid, check its root `manifest.json`, resource module, UUIDs,
   and three-number version arrays. Ensure uploads are complete and retry.
 - For GitHub publishing errors, check Actions permissions, repository release
