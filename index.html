@@ -25,7 +25,7 @@
 
     <link rel="icon" type="image/png" href="assets/icons/logo.png">
     <link rel="preload" as="image" href="assets/backgrounds/1.png">
-    <link rel="stylesheet" type="text/css" href="landing.css?v=20261201square">
+    <link rel="stylesheet" type="text/css" href="landing.css?v=20261215packs">
     <link rel="stylesheet" href="./assets/css/frontier-account.css?v=20261201ui" />
 </head>
 
@@ -99,6 +99,7 @@
                 <a class="oreui-btn oreui-btn-primary hero-wiki-btn" href="/players/">
                     <img class="oreui-btn-icon" src="wiki/frontier-extension/assets/items/coin.png" alt="">Player Leaderboard
                 </a>
+                <a class="oreui-btn oreui-btn-primary hero-wiki-btn" href="#resource-packs">Download Resource Packs</a>
             </div>
 
             <div class="ip-box oreui-panel">
@@ -186,6 +187,21 @@
                     <img class="oreui-btn-icon" src="assets/icons/discord-icon.png" alt="">Join The Discord
                 </span>
             </a>
+        </div>
+    </section>
+
+    <section class="section" id="resource-packs" aria-labelledby="resource-packs-title">
+        <div class="section-header">
+            <div class="section-kicker">Minecraft Bedrock</div>
+            <h2 class="section-title" id="resource-packs-title">Download Resource Packs</h2>
+        </div>
+        <div class="packs-panel oreui-panel">
+            <p>Download each pack you need, then open the <strong>.mcpack</strong> file on your device to import it into Minecraft Bedrock. Enable it in your world or global resource settings if needed.</p>
+            <p>Downloads are hosted by GitHub; availability and speed can vary by region. If a download is slow or unavailable, try again later or ask the community for help.</p>
+            <button class="oreui-btn" id="packs-refresh" type="button">Refresh downloads</button>
+            <p class="packs-status" id="packs-status" role="status" aria-live="polite">Loading resource packs&hellip;</p>
+            <div class="packs-list" id="packs-list"></div>
+            <noscript>Enable JavaScript to see the latest downloads.</noscript>
         </div>
     </section>
 
@@ -286,6 +302,7 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <script src="landing.js?v=20261130redesign"></script>
+    <script src="resource-packs.js?v=20261215"></script>
     <script src="./assets/js/frontier-skin3d.js?v=20261127s3d"></script>
     <script src="./assets/js/frontier-account.js?v=20261130lang"></script>
 </body>

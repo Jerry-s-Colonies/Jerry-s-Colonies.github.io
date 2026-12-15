@@ -340,6 +340,15 @@ button { font: inherit; }
     line-height: 1.15;
 }
 
+.packs-panel { padding: 24px; }
+.packs-panel p { max-width: 760px; color: var(--muted); line-height: 1.7; }
+.packs-panel strong { color: var(--text); }
+.packs-status { margin-bottom: 0; }
+.packs-list { display: grid; gap: 10px; margin-top: 16px; }
+.pack-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px; border: 1px solid var(--border); border-radius: 6px; background: rgba(9, 14, 32, .45); }
+.pack-name { font-weight: 750; overflow-wrap: anywhere; }
+.pack-version { margin-top: 5px; color: var(--muted); font-size: 12px; }
+
 #stats { padding-top: 35px; }
 .combo-panel { display: flex; overflow: hidden; }
 .combo-half {
@@ -547,6 +556,7 @@ button { font: inherit; }
     .content-pack-cta { flex-wrap: wrap; }
     .content-pack-text { flex-basis: calc(100% - 55px); }
     .content-pack-btn { margin-left: 50px; }
+    .pack-card { align-items: stretch; flex-direction: column; }
 }
 
 @media (prefers-reduced-motion: reduce) {

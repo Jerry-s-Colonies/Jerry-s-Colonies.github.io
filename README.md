@@ -1,0 +1,108 @@
+# The Frontier website
+
+This repository contains the static website and map. There is no website build
+step; publish the files with GitHub Pages as before.
+
+## Development server resource packs
+
+The **Sync development resource packs** GitHub Actions workflow runs hourly
+(GitHub may delay scheduled jobs) and can also be started in **Actions → Sync
+development resource packs → Run workflow** on the default branch. The
+repository must be public for anonymous GitHub Release downloads and the public
+API to work. A private repository's release assets are not public. Enable GitHub
+Actions and allow `GITHUB_TOKEN` to write repository contents.
+
+### Setup
+
+In the repository's **Settings → Secrets and variables → Actions**, add these
+repository secrets:
+
+| Secret | Value |
+| --- | --- |
+| `SFTP_HOST` | PebbleHost SFTP hostname, without a protocol or port |
+| `SFTP_PORT` | SFTP port shown in PebbleHost |
+| `SFTP_USERNAME` | SFTP username |
+| `SFTP_PASSWORD` | SFTP password |
+| `SFTP_KNOWN_HOSTS` | Verified SSH host-key line in OpenSSH `known_hosts` format |
+
+Set this repository **variable**:
+
+| Variable | Value |
+| --- | --- |
+| `SFTP_PACK_DIR` | Absolute SFTP path to the development server's resource-pack directory, for example `/resource_packs` if that is the path shown by your host |
+
+Use the path visible to the SFTP account, not necessarily the server's operating
+system path. Each immediate subdirectory must be one complete resource pack
+with its own `manifest.json` at its root. Do not point this at a parent of
+multiple server directories. An accessible but empty directory means all packs
+have been removed from the current catalog. Use a read-only account if
+PebbleHost offers one. The script never writes to the server.
+
+For `SFTP_KNOWN_HOSTS`, obtain the server's SSH host key and verify its
+fingerprint through PebbleHost's trusted information or support before adding
+the complete line as a secret. For a non-default port, the line's host field
+must be `[hostname]:port`; for port 22 it is normally `hostname`. An
+`ssh-keyscan -p PORT HOST` result can provide a candidate line, but do not
+trust its fingerprint without independent verification. Never commit secrets.
+
+### How it works
+
+The workflow downloads the immediate pack folders into a temporary directory.
+It ignores `.git`, `node_modules`, `__MACOSX`, `.DS_Store`, `Thumbs.db`,
+`desktop.ini`, Apple `._` files, and files ending in `.tmp`, `.temp`, `.bak`,
+`.swp`, or `~`. Symbolic links and unsupported file types are rejected.
+It compares remote listings before and after transfer and re-reads each file to
+check its content; changes or transfer errors fail the run. This is not an
+atomic server snapshot: to avoid publishing a stable but incomplete pack,
+finish uploads before the hourly sync, ideally by uploading outside this
+directory and moving the finished folder into place.
+
+The script validates every pack's root manifest, resource module, UUIDs and
+versions, then hashes included paths and file contents with SHA-256. New and
+modified packs become separate compressed `.mcpack` archives, with the
+contents directly at the archive root; each archive is checked for ZIP errors.
+This validation cannot prove that every texture or other game asset is
+semantically correct in Minecraft.
+
+The latest published resource-pack release contains the complete hash and
+download catalog in its release notes. If nothing changed, no release is
+created. Otherwise a timestamped draft is created, changed packs are uploaded,
+and only after all uploads succeed is the complete catalog published. Unchanged
+packs keep links to their earlier release assets. Deleted packs are removed
+from the current catalog, but historical releases and downloads are retained.
+A failed upload leaves a draft rather than advancing published state; retrying
+the same snapshot removes that incomplete draft. Do not manually edit or delete
+the catalog, its releases, or their linked assets: they are the state needed
+for subsequent syncs and website downloads.
+
+The homepage requests the public GitHub Releases API, finds the most recently
+published resource-pack catalog and links directly to individual assets; no
+GitHub login is needed for a public repository. Refresh retries the request.
+GitHub may rate-limit anonymous API requests, especially on shared networks,
+and GitHub availability and download speeds vary by region. The
+`downloadUrl` adapter in `resource-packs.js` is the integration point for a
+future HTTPS mirror or CDN. Configure and maintain such a mirror separately;
+none is provided by this workflow.
+
+### Troubleshooting
+
+- Check the failed run's Actions logs. Verify hostname, port, account,
+  permissions, and the absolute SFTP path in the PebbleHost panel. A host-key
+  mismatch must be resolved by independently verifying the new key, not by
+  disabling host verification.
+- If a pack is invalid, check its root `manifest.json`, resource module, UUIDs,
+  and three-number version arrays. Ensure uploads are complete and retry.
+- For GitHub publishing errors, check Actions permissions, repository release
+  access, and any draft left by the failed run. Never delete historical assets
+  to repair the current catalog.
+- If the website reports an error, check the browser's network/console for
+  GitHub API errors, rate limits, or connectivity problems. Verify that the
+  repository is public and the latest pack release still has its catalog and
+  linked assets. Retry using the refresh button.
+
+### Local checks
+
+Run `node --test tests/*.test.js` for the JavaScript tests and
+`python -m unittest discover -s tests -p "test_*.py"` for the Python tests.
+The sync workflow installs `scripts/requirements-packs.txt`; its tests use
+Python's standard library and do not require live SFTP or GitHub credentials.
