@@ -58,8 +58,11 @@ finish uploads before the hourly sync, ideally by uploading outside this
 directory and moving the finished folder into place.
 
 The script validates every pack's root manifest, resource module, UUIDs and
-versions, then hashes included paths and file contents with SHA-256. New and
-modified packs become separate compressed `.mcpack` archives, with the
+versions, then hashes included paths and file contents with SHA-256. Manifest
+formats 1, 2, and 3 are supported. Versions may be SemVer strings (such as
+`"1.5.1"`); formats 1 and 2 also accept three-integer arrays. Format 3 requires
+strings for header and module versions. Manifests are packaged unchanged.
+New and modified packs become separate compressed `.mcpack` archives, with the
 contents directly at the archive root; each archive is checked for ZIP errors.
 This validation cannot prove that every texture or other game asset is
 semantically correct in Minecraft.
@@ -94,7 +97,8 @@ none is provided by this workflow.
   packaging, and upload progress. A large file or a slow SFTP directory may
   take time between messages. Each file is read twice to check its content.
 - If a pack is invalid, check its root `manifest.json`, resource module, UUIDs,
-  and three-number version arrays. Ensure uploads are complete and retry.
+  and version values (SemVer strings for format 3, or three-number arrays for
+  older formats). Ensure uploads are complete and retry.
 - For GitHub publishing errors, check Actions permissions, repository release
   access, and any draft left by the failed run. Never delete historical assets
   to repair the current catalog.

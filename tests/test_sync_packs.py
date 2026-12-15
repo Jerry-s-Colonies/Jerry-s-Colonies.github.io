@@ -128,6 +128,48 @@ class SyncTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "changed during download"):
             sync_packs.download_packs(SFTP(), "/packs", self.root)
 
+    def test_format_three_versions_publish_and_manifest_is_preserved(self):
+        folder = self.make_pack("ImmersiveAircraftRP")
+        for version in ("1.5.1", "1.5.1-preview.2+build.03"):
+            with self.subTest(version=version):
+                data = manifest()
+                data["format_version"] = 3
+                data["header"].update(version=version, min_engine_version="1.26.0")
+                data["modules"][0]["version"] = version
+                data["capabilities"] = ["pbr"]
+                data["settings"] = [{"type": "toggle", "name": "ia:items_3d", "default": False}]
+                original = json.dumps(data).encode("utf-8")
+                (folder / "manifest.json").write_bytes(original)
+                self.assertEqual(sync_packs.validate_manifest(folder / "manifest.json"), version)
+                archive = self.root / "out.mcpack"
+                sync_packs.package(folder, archive)
+                with zipfile.ZipFile(archive) as result:
+                    self.assertEqual(result.read("manifest.json"), original)
+                sync_packs.sync(self.github, self.root, ["ImmersiveAircraftRP"])
+                catalog = sync_packs.parse_catalog(self.github.items[0]["body"])
+                self.assertEqual(catalog["packs"]["ImmersiveAircraftRP"]["version"], version)
+
+    def test_invalid_versions_and_unsupported_formats_are_rejected(self):
+        folder = self.make_pack("Alpha")
+        path = folder / "manifest.json"
+        for version in ("1.5", "01.5.1", "1.5.1-01", "1.5.1+", [1, 5, 1], True):
+            for section in ("header", "module"):
+                with self.subTest(version=version, section=section):
+                    data = manifest()
+                    data["format_version"] = 3
+                    data["header"]["version"] = "1.5.1"
+                    data["modules"][0]["version"] = "1.5.1"
+                    target = data["header"] if section == "header" else data["modules"][0]
+                    target["version"] = version
+                    path.write_text(json.dumps(data), encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "Invalid .* version"):
+                        sync_packs.validate_manifest(path)
+        data = manifest()
+        data["format_version"] = 4
+        path.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Unsupported manifest format"):
+            sync_packs.validate_manifest(path)
+
     def test_catalog_supports_comment_terminator_in_name(self):
         def fake_package(folder, output):
             output.write_bytes(b"pack")

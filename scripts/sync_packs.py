@@ -112,15 +112,27 @@ def download_packs(sftp, root, destination):
     return sorted(pack_names)
 
 
+def validate_version(version, format_version, field, path):
+    number = r"(?:0|[1-9][0-9]*)"
+    identifier = rf"(?:{number}|[0-9]*[A-Za-z-][0-9A-Za-z-]*)"
+    semver = rf"{number}\.{number}\.{number}(?:-{identifier}(?:\.{identifier})*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?"
+    if isinstance(version, str) and re.fullmatch(semver, version):
+        return version
+    if (format_version != 3 and isinstance(version, list) and len(version) == 3
+            and all(type(n) is int and n >= 0 for n in version)):
+        return ".".join(map(str, version))
+    raise ValueError(f"Invalid {field} version {version!r} in {path}")
+
+
 def validate_manifest(path):
     with path.open(encoding="utf-8-sig") as file:
         manifest = json.load(file)
+    format_version = manifest.get("format_version")
+    if type(format_version) is not int or format_version not in (1, 2, 3):
+        raise ValueError(f"Unsupported manifest format in {path}")
     header = manifest["header"]
     uuid.UUID(header["uuid"])
-    version = header["version"]
-    if (not isinstance(version, list) or len(version) != 3
-            or any(type(n) is not int or n < 0 for n in version)):
-        raise ValueError(f"Invalid pack version in {path}")
+    version = validate_version(header["version"], format_version, "pack", path)
     if not isinstance(header["name"], str) or not header["name"].strip():
         raise ValueError(f"Invalid pack name in {path}")
     modules = manifest["modules"]
@@ -128,13 +140,8 @@ def validate_manifest(path):
         raise ValueError(f"No resource module in {path}")
     for module in modules:
         uuid.UUID(module["uuid"])
-        module_version = module["version"]
-        if (not isinstance(module_version, list) or len(module_version) != 3
-                or any(type(n) is not int or n < 0 for n in module_version)):
-            raise ValueError(f"Invalid module version in {path}")
-    if manifest.get("format_version") not in (1, 2):
-        raise ValueError(f"Unsupported manifest format in {path}")
-    return ".".join(map(str, version))
+        validate_version(module["version"], format_version, "module", path)
+    return version
 
 
 def pack_hash(folder):
