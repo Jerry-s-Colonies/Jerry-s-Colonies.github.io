@@ -160,6 +160,21 @@ button { font: inherit; }
     color: #fff;
 }
 
+.nav-link-shop {
+    color: #ff9a9f;
+    font-weight: 800;
+    text-shadow: 0 0 8px rgba(230, 43, 51, .35);
+    animation: shop-glow 3s ease-in-out infinite;
+}
+
+.nav-link-shop:hover {
+    color: #ffc2c5;
+}
+
+@keyframes shop-glow {
+    50% { text-shadow: 0 0 12px rgba(230, 43, 51, .65); }
+}
+
 .nav-dropdown { position: relative; }
 .nav-caret {
     width: 6px;
@@ -492,7 +507,7 @@ button { font: inherit; }
     .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 820px) {
     .landing-nav { min-height: 64px; }
     .landing-nav-toggle {
         display: flex;
@@ -528,6 +543,9 @@ button { font: inherit; }
     .nav-dropdown-menu { position: static; display: flex; flex-direction: column; padding: 0; border: 0; background: transparent; box-shadow: none; }
     .nav-discord-cta { margin: 5px 0 0; }
     .landing-nav-links .fe-acct-mount { margin-top: 5px; }
+}
+
+@media (max-width: 760px) {
     .hero { min-height: 0; }
     .hero::after { background: linear-gradient(90deg, rgba(9, 14, 32, .94), rgba(9, 14, 32, .65)), linear-gradient(0deg, #090e20, transparent 40%); }
     .hero-content { padding: 70px 20px; }
@@ -562,4 +580,5 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    .nav-link-shop { animation: none; }
 }
